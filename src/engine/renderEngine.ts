@@ -135,8 +135,9 @@ export function computeLayerLocalBounds(
   if (layer.type !== 'text') {
     return { width: Math.max(20, layer.width), height: Math.max(20, layer.height) };
   }
-  const boxW = Math.max(40, layer.width);
-  const lines = wrapTextLines(ctx, layer, boxW - 12);
+  const padX = Math.max(0, layer.paddingX ?? 0);
+  const boxW = Math.max(40, layer.width + padX * 2);
+  const lines = wrapTextLines(ctx, layer, Math.max(32, layer.width - 12));
   const lineH = Math.max(12, layer.fontSize * (layer.lineHeight || 1.25));
   const totalH = Math.max(lineH + 10, lines.length * lineH + 12);
   return { width: boxW, height: totalH, lines, lineHeightPx: lineH };
@@ -386,6 +387,45 @@ function drawImageLayer(
   }
 }
 
+function drawCurvedText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  curveAngleDeg: number,
+  fontSize: number,
+  letterSpacing: number,
+  fillStyle: string | CanvasGradient | CanvasPattern,
+  strokeWidth: number,
+  strokeColor: string
+) {
+  const chars = Array.from(text.replace(/\n+/g, ' '));
+  if (chars.length === 0) return;
+  const totalW = measureTrackedWidth(ctx, chars.join(''), letterSpacing);
+  const totalRad = (Math.max(-320, Math.min(320, curveAngleDeg)) * Math.PI) / 180;
+  if (Math.abs(totalRad) < 0.04) return;
+  const radius = Math.max(fontSize * 1.4, Math.abs(totalW / totalRad));
+  const dir = totalRad > 0 ? 1 : -1;
+  let angle = -totalRad / 2;
+
+  for (const ch of chars) {
+    const cw = ctx.measureText(ch).width + letterSpacing;
+    const step = (cw / Math.max(1, totalW)) * totalRad;
+    const midAngle = angle + step / 2;
+    ctx.save();
+    ctx.translate(Math.sin(midAngle) * radius, dir * (radius - Math.cos(midAngle) * radius));
+    ctx.rotate(midAngle * dir);
+    if (strokeWidth > 0) {
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = strokeWidth;
+      ctx.lineJoin = 'round';
+      ctx.strokeText(ch, 0, 0);
+    }
+    ctx.fillStyle = fillStyle;
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+    angle += step;
+  }
+}
+
 function drawTextLayer(
   ctx: CanvasRenderingContext2D,
   layer: TextLayer,
@@ -396,6 +436,13 @@ function drawTextLayer(
   const lineH = bounds.lineHeightPx || layer.fontSize * 1.25;
   const hw = bounds.width / 2;
   const hh = bounds.height / 2;
+
+  if (layer.bgEnabled) {
+    const pad = layer.bgPadding ?? 14;
+    drawRoundedRectPath(ctx, -hw - pad, -hh - pad * 0.6, bounds.width + pad * 2, bounds.height + pad * 1.2, layer.bgRadius ?? 14);
+    ctx.fillStyle = layer.bgColor || 'rgba(0,0,0,0.65)';
+    ctx.fill();
+  }
 
   const weight = layer.isBold ? '700' : '400';
   const style = layer.isItalic ? 'italic' : 'normal';
@@ -419,13 +466,6 @@ function drawTextLayer(
     anchorX = 0;
   }
 
-  if (layer.shadowBlur > 0 || layer.shadowOffsetX !== 0 || layer.shadowOffsetY !== 0) {
-    ctx.shadowColor = layer.shadowColor;
-    ctx.shadowBlur = layer.shadowBlur;
-    ctx.shadowOffsetX = layer.shadowOffsetX;
-    ctx.shadowOffsetY = layer.shadowOffsetY;
-  }
-
   const startY = -((lines.length - 1) * lineH) / 2;
   const texPat = createTexturePatternFill(ctx, layer.textureDataUrl, layer.textureScale, imageCache);
   const fillStyle: string | CanvasGradient | CanvasPattern = texPat
@@ -433,6 +473,41 @@ function drawTextLayer(
     : layer.gradient
     ? createCanvasGradient(ctx, layer.gradient, -hw, -hh, bounds.width, bounds.height)
     : layer.color;
+
+  if ((layer.curveAngle ?? 0) !== 0 && Math.abs(layer.curveAngle ?? 0) >= 3) {
+    ctx.textAlign = 'center';
+    if (layer.shadowBlur > 0) {
+      ctx.shadowColor = layer.shadowColor;
+      ctx.shadowBlur = layer.shadowBlur;
+      ctx.shadowOffsetX = layer.shadowOffsetX;
+      ctx.shadowOffsetY = layer.shadowOffsetY;
+    }
+    drawCurvedText(ctx, layer.text, layer.curveAngle!, layer.fontSize, layer.letterSpacing, fillStyle, layer.strokeWidth, layer.strokeColor);
+    return;
+  }
+
+  // 3D stepped extrusion layers underneath
+  const depth3d = Math.max(0, Math.min(28, Math.round(layer.depth3d ?? 0)));
+  if (depth3d > 0) {
+    ctx.save();
+    ctx.fillStyle = layer.depth3dColor || '#383838';
+    for (let d = depth3d; d >= 1; d--) {
+      for (let i = 0; i < lines.length; i++) {
+        drawTrackedTextLine(ctx, lines[i], anchorX + d * 0.7, startY + i * lineH + d * 0.9, layer.letterSpacing, false);
+      }
+    }
+    ctx.restore();
+  }
+
+  if (layer.shadowBlur > 0 || layer.shadowOffsetX !== 0 || layer.shadowOffsetY !== 0) {
+    ctx.shadowColor = layer.shadowColor;
+    ctx.shadowBlur = layer.shadowBlur;
+    ctx.shadowOffsetX = layer.shadowOffsetX;
+    ctx.shadowOffsetY = layer.shadowOffsetY;
+  } else if ((layer.innerShadowBlur ?? 0) > 0) {
+    ctx.shadowColor = layer.innerShadowColor || 'rgba(0,0,0,0.6)';
+    ctx.shadowBlur = layer.innerShadowBlur!;
+  }
 
   for (let i = 0; i < lines.length; i++) {
     const yy = startY + i * lineH;
@@ -445,6 +520,58 @@ function drawTextLayer(
     ctx.fillStyle = fillStyle;
     drawTrackedTextLine(ctx, lines[i], anchorX, yy, layer.letterSpacing, false);
   }
+
+  // Soft downward reflection pass
+  if ((layer.reflectionAlpha ?? 0) > 0.02) {
+    ctx.save();
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha *= Math.min(0.75, layer.reflectionAlpha!);
+    ctx.translate(0, bounds.height * 0.92);
+    ctx.scale(1, -0.78);
+    ctx.fillStyle = fillStyle;
+    for (let i = 0; i < lines.length; i++) {
+      drawTrackedTextLine(ctx, lines[i], anchorX, startY + i * lineH, layer.letterSpacing, false);
+    }
+    ctx.restore();
+  }
+}
+
+function drawGlobalEffects(ctx: CanvasRenderingContext2D, doc: ProjectDocument) {
+  const fx = doc.globalEffects;
+  if (!fx) return;
+  const w = doc.canvasWidth;
+  const h = doc.canvasHeight;
+
+  if (fx.vignette > 0.01) {
+    const rad = Math.max(w, h) * 0.72;
+    const grad = ctx.createRadialGradient(w / 2, h / 2, rad * 0.3, w / 2, h / 2, rad);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, `rgba(0,0,0,${Math.min(0.9, fx.vignette * 0.85)})`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  if (fx.stripes > 0.01) {
+    ctx.save();
+    ctx.fillStyle = `rgba(0,0,0,${Math.min(0.45, fx.stripes * 0.35)})`;
+    const step = 18;
+    for (let y = 0; y < h; y += step) {
+      ctx.fillRect(0, y, w, 4);
+    }
+    ctx.restore();
+  }
+
+  if (fx.noise > 0.01) {
+    ctx.save();
+    ctx.fillStyle = `rgba(255,255,255,${Math.min(0.22, fx.noise * 0.16)})`;
+    const count = Math.min(900, Math.round(fx.noise * 800));
+    for (let i = 0; i < count; i++) {
+      const rx = ((i * 7919) % 1000) * (w / 1000);
+      const ry = ((i * 6271) % 1000) * (h / 1000);
+      ctx.fillRect(rx, ry, 2, 2);
+    }
+    ctx.restore();
+  }
 }
 
 export function renderProjectToCanvas(
@@ -453,14 +580,31 @@ export function renderProjectToCanvas(
   imageCache: Map<string, HTMLImageElement>,
   showCheckerboardForTransparent = false
 ) {
+  const fx = doc.globalEffects;
+  const hasGlobalFilter =
+    fx && (fx.brightness !== 0 || fx.contrast !== 0 || fx.hue !== 0 || fx.saturation !== 0);
+
+  ctx.save();
+  if (hasGlobalFilter && 'filter' in ctx) {
+    ctx.filter = `brightness(${100 + fx!.brightness}%) contrast(${100 + fx!.contrast}%) hue-rotate(${fx!.hue}deg) saturate(${100 + fx!.saturation}%)`;
+  }
   renderBackground(ctx, doc.background, doc.canvasWidth, doc.canvasHeight, imageCache, showCheckerboardForTransparent);
   for (const layer of doc.layers) {
     if (!layer.isVisible) continue;
     ctx.save();
     ctx.translate(layer.x, layer.y);
     ctx.rotate((layer.rotation * Math.PI) / 180);
-    ctx.scale(layer.scaleX, layer.scaleY);
+    const tiltCos = Math.cos(((layer.rotate3dY ?? 0) * Math.PI) / 180);
+    ctx.scale(layer.scaleX * Math.max(0.2, tiltCos), layer.scaleY);
     ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
+    if (layer.blendMode) ctx.globalCompositeOperation = layer.blendMode;
+
+    if (layer.maskCircle) {
+      const bounds = computeLayerLocalBounds(layer, ctx);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, Math.max(12, bounds.width / 2), Math.max(12, bounds.height / 2), 0, 0, Math.PI * 2);
+      ctx.clip();
+    }
 
     if (layer.type === 'shape') drawShapeLayer(ctx, layer, imageCache);
     else if (layer.type === 'image') drawImageLayer(ctx, layer, imageCache);
@@ -468,6 +612,9 @@ export function renderProjectToCanvas(
 
     ctx.restore();
   }
+  ctx.filter = 'none';
+  drawGlobalEffects(ctx, doc);
+  ctx.restore();
 }
 
 export async function preloadProjectImages(

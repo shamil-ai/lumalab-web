@@ -15,8 +15,9 @@ interface EditorCanvasProps {
   zoom: number;
   panX: number;
   panY: number;
+  isGridEnabled?: boolean;
+  isMagnetEnabled?: boolean;
   onZoomPanChange: (nextZoom: number, nextPanX: number, nextPanY: number) => void;
-  onResetZoom: () => void;
   onSelectLayer: (layerId: string | null) => void;
   onUpdateLayerLive: (layerId: string, patch: Partial<CanvasLayer>) => void;
   onCommitHistorySnapshot: () => void;
@@ -63,8 +64,9 @@ export function EditorCanvas({
   zoom,
   panX,
   panY,
+  isGridEnabled = false,
+  isMagnetEnabled = true,
   onZoomPanChange,
-  onResetZoom,
   onSelectLayer,
   onUpdateLayerLive,
   onCommitHistorySnapshot,
@@ -288,7 +290,16 @@ export function EditorCanvas({
       }
       const target = doc.layers.find((l) => l.id === mode.layerId);
       if (target && !target.isLocked && mode.moved) {
-        onUpdateLayerLive(mode.layerId, { x: mode.baseX + dx, y: mode.baseY + dy });
+        let nextX = mode.baseX + dx;
+        let nextY = mode.baseY + dy;
+        if (isMagnetEnabled) {
+          const snapThresh = 12 / viewport.totalScale;
+          const cxMid = doc.canvasWidth / 2;
+          const cyMid = doc.canvasHeight / 2;
+          if (Math.abs(nextX - cxMid) < snapThresh) nextX = cxMid;
+          if (Math.abs(nextY - cyMid) < snapThresh) nextY = cyMid;
+        }
+        onUpdateLayerLive(mode.layerId, { x: nextX, y: nextY });
       }
       return;
     }
@@ -402,27 +413,31 @@ export function EditorCanvas({
           top: viewport.originY,
           width: viewport.drawnW,
           height: viewport.drawnH,
-          boxShadow: '0 8px 34px rgba(0,0,0,0.6)',
-          border: '1px solid rgba(255,255,255,0.14)',
+          boxShadow: '0 8px 34px rgba(0,0,0,0.65)',
+          border: '1px solid #444444',
           pointerEvents: 'none'
         }}
       />
 
-      {/* Zoom percentage / 100% reset pill */}
-      {(zoom > 1.01 || zoomEnabled) && (
-        <button
-          type="button"
-          className="zoom-pill-hud"
-          onPointerDown={(e) => e.stopPropagation()}
-          onClick={onResetZoom}
-          title="Tap to reset zoom to 100%"
-        >
-          <span>{Math.round(zoom * 100)}%</span>
-          {zoom > 1.01 && <span style={{ opacity: 0.7 }}>· Reset</span>}
-        </button>
+      {/* Crisp Android-style Grid overlay */}
+      {isGridEnabled && (
+        <div
+          style={{
+            position: 'absolute',
+            left: viewport.originX,
+            top: viewport.originY,
+            width: viewport.drawnW,
+            height: viewport.drawnH,
+            pointerEvents: 'none',
+            zIndex: 6,
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)',
+            backgroundSize: `${viewport.drawnW / 3}px ${viewport.drawnH / 3}px`
+          }}
+        />
       )}
 
-      {/* PixelLab-Style Selection Box (NO overlapping left pill) */}
+      {/* PixelLab-Style Selection Box (crisp thin stroke, NO left pill) */}
       {!zoomEnabled && selectedScreenBox && (
         <div
           style={{
@@ -433,81 +448,85 @@ export function EditorCanvas({
             height: selectedScreenBox.h,
             transform: `rotate(${selectedScreenBox.rotation}deg)`,
             transformOrigin: 'center center',
-            border: '1.5px dashed rgba(255,255,255,0.92)',
+            border: selectedScreenBox.layer.isLocked ? '1.5px solid #f59e0b' : '1.4px solid #e0e0e0',
             boxShadow: '0 0 0 1px rgba(0,0,0,0.65)',
             pointerEvents: 'none',
             zIndex: 10
           }}
         >
-          {/* Bottom-left circular uniform scale handle */}
-          <div
-            onPointerDown={(e) => startHandleDrag(e, 'scale')}
-            title="Drag to scale"
-            style={{
-              position: 'absolute',
-              left: -10,
-              bottom: -10,
-              width: 20,
-              height: 20,
-              borderRadius: '50%',
-              background: '#ffffff',
-              border: '2px solid #181818',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.6)',
-              pointerEvents: 'auto',
-              touchAction: 'none',
-              cursor: 'nesw-resize'
-            }}
-          />
+          {!selectedScreenBox.layer.isLocked && (
+            <>
+              {/* Bottom-left hollow/clean white scale circle handle */}
+              <div
+                onPointerDown={(e) => startHandleDrag(e, 'scale')}
+                title="Drag to scale"
+                style={{
+                  position: 'absolute',
+                  left: -7.5,
+                  bottom: -7.5,
+                  width: 15,
+                  height: 15,
+                  borderRadius: '50%',
+                  background: '#ffffff',
+                  border: '2px solid rgba(0,0,0,0.75)',
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.6)',
+                  pointerEvents: 'auto',
+                  touchAction: 'none',
+                  cursor: 'nesw-resize'
+                }}
+              />
 
-          {/* Right-middle pill width / wrap handle (NO left handle!) */}
-          <div
-            onPointerDown={(e) => startHandleDrag(e, 'wrap')}
-            title="Drag width / wrap lines"
-            style={{
-              position: 'absolute',
-              right: -7,
-              top: '50%',
-              marginTop: -12,
-              width: 12,
-              height: 24,
-              borderRadius: 6,
-              background: '#ffffff',
-              border: '2px solid #181818',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.6)',
-              pointerEvents: 'auto',
-              touchAction: 'none',
-              cursor: 'ew-resize'
-            }}
-          />
+              {/* Right-middle pill width / wrap handle (NO left handle!) */}
+              <div
+                onPointerDown={(e) => startHandleDrag(e, 'wrap')}
+                title="Drag width / wrap lines"
+                style={{
+                  position: 'absolute',
+                  right: -4.5,
+                  top: '50%',
+                  marginTop: -10,
+                  width: 7,
+                  height: 20,
+                  borderRadius: 4,
+                  background: '#ffffff',
+                  border: '1.5px solid rgba(0,0,0,0.78)',
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.6)',
+                  pointerEvents: 'auto',
+                  touchAction: 'none',
+                  cursor: 'ew-resize'
+                }}
+              />
 
-          {/* Bottom-center curved rotate handle */}
-          <div
-            onPointerDown={(e) => startHandleDrag(e, 'rotate')}
-            title="Drag to rotate"
-            style={{
-              position: 'absolute',
-              left: '50%',
-              bottom: -30,
-              marginLeft: -12,
-              width: 24,
-              height: 24,
-              borderRadius: '50%',
-              background: '#262626',
-              border: '1.5px solid #ffffff',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 13,
-              fontWeight: 700,
-              boxShadow: '0 2px 8px rgba(0,0,0,0.65)',
-              pointerEvents: 'auto',
-              touchAction: 'none',
-              cursor: 'grab'
-            }}
-          >
-            ↻
-          </div>
+              {/* Bottom-center curved rotate handle */}
+              <div
+                onPointerDown={(e) => startHandleDrag(e, 'rotate')}
+                title="Drag to rotate"
+                style={{
+                  position: 'absolute',
+                  left: '50%',
+                  bottom: -28,
+                  marginLeft: -12,
+                  width: 24,
+                  height: 24,
+                  borderRadius: '50%',
+                  background: '#262626',
+                  border: '1.4px solid #e0e0e0',
+                  color: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 13,
+                  fontWeight: 700,
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.65)',
+                  pointerEvents: 'auto',
+                  touchAction: 'none',
+                  cursor: 'grab'
+                }}
+              >
+                ↻
+              </div>
+            </>
+          )}
         </div>
       )}
 

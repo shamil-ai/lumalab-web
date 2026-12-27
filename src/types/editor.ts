@@ -35,6 +35,9 @@ export interface BaseLayer {
   opacity: number;
   isVisible: boolean;
   isLocked: boolean;
+  blendMode?: GlobalCompositeOperation;
+  rotate3dY?: number; // -65..65 deg
+  maskCircle?: boolean;
 }
 
 export interface TextLayer extends BaseLayer {
@@ -56,6 +59,17 @@ export interface TextLayer extends BaseLayer {
   shadowOffsetY: number;
   letterSpacing: number;
   lineHeight: number;
+  paddingX?: number;
+  bgEnabled?: boolean;
+  bgColor?: string;
+  bgPadding?: number;
+  bgRadius?: number;
+  curveAngle?: number; // -180..180 deg
+  innerShadowBlur?: number;
+  innerShadowColor?: string;
+  depth3d?: number;
+  depth3dColor?: string;
+  reflectionAlpha?: number;
   textureDataUrl?: string | null;
   textureScale?: number;
 }
@@ -109,6 +123,16 @@ export const ASPECT_PRESETS: AspectPreset[] = [
   { id: 'A4', label: 'A4 Print', width: 1240, height: 1754 }
 ];
 
+export interface GlobalEffects {
+  vignette: number;   // 0..1
+  noise: number;      // 0..1
+  stripes: number;    // 0..1
+  brightness: number; // -100..100
+  contrast: number;   // -100..100
+  hue: number;        // -180..180
+  saturation: number; // -100..100
+}
+
 export interface ProjectDocument {
   projectId: string;
   projectName: string;
@@ -117,6 +141,7 @@ export interface ProjectDocument {
   background: CanvasBackground;
   layers: CanvasLayer[];
   selectedLayerId: string | null;
+  globalEffects?: GlobalEffects;
   updatedAt: number;
 }
 

@@ -1,5 +1,5 @@
-/* LumaLab PWA Service Worker v1.1.0-assets */
-const CACHE_NAME = 'lumalab-pwa-v1.1.0-assets';
+/* LumaLab PWA Service Worker v1.1.0-ui1to1 */
+const CACHE_NAME = 'lumalab-pwa-v1.1.0-ui1to1';
 const CORE_ASSETS = [
   './',
   './index.html',
