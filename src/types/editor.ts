@@ -19,7 +19,19 @@ export type CanvasBackground =
 
 export type TextAlign = 'left' | 'center' | 'right';
 export type TextDirection = 'auto' | 'ltr' | 'rtl';
-export type ShapeKind = 'rect' | 'rounded' | 'circle' | 'line' | 'badge';
+export type ShapeKind =
+  | 'rect'
+  | 'rounded'
+  | 'circle'
+  | 'triangle'
+  | 'star'
+  | 'polygon'
+  | 'heart'
+  | 'arrow'
+  | 'line'
+  | 'badge'
+  | 'arch'
+  | 'diamond';
 
 export interface BaseLayer {
   id: string;
@@ -36,7 +48,10 @@ export interface BaseLayer {
   isVisible: boolean;
   isLocked: boolean;
   blendMode?: GlobalCompositeOperation;
+  rotate3dX?: number; // -65..65 deg
   rotate3dY?: number; // -65..65 deg
+  perspectiveSkewX?: number; // -0.7..0.7
+  perspectiveSkewY?: number; // -0.7..0.7
   maskCircle?: boolean;
 }
 
@@ -51,24 +66,38 @@ export interface TextLayer extends BaseLayer {
   direction: TextDirection;
   isBold: boolean;
   isItalic: boolean;
+  isUnderline?: boolean;
   strokeColor: string;
   strokeWidth: number;
   shadowColor: string;
   shadowBlur: number;
   shadowOffsetX: number;
   shadowOffsetY: number;
+  shadowGlow?: boolean;
   letterSpacing: number;
+  wordSpacing?: number;
   lineHeight: number;
   paddingX?: number;
   bgEnabled?: boolean;
   bgColor?: string;
   bgPadding?: number;
+  bgPadLeft?: number;
+  bgPadRight?: number;
+  bgPadTop?: number;
+  bgPadBottom?: number;
   bgRadius?: number;
   curveAngle?: number; // -180..180 deg
   innerShadowBlur?: number;
   innerShadowColor?: string;
+  embossEnabled?: boolean;
+  embossAngle?: number;
+  embossIntensity?: number;
   depth3d?: number;
   depth3dColor?: string;
+  depth3dAngle?: number;
+  depth3dDarken?: number;
+  shadow3dOpacity?: number;
+  shadow3dBlur?: number;
   reflectionAlpha?: number;
   textureDataUrl?: string | null;
   textureScale?: number;
@@ -86,10 +115,20 @@ export interface ImageLayer extends BaseLayer {
   brightness: number; // -100..100
   contrast: number;   // -100..100
   saturation: number; // -100..100
+  hue?: number;       // -180..180
   tintColor?: string | null;
   tintAlpha?: number;
+  chromaKeyColor?: string | null;
+  chromaTolerance?: number; // 0..100
+  chromaSmooth?: number;    // 0..40
   shadowColor?: string;
   shadowBlur?: number;
+  shadowOffsetX?: number;
+  shadowOffsetY?: number;
+  innerShadowBlur?: number;
+  innerShadowColor?: string;
+  embossEnabled?: boolean;
+  embossAngle?: number;
   borderColor?: string;
   borderWidth?: number;
 }
@@ -102,6 +141,15 @@ export interface ShapeLayer extends BaseLayer {
   strokeColor: string;
   strokeWidth: number;
   cornerRadius: number;
+  blurRadius?: number;
+  shadowColor?: string;
+  shadowBlur?: number;
+  shadowOffsetX?: number;
+  shadowOffsetY?: number;
+  innerShadowBlur?: number;
+  innerShadowColor?: string;
+  embossEnabled?: boolean;
+  embossAngle?: number;
   textureDataUrl?: string | null;
   textureScale?: number;
 }

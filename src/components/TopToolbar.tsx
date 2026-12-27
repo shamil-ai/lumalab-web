@@ -30,11 +30,15 @@ interface TopToolbarProps {
   totalPacksCount: number;
   isStandalone: boolean;
   onAddText: () => void;
+  onAddDate: () => void;
   onOpenStickers: () => void;
   onOpenShapes: () => void;
   onPickGalleryImage: () => void;
+  onOpenDraw: () => void;
   onImportLlp: () => void;
   onOpenPresetsModal: () => void;
+  onOpenQuotesModal: () => void;
+  onUseBgFromGallery: () => void;
   onSaveOfflineProject: () => void;
   onSaveAsLlp: () => void;
   onOpenExportModal: () => void;
@@ -71,11 +75,15 @@ export function TopToolbar({
   totalPacksCount,
   isStandalone,
   onAddText,
+  onAddDate,
   onOpenStickers,
   onOpenShapes,
   onPickGalleryImage,
+  onOpenDraw,
   onImportLlp,
   onOpenPresetsModal,
+  onOpenQuotesModal,
+  onUseBgFromGallery,
   onSaveOfflineProject,
   onSaveAsLlp,
   onOpenExportModal,
@@ -130,6 +138,9 @@ export function TopToolbar({
               <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onAddText(); }}>
                 <span>Text</span>
               </button>
+              <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onAddDate(); }}>
+                <span>Current Date</span>
+              </button>
               <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenStickers(); }}>
                 <span>Stickers</span>
               </button>
@@ -139,9 +150,15 @@ export function TopToolbar({
               <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onPickGalleryImage(); }}>
                 <span>From Gallery</span>
               </button>
+              <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenDraw(); }}>
+                <span>Draw</span>
+              </button>
               <div className="flat-h-divider" />
               <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onImportLlp(); }}>
                 <span>Open .llp File</span>
+              </button>
+              <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenQuotesModal(); }}>
+                <span>Quotes</span>
               </button>
               <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenPresetsModal(); }}>
                 <span>Presets &amp; Templates</span>
@@ -182,7 +199,7 @@ export function TopToolbar({
           <ProjectsSquareIcon size={19} />
         </button>
 
-        <button type="button" className="top-flat-btn" onClick={onOpenPresetsModal} title="Presets & Text Styles">
+        <button type="button" className="top-flat-btn" onClick={onOpenQuotesModal} title="Quotes Library">
           <QuoteDocIcon size={19} />
         </button>
 
@@ -205,11 +222,21 @@ export function TopToolbar({
           </button>
           {openMenu === 'more' && (
             <div className="top-dropdown" style={{ right: 0 }}>
-              <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenPacksModal(); }}>
-                <span>Offline Packs ({downloadedPacksCount}/{totalPacksCount})</span>
+              <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onUseBgFromGallery(); }}>
+                <span>Use Image From Gallery</span>
+              </button>
+              <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenQuotesModal(); }}>
+                <span>Quotes</span>
+              </button>
+              <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenExportModal(); }}>
+                <span>Export Image</span>
               </button>
               <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenCanvasSizeModal(); }}>
                 <span>Image Size</span>
+              </button>
+              <div className="flat-h-divider" />
+              <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenPacksModal(); }}>
+                <span>Offline Packs ({downloadedPacksCount}/{totalPacksCount})</span>
               </button>
               {!isStandalone && (
                 <button type="button" className="top-drop-item" onClick={() => { setOpenMenu('none'); onOpenInstallModal(); }}>

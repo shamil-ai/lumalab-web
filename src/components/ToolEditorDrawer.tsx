@@ -24,6 +24,7 @@ export type ActiveToolDrawerKey =
   | 'rotate'
   | 'mask'
   | 'format'
+  | 'align'
   | 'curve'
   | 'text_bg'
   | 'spacing'
@@ -31,13 +32,19 @@ export type ActiveToolDrawerKey =
   | 'stroke'
   | 'shadow'
   | 'inner_sh'
+  | 'emboss'
+  | 'perspective'
   | '3d_rot'
   | '3d_text'
+  | '3d_shadow'
   | 'reflection'
   | 'position'
   | 'rel_pos'
   | 'crop'
   | 'erase'
+  | 'erase_color'
+  | 'color_filters'
+  | 'shape_edit'
   | 'fx_vignette'
   | 'fx_noise'
   | 'fx_stripes'
@@ -489,25 +496,58 @@ export function ToolEditorDrawer({
                 className={`chip-btn ${textLayer.isBold ? 'active' : ''}`}
                 onClick={() => onUpdateLayer(textLayer.id, { isBold: !textLayer.isBold })}
               >
-                B (Bold)
+                B
               </button>
               <button
                 type="button"
                 className={`chip-btn ${textLayer.isItalic ? 'active' : ''}`}
                 onClick={() => onUpdateLayer(textLayer.id, { isItalic: !textLayer.isItalic })}
               >
-                I (Italic)
+                I
               </button>
-              {(['left', 'center', 'right'] as const).map((a) => (
-                <button
-                  key={a}
-                  type="button"
-                  className={`chip-btn ${textLayer.align === a ? 'active' : ''}`}
-                  onClick={() => onUpdateLayer(textLayer.id, { align: a })}
-                >
-                  {a}
-                </button>
-              ))}
+              <button
+                type="button"
+                className={`chip-btn ${textLayer.isUnderline ? 'active' : ''}`}
+                onClick={() => onUpdateLayer(textLayer.id, { isUnderline: !textLayer.isUnderline })}
+              >
+                U
+              </button>
+              <button
+                type="button"
+                className="chip-btn"
+                onClick={() => onUpdateLayer(textLayer.id, { isBold: false, isItalic: false, isUnderline: false })}
+              >
+                ✕ Clear
+              </button>
+            </div>
+          )}
+
+          {tool === 'align' && textLayer && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div className="control-row">
+                {(['left', 'center', 'right'] as const).map((a) => (
+                  <button
+                    key={a}
+                    type="button"
+                    className={`chip-btn ${textLayer.align === a ? 'active' : ''}`}
+                    onClick={() => onUpdateLayer(textLayer.id, { align: a })}
+                  >
+                    {a[0].toUpperCase() + a.slice(1)}
+                  </button>
+                ))}
+              </div>
+              <div className="control-row">
+                {(['auto', 'ltr', 'rtl'] as const).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    className={`chip-btn ${textLayer.direction === d ? 'active' : ''}`}
+                    onClick={() => onUpdateLayer(textLayer.id, { direction: d })}
+                  >
+                    {d.toUpperCase()}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
@@ -551,13 +591,22 @@ export function ToolEditorDrawer({
           )}
 
           {tool === 'spacing' && textLayer && (
-            <PixelLabSlider
-              label="spacing"
-              value={textLayer.letterSpacing}
-              min={-5}
-              max={40}
-              onChange={(v) => onUpdateLayer(textLayer.id, { letterSpacing: v })}
-            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <PixelLabSlider
+                label="letter spacing"
+                value={textLayer.letterSpacing}
+                min={-5}
+                max={40}
+                onChange={(v) => onUpdateLayer(textLayer.id, { letterSpacing: v })}
+              />
+              <PixelLabSlider
+                label="word spacing"
+                value={textLayer.wordSpacing ?? 0}
+                min={-10}
+                max={60}
+                onChange={(v) => onUpdateLayer(textLayer.id, { wordSpacing: v })}
+              />
+            </div>
           )}
 
           {tool === 'line_sp' && textLayer && (
@@ -572,7 +621,40 @@ export function ToolEditorDrawer({
             />
           )}
 
-          {tool === 'stroke' && (textLayer || shapeLayer) && (
+          {tool === 'stroke' && selectedLayer && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div className="pl-swatch-strip">
+                {LUMA_PALETTE.slice(0, 12).map((hex) => (
+                  <button
+                    key={hex}
+                    type="button"
+                    className="pl-circle-swatch"
+                    style={{ background: hex }}
+                    onClick={() =>
+                      onUpdateLayer(
+                        selectedLayer.id,
+                        imageLayer ? ({ borderColor: hex } as Partial<CanvasLayer>) : ({ strokeColor: hex } as Partial<CanvasLayer>)
+                      )
+                    }
+                  />
+                ))}
+              </div>
+              <PixelLabSlider
+                label="stroke width"
+                value={textLayer?.strokeWidth ?? shapeLayer?.strokeWidth ?? imageLayer?.borderWidth ?? 0}
+                min={0}
+                max={28}
+                onChange={(v) =>
+                  onUpdateLayer(
+                    selectedLayer.id,
+                    imageLayer ? ({ borderWidth: v } as Partial<CanvasLayer>) : ({ strokeWidth: v } as Partial<CanvasLayer>)
+                  )
+                }
+              />
+            </div>
+          )}
+
+          {tool === 'shadow' && selectedLayer && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div className="pl-swatch-strip">
                 {LUMA_PALETTE.slice(0, 10).map((hex) => (
@@ -581,67 +663,197 @@ export function ToolEditorDrawer({
                     type="button"
                     className="pl-circle-swatch"
                     style={{ background: hex }}
-                    onClick={() => onUpdateLayer(selectedLayer!.id, { strokeColor: hex } as Partial<CanvasLayer>)}
+                    onClick={() => onUpdateLayer(selectedLayer.id, { shadowColor: hex } as Partial<CanvasLayer>)}
                   />
                 ))}
               </div>
               <PixelLabSlider
-                label="stroke width"
-                value={textLayer?.strokeWidth ?? shapeLayer?.strokeWidth ?? 0}
+                label="blur radius"
+                value={textLayer ? textLayer.shadowBlur : (shapeLayer?.shadowBlur ?? imageLayer?.shadowBlur ?? 0)}
                 min={0}
-                max={24}
-                onChange={(v) => onUpdateLayer(selectedLayer!.id, { strokeWidth: v } as Partial<CanvasLayer>)}
+                max={45}
+                onChange={(v) =>
+                  onUpdateLayer(selectedLayer.id, {
+                    shadowColor: (textLayer?.shadowColor || shapeLayer?.shadowColor || imageLayer?.shadowColor || 'rgba(0,0,0,0.65)'),
+                    shadowBlur: v
+                  } as Partial<CanvasLayer>)
+                }
               />
+              {textLayer && (
+                <>
+                  <PixelLabSlider
+                    label="offset X"
+                    value={textLayer.shadowOffsetX}
+                    min={-30}
+                    max={30}
+                    onChange={(v) => onUpdateLayer(textLayer.id, { shadowOffsetX: v })}
+                  />
+                  <PixelLabSlider
+                    label="offset Y"
+                    value={textLayer.shadowOffsetY}
+                    min={-30}
+                    max={30}
+                    onChange={(v) => onUpdateLayer(textLayer.id, { shadowOffsetY: v })}
+                  />
+                  <div className="control-row">
+                    <button
+                      type="button"
+                      className={`chip-btn ${textLayer.shadowGlow ? 'active' : ''}`}
+                      onClick={() => onUpdateLayer(textLayer.id, { shadowGlow: !textLayer.shadowGlow })}
+                    >
+                      Outer Glow: {textLayer.shadowGlow ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           )}
 
-          {tool === 'shadow' && (textLayer || imageLayer) && (
+          {tool === 'inner_sh' && selectedLayer && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div className="pl-swatch-strip">
+                {LUMA_PALETTE.slice(0, 10).map((hex) => (
+                  <button
+                    key={hex}
+                    type="button"
+                    className="pl-circle-swatch"
+                    style={{ background: hex }}
+                    onClick={() => onUpdateLayer(selectedLayer.id, { innerShadowColor: hex } as Partial<CanvasLayer>)}
+                  />
+                ))}
+              </div>
               <PixelLabSlider
-                label="blur radius"
-                value={textLayer ? textLayer.shadowBlur : (imageLayer?.shadowBlur ?? 0)}
+                label="inner shadow"
+                value={textLayer?.innerShadowBlur ?? shapeLayer?.innerShadowBlur ?? imageLayer?.innerShadowBlur ?? 0}
                 min={0}
-                max={40}
+                max={28}
                 onChange={(v) =>
-                  onUpdateLayer(selectedLayer!.id, {
-                    shadowColor: 'rgba(0,0,0,0.65)',
-                    shadowBlur: v,
-                    ...(textLayer ? { shadowOffsetY: v > 0 ? 4 : 0 } : {})
+                  onUpdateLayer(selectedLayer.id, {
+                    innerShadowBlur: v,
+                    innerShadowColor: textLayer?.innerShadowColor || 'rgba(0,0,0,0.65)'
                   } as Partial<CanvasLayer>)
                 }
               />
             </div>
           )}
 
-          {tool === 'inner_sh' && textLayer && (
-            <PixelLabSlider
-              label="inner glow/shadow"
-              value={textLayer.innerShadowBlur ?? 0}
-              min={0}
-              max={24}
-              onChange={(v) => onUpdateLayer(textLayer.id, { innerShadowBlur: v, innerShadowColor: 'rgba(0,0,0,0.6)' })}
-            />
+          {tool === 'emboss' && selectedLayer && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div className="control-row">
+                <button
+                  type="button"
+                  className={`chip-btn ${(textLayer?.embossEnabled ?? shapeLayer?.embossEnabled ?? imageLayer?.embossEnabled) ? 'active' : ''}`}
+                  onClick={() => {
+                    const cur = Boolean(textLayer?.embossEnabled ?? shapeLayer?.embossEnabled ?? imageLayer?.embossEnabled);
+                    onUpdateLayer(selectedLayer.id, { embossEnabled: !cur } as Partial<CanvasLayer>);
+                  }}
+                >
+                  Emboss: {(textLayer?.embossEnabled ?? shapeLayer?.embossEnabled ?? imageLayer?.embossEnabled) ? 'ON' : 'OFF'}
+                </button>
+              </div>
+              <PixelLabSlider
+                label="light angle"
+                value={textLayer?.embossAngle ?? shapeLayer?.embossAngle ?? imageLayer?.embossAngle ?? 45}
+                min={0}
+                max={360}
+                display={`${Math.round(textLayer?.embossAngle ?? 45)}°`}
+                onChange={(v) => onUpdateLayer(selectedLayer.id, { embossEnabled: true, embossAngle: v } as Partial<CanvasLayer>)}
+              />
+              {textLayer && (
+                <PixelLabSlider
+                  label="intensity"
+                  value={textLayer.embossIntensity ?? 60}
+                  min={10}
+                  max={100}
+                  onChange={(v) => onUpdateLayer(textLayer.id, { embossEnabled: true, embossIntensity: v })}
+                />
+              )}
+            </div>
+          )}
+
+          {tool === 'perspective' && selectedLayer && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <PixelLabSlider
+                label="skew X"
+                value={Math.round((selectedLayer.perspectiveSkewX ?? 0) * 100)}
+                min={-60}
+                max={60}
+                onChange={(v) => onUpdateLayer(selectedLayer.id, { perspectiveSkewX: v / 100 })}
+              />
+              <PixelLabSlider
+                label="skew Y"
+                value={Math.round((selectedLayer.perspectiveSkewY ?? 0) * 100)}
+                min={-60}
+                max={60}
+                onChange={(v) => onUpdateLayer(selectedLayer.id, { perspectiveSkewY: v / 100 })}
+              />
+            </div>
           )}
 
           {tool === '3d_rot' && selectedLayer && (
-            <PixelLabSlider
-              label="y-axis tilt"
-              value={selectedLayer.rotate3dY ?? 0}
-              min={-65}
-              max={65}
-              display={`${Math.round(selectedLayer.rotate3dY ?? 0)}°`}
-              onChange={(v) => onUpdateLayer(selectedLayer.id, { rotate3dY: v })}
-            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <PixelLabSlider
+                label="x-axis"
+                value={selectedLayer.rotate3dX ?? 0}
+                min={-65}
+                max={65}
+                display={`${Math.round(selectedLayer.rotate3dX ?? 0)}°`}
+                onChange={(v) => onUpdateLayer(selectedLayer.id, { rotate3dX: v })}
+              />
+              <PixelLabSlider
+                label="y-axis"
+                value={selectedLayer.rotate3dY ?? 0}
+                min={-65}
+                max={65}
+                display={`${Math.round(selectedLayer.rotate3dY ?? 0)}°`}
+                onChange={(v) => onUpdateLayer(selectedLayer.id, { rotate3dY: v })}
+              />
+            </div>
           )}
 
           {tool === '3d_text' && textLayer && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <PixelLabSlider
-                label="3d depth"
+                label="depth"
                 value={textLayer.depth3d ?? 0}
                 min={0}
-                max={24}
+                max={28}
                 onChange={(v) => onUpdateLayer(textLayer.id, { depth3d: v })}
+              />
+              <PixelLabSlider
+                label="depth angle"
+                value={textLayer.depth3dAngle ?? 45}
+                min={0}
+                max={360}
+                display={`${Math.round(textLayer.depth3dAngle ?? 45)}°`}
+                onChange={(v) => onUpdateLayer(textLayer.id, { depth3dAngle: v })}
+              />
+              <PixelLabSlider
+                label="darken"
+                value={textLayer.depth3dDarken ?? 40}
+                min={0}
+                max={100}
+                onChange={(v) => onUpdateLayer(textLayer.id, { depth3dDarken: v })}
+              />
+            </div>
+          )}
+
+          {tool === '3d_shadow' && textLayer && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <PixelLabSlider
+                label="opacity"
+                value={Math.round((textLayer.shadow3dOpacity ?? 0) * 100)}
+                min={0}
+                max={85}
+                display={`${Math.round((textLayer.shadow3dOpacity ?? 0) * 100)}%`}
+                onChange={(v) => onUpdateLayer(textLayer.id, { shadow3dOpacity: v / 100 })}
+              />
+              <PixelLabSlider
+                label="blur"
+                value={textLayer.shadow3dBlur ?? 18}
+                min={0}
+                max={40}
+                onChange={(v) => onUpdateLayer(textLayer.id, { shadow3dBlur: v })}
               />
             </div>
           )}
@@ -667,26 +879,113 @@ export function ToolEditorDrawer({
           )}
 
           {tool === 'rel_pos' && selectedLayer && (
-            <div className="control-row">
+            <div className="rel-pos-grid">
+              <button type="button" className="chip-btn" onClick={() => onUpdateLayer(selectedLayer.id, { x: selectedLayer.width * 0.5 })}>Left</button>
               <button type="button" className="chip-btn" onClick={() => onUpdateLayer(selectedLayer.id, { x: doc.canvasWidth / 2 })}>Center H</button>
+              <button type="button" className="chip-btn" onClick={() => onUpdateLayer(selectedLayer.id, { x: doc.canvasWidth - selectedLayer.width * 0.5 })}>Right</button>
+              <button type="button" className="chip-btn" onClick={() => onUpdateLayer(selectedLayer.id, { y: selectedLayer.height * 0.5 })}>Top</button>
               <button type="button" className="chip-btn" onClick={() => onUpdateLayer(selectedLayer.id, { y: doc.canvasHeight / 2 })}>Center V</button>
-              <button type="button" className="chip-btn active" onClick={() => onUpdateLayer(selectedLayer.id, { x: doc.canvasWidth / 2, y: doc.canvasHeight / 2 })}>Center Both</button>
+              <button type="button" className="chip-btn" onClick={() => onUpdateLayer(selectedLayer.id, { y: doc.canvasHeight - selectedLayer.height * 0.5 })}>Bottom</button>
             </div>
           )}
 
           {tool === 'crop' && imageLayer && (
-            <PixelLabSlider
-              label="crop inset"
-              value={Math.round(imageLayer.cropX * 100)}
-              min={0}
-              max={40}
-              step={2}
-              display={`${Math.round(imageLayer.cropX * 100)}%`}
-              onChange={(v) => {
-                const cx = v / 100;
-                onUpdateLayer(imageLayer.id, { cropX: cx, cropW: Math.max(0.2, 1 - cx * 2) });
-              }}
-            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div className="control-row">
+                <button type="button" className="chip-btn" onClick={() => onUpdateLayer(imageLayer.id, { cropX: 0, cropY: 0, cropW: 1, cropH: 1, cornerRadius: 0 })}>Reset</button>
+                <button type="button" className="chip-btn" onClick={() => onUpdateLayer(imageLayer.id, { cornerRadius: Math.round(Math.min(imageLayer.width, imageLayer.height) / 2) })}>Circle</button>
+              </div>
+              <PixelLabSlider
+                label="crop inset"
+                value={Math.round(imageLayer.cropX * 100)}
+                min={0}
+                max={40}
+                step={2}
+                display={`${Math.round(imageLayer.cropX * 100)}%`}
+                onChange={(v) => {
+                  const cx = v / 100;
+                  onUpdateLayer(imageLayer.id, { cropX: cx, cropY: cx, cropW: Math.max(0.2, 1 - cx * 2), cropH: Math.max(0.2, 1 - cx * 2) });
+                }}
+              />
+              <PixelLabSlider
+                label="corner radius"
+                value={imageLayer.cornerRadius}
+                min={0}
+                max={260}
+                onChange={(v) => onUpdateLayer(imageLayer.id, { cornerRadius: v })}
+              />
+            </div>
+          )}
+
+          {tool === 'color_filters' && imageLayer && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <PixelLabSlider label="hue" value={imageLayer.hue ?? 0} min={-180} max={180} display={`${imageLayer.hue ?? 0}°`} onChange={(v) => onUpdateLayer(imageLayer.id, { hue: v })} />
+              <PixelLabSlider label="saturation" value={imageLayer.saturation} min={-100} max={100} onChange={(v) => onUpdateLayer(imageLayer.id, { saturation: v })} />
+              <PixelLabSlider label="brightness" value={imageLayer.brightness} min={-70} max={70} onChange={(v) => onUpdateLayer(imageLayer.id, { brightness: v })} />
+              <PixelLabSlider label="contrast" value={imageLayer.contrast} min={-70} max={70} onChange={(v) => onUpdateLayer(imageLayer.id, { contrast: v })} />
+            </div>
+          )}
+
+          {tool === 'erase_color' && imageLayer && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div className="control-row">
+                <button
+                  type="button"
+                  className={`chip-btn ${imageLayer.chromaKeyColor ? 'active' : ''}`}
+                  onClick={() =>
+                    onUpdateLayer(imageLayer.id, {
+                      chromaKeyColor: imageLayer.chromaKeyColor ? null : '#ffffff',
+                      chromaTolerance: imageLayer.chromaTolerance || 24
+                    })
+                  }
+                >
+                  {imageLayer.chromaKeyColor ? 'Enabled' : 'Enable Erase Color'}
+                </button>
+                <input
+                  type="color"
+                  value={imageLayer.chromaKeyColor || '#ffffff'}
+                  onChange={(e) =>
+                    onUpdateLayer(imageLayer.id, {
+                      chromaKeyColor: e.target.value,
+                      chromaTolerance: imageLayer.chromaTolerance || 24
+                    })
+                  }
+                />
+              </div>
+              <PixelLabSlider
+                label="tolerance"
+                value={imageLayer.chromaTolerance ?? 24}
+                min={0}
+                max={80}
+                onChange={(v) => onUpdateLayer(imageLayer.id, { chromaKeyColor: imageLayer.chromaKeyColor || '#ffffff', chromaTolerance: v })}
+              />
+              <PixelLabSlider
+                label="smooth edges"
+                value={imageLayer.chromaSmooth ?? 6}
+                min={0}
+                max={30}
+                onChange={(v) => onUpdateLayer(imageLayer.id, { chromaSmooth: v })}
+              />
+            </div>
+          )}
+
+          {tool === 'shape_edit' && shapeLayer && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <PixelLabSlider
+                label="corner radius"
+                value={shapeLayer.cornerRadius}
+                min={0}
+                max={160}
+                onChange={(v) => onUpdateLayer(shapeLayer.id, { cornerRadius: v })}
+              />
+              <PixelLabSlider
+                label="blur radius"
+                value={shapeLayer.blurRadius ?? 0}
+                min={0}
+                max={30}
+                onChange={(v) => onUpdateLayer(shapeLayer.id, { blurRadius: v })}
+              />
+            </div>
           )}
 
           {tool === 'erase' && imageLayer && (

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Check,
   ChevronDown,
@@ -18,7 +18,7 @@ import {
   X
 } from 'lucide-react';
 import { AssetManagerSnapshot, AssetPackManager } from '../storage/AssetPackManager';
-import { BUILTIN_FONTS, CanvasLayer, CustomFontRecord, TextLayer } from '../types/editor';
+import { ASPECT_PRESETS, BUILTIN_FONTS, CanvasLayer, CustomFontRecord, ShapeKind, TextLayer } from '../types/editor';
 import { ImportIcon, ShapesIcon, TabTextIcon } from './LumaIcons';
 import { MultiLineSelectionBox } from './ToolEditorDrawer';
 
@@ -64,6 +64,14 @@ export function FontDialogModal({
   const [selEnd, setSelEnd] = useState(999);
   const [favSet, setFavSet] = useState<Set<string>>(() => new Set());
   const [recentFamilies, setRecentFamilies] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (open && textLayer?.fontFamily) {
+      setWorkingFamily(textLayer.fontFamily);
+      setSelStart(0);
+      setSelEnd(Math.max(1, textLayer.text.length));
+    }
+  }, [open, textLayer?.id, textLayer?.fontFamily, textLayer?.text]);
 
   const allFonts = useMemo<FontEntryWeb[]>(() => {
     const out: FontEntryWeb[] = [];
@@ -654,6 +662,238 @@ export function AiStudioSheet({
           <button type="button" className="chip-btn active" style={{ height: 36, padding: '0 12px' }} onClick={submitPrompt}>
             <Send size={15} />
           </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// 4. EXACT ANDROID MULTILINGUAL QUOTES PICKER DIALOG
+// ============================================================================
+
+const QUOTES_LIBRARY: { text: string; author: string; language: string; category: string }[] = [
+  { text: 'Design is intelligence made visible.', author: 'Alina Wheeler', language: 'English', category: 'Motivation' },
+  { text: 'Create with clarity, craft with precision.', author: 'LumaLab', language: 'English', category: 'Inspiration' },
+  { text: 'Simplicity is the ultimate sophistication.', author: 'Leonardo da Vinci', language: 'English', category: 'Inspiration' },
+  { text: 'Success is the sum of small efforts repeated day in and day out.', author: 'Robert Collier', language: 'English', category: 'Success' },
+  { text: 'A true friend is someone who is there for you when they would rather be anywhere else.', author: 'Len Wein', language: 'English', category: 'Friendship' },
+  { text: 'Happiness is not something ready made. It comes from your own actions.', author: 'Dalai Lama', language: 'English', category: 'Happiness' },
+  { text: 'Positive anything is better than negative nothing.', author: 'Elbert Hubbard', language: 'English', category: 'Positivity' },
+  { text: 'Make it simple, but significant.', author: 'Don Draper', language: 'English', category: 'Success' },
+  { text: 'Every pixel tells a story.', author: 'LumaLab', language: 'English', category: 'Motivation' },
+  { text: 'Dream big, start small, act now.', author: 'Robin Sharma', language: 'English', category: 'Motivation' },
+  { text: 'സ്വപ്നങ്ങൾ യാഥാർത്ഥ്യമാക്കാൻ കഠിനാധ്വാനം ചെയ്യുക.', author: 'Malayalam', language: 'Malayalam', category: 'Motivation' },
+  { text: 'വിജയം എന്നത് നിരന്തരമായ പരിശ്രമത്തിന്റെ ഫലമാണ്.', author: 'Malayalam', language: 'Malayalam', category: 'Success' },
+  { text: 'സന്തോഷം നമ്മുടെ ഉള്ളിൽ തന്നെയാണ്.', author: 'Malayalam', language: 'Malayalam', category: 'Happiness' },
+  { text: 'നല്ല സൗഹൃദം ജീവിതത്തിലെ ഏറ്റവും വലിയ സമ്പത്താണ്.', author: 'Malayalam', language: 'Malayalam', category: 'Friendship' },
+  { text: 'നല്ല ചിന്തകൾ നല്ല നാളേയ്ക്ക് വഴികാട്ടിയാകും.', author: 'Malayalam', language: 'Malayalam', category: 'Positivity' },
+  { text: 'الإبداع هو الذكاء وهو يستمتع.', author: 'أينشتاين', language: 'Arabic', category: 'Inspiration' },
+  { text: 'النجاح لا يأتي صدفة بل بالعمل المستمر.', author: 'حكمة عربية', language: 'Arabic', category: 'Success' },
+  { text: 'السعادة قرار ينبع من الداخل.', author: 'حكمة عربية', language: 'Arabic', category: 'Happiness' },
+  { text: 'الصداقة الحقيقية كنز لا يفنى.', author: 'حكمة عربية', language: 'Arabic', category: 'Friendship' },
+  { text: 'تفاءلوا بالخير تجدوه.', author: 'حكمة عربية', language: 'Arabic', category: 'Positivity' },
+  { text: 'सफलता हमेशा छोटे प्रयासों से शुरू होती है।', author: 'Hindi', language: 'Hindi', category: 'Success' },
+  { text: 'मुस्कुराहट सबसे खूबसूरत आभूषण है।', author: 'Hindi', language: 'Hindi', category: 'Happiness' },
+  { text: 'सकारात्मक सोच जीवन को बदल देती है।', author: 'Hindi', language: 'Hindi', category: 'Positivity' }
+];
+
+export function QuotesPickerDialog({
+  open,
+  onPickQuote,
+  onDismiss
+}: {
+  open: boolean;
+  onPickQuote: (quoteText: string) => void;
+  onDismiss: () => void;
+}) {
+  const [lang, setLang] = useState('English');
+  const [cat, setCat] = useState('All');
+  const [query, setQuery] = useState('');
+
+  if (!open) return null;
+
+  const languages = ['English', 'Malayalam', 'Arabic', 'Hindi'];
+  const categories = ['All', 'Motivation', 'Success', 'Friendship', 'Happiness', 'Inspiration', 'Positivity'];
+  const filtered = QUOTES_LIBRARY.filter(
+    (q) =>
+      q.language === lang &&
+      (cat === 'All' || q.category === cat) &&
+      (!query.trim() || q.text.toLowerCase().includes(query.trim().toLowerCase()))
+  );
+
+  return (
+    <div className="modal-backdrop" onClick={onDismiss}>
+      <div className="android-full-dialog" onClick={(e) => e.stopPropagation()}>
+        <div className="pl-redcap-header">
+          <span className="pl-redcap-dot" />
+          <span className="pl-redcap-line" />
+          <span className="pl-redcap-title">Quotes</span>
+          <span className="pl-redcap-line" />
+          <button type="button" className="icon-btn" onClick={onDismiss}><X size={16} /></button>
+        </div>
+
+        <div className="chip-scroll" style={{ padding: '6px 12px' }}>
+          {languages.map((l) => (
+            <button key={l} type="button" className={`chip-btn ${lang === l ? 'active' : ''}`} onClick={() => setLang(l)}>
+              {l}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ padding: '0 12px 6px' }}>
+          <input
+            type="text"
+            className="text-input"
+            style={{ width: '100%', fontSize: 12 }}
+            placeholder="Search quotes..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+
+        <div className="chip-scroll" style={{ padding: '0 12px 6px' }}>
+          {categories.map((c) => (
+            <button key={c} type="button" className={`chip-btn ${cat === c ? 'active' : ''}`} style={{ fontSize: 10.5 }} onClick={() => setCat(c)}>
+              {c}
+            </button>
+          ))}
+        </div>
+
+        <div className="flat-h-divider" />
+        <div className="font-list-scroll">
+          {filtered.map((q, idx) => (
+            <div
+              key={idx}
+              className="font-row-card"
+              onClick={() => {
+                onPickQuote(q.text);
+                onDismiss();
+              }}
+            >
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 13, color: '#fff', lineHeight: 1.4 }}>{q.text}</div>
+                <div style={{ fontSize: 10, color: '#888', marginTop: 3 }}>— {q.author} · {q.category}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// 5. FULL 12-SHAPE ANDROID PICKER MODAL & CUSTOM W×H IMAGE SIZE MODAL
+// ============================================================================
+
+const SHAPE_OPTIONS: { kind: ShapeKind; label: string; d: string }[] = [
+  { kind: 'rect', label: 'Square', d: 'M4 4h16v16H4z' },
+  { kind: 'rounded', label: 'Rounded', d: 'M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z' },
+  { kind: 'circle', label: 'Circle', d: 'M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16z' },
+  { kind: 'triangle', label: 'Triangle', d: 'M12 4l8 16H4z' },
+  { kind: 'star', label: 'Star', d: 'M12 3l2.6 5.6 6.2.8-4.5 4.3 1.1 6.2L12 16.9 6.6 19.9l1.1-6.2L3.2 9.4l6.2-.8z' },
+  { kind: 'polygon', label: 'Hexagon', d: 'M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z' },
+  { kind: 'heart', label: 'Heart', d: 'M12 20s-7-4.5-8.5-9.2C2.3 7 5 4 8.2 4c1.9 0 3.2 1 3.8 2.2C12.6 5 13.9 4 15.8 4 19 4 21.7 7 20.5 10.8 19 15.5 12 20 12 20z' },
+  { kind: 'arrow', label: 'Arrow', d: 'M3 9h10V5l8 7-8 7v-4H3z' },
+  { kind: 'line', label: 'Line', d: 'M3 10.5h18v3H3z' },
+  { kind: 'badge', label: 'Badge', d: 'M12 3l2.2 2.2L17 4l.8 2.8L20.5 8l-.8 3L21 14l-2.5 2-.5 3-3 .5L12 21l-3-1.5-3-.5-.5-3L3 14l1.3-3-.8-3L6.2 6.8 7 4l2.8 1.2z' },
+  { kind: 'arch', label: 'Arch', d: 'M5 20V11a7 7 0 0 1 14 0v9z' },
+  { kind: 'diamond', label: 'Diamond', d: 'M12 3l8 9-8 9-8-9z' }
+];
+
+export function ShapesPickerModal({
+  open,
+  onSelectShape,
+  onClose
+}: {
+  open: boolean;
+  onSelectShape: (kind: ShapeKind) => void;
+  onClose: () => void;
+}) {
+  if (!open) return null;
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <strong>Shapes ({SHAPE_OPTIONS.length})</strong>
+          <button type="button" className="icon-btn" onClick={onClose}><X size={16} /></button>
+        </div>
+        <div className="shape-picker-grid">
+          {SHAPE_OPTIONS.map((s) => (
+            <button key={s.kind} type="button" className="shape-picker-card" onClick={() => onSelectShape(s.kind)}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#e5e5e5">
+                <path d={s.d} />
+              </svg>
+              <span style={{ fontSize: 10, color: '#ccc' }}>{s.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ImageSizeModal({
+  open,
+  width,
+  height,
+  onApply,
+  onClose
+}: {
+  open: boolean;
+  width: number;
+  height: number;
+  onApply: (nextW: number, nextH: number) => void;
+  onClose: () => void;
+}) {
+  const [wInput, setWInput] = useState(width);
+  const [hInput, setHInput] = useState(height);
+
+  useEffect(() => {
+    if (open) {
+      setWInput(width);
+      setHInput(height);
+    }
+  }, [open, width, height]);
+
+  if (!open) return null;
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <strong>Image Size</strong>
+          <button type="button" className="icon-btn" onClick={onClose}><X size={16} /></button>
+        </div>
+        <div className="control-row" style={{ alignItems: 'center' }}>
+          <label style={{ flex: 1, fontSize: 11 }}>
+            Width
+            <input type="number" className="text-input" min={128} max={4096} value={wInput} onChange={(e) => setWInput(Math.max(128, Number(e.target.value) || 1080))} />
+          </label>
+          <button type="button" className="chip-btn" style={{ marginTop: 14 }} onClick={() => { setWInput(hInput); setHInput(wInput); }}>
+            ⇄
+          </button>
+          <label style={{ flex: 1, fontSize: 11 }}>
+            Height
+            <input type="number" className="text-input" min={128} max={4096} value={hInput} onChange={(e) => setHInput(Math.max(128, Number(e.target.value) || 1080))} />
+          </label>
+        </div>
+        <div className="control-row">
+          {ASPECT_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className={`chip-btn ${wInput === p.width && hInput === p.height ? 'active' : ''}`}
+              onClick={() => { setWInput(p.width); setHInput(p.height); }}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+        <div className="control-row" style={{ justifyContent: 'flex-end' }}>
+          <button type="button" className="chip-btn" onClick={onClose}>Cancel</button>
+          <button type="button" className="chip-btn active" onClick={() => { onApply(wInput, hInput); onClose(); }}>OK</button>
         </div>
       </div>
     </div>

@@ -1,10 +1,11 @@
-/* LumaLab PWA Service Worker v1.1.0-ui1to1 */
-const CACHE_NAME = 'lumalab-pwa-v1.1.0-ui1to1';
+/* LumaLab PWA Service Worker v1.1.0-mirror */
+const CACHE_NAME = 'lumalab-pwa-v1.1.0-mirror';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './packs/manifest.json',
+  './media/logo_toolbar_loop.mp4',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon-180.png'

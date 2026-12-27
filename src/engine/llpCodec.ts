@@ -155,8 +155,15 @@ export async function exportProjectToLlpBlob(
       rect: 'RECTANGLE',
       rounded: 'ROUNDED_RECT',
       circle: 'CIRCLE',
+      triangle: 'TRIANGLE',
+      star: 'STAR',
+      polygon: 'POLYGON',
+      heart: 'HEART',
+      arrow: 'ARROW',
       line: 'LINE',
-      badge: 'BADGE'
+      badge: 'BADGE',
+      arch: 'ARCH',
+      diamond: 'DIAMOND'
     };
     return {
       ...common,
@@ -291,8 +298,21 @@ export async function importProjectFromLlpFile(file: File): Promise<ProjectDocum
     } else if (kind === 'shape') {
       const strokeObj = (item.stroke || {}) as Record<string, unknown>;
       const st = String(item.shapeType || 'ROUNDED_RECT').toUpperCase();
-      const shapeKind: ShapeKind =
-        st === 'CIRCLE' ? 'circle' : st === 'RECTANGLE' ? 'rect' : st === 'LINE' ? 'line' : st === 'BADGE' ? 'badge' : 'rounded';
+      const shapeMap: Record<string, ShapeKind> = {
+        CIRCLE: 'circle',
+        RECTANGLE: 'rect',
+        TRIANGLE: 'triangle',
+        STAR: 'star',
+        POLYGON: 'polygon',
+        HEART: 'heart',
+        ARROW: 'arrow',
+        LINE: 'line',
+        BADGE: 'badge',
+        ARCH: 'arch',
+        DIAMOND: 'diamond',
+        ROUNDED_RECT: 'rounded'
+      };
+      const shapeKind: ShapeKind = shapeMap[st] || 'rounded';
       const sl: ShapeLayer = {
         ...base,
         type: 'shape',

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 export interface LumaIconProps {
   size?: number;
@@ -21,6 +21,24 @@ const baseSvg = (
     strokeWidth={1.85}
     strokeLinecap="round"
     strokeLinejoin="round"
+    className={className}
+    style={{ display: 'block', flexShrink: 0 }}
+  >
+    {children}
+  </svg>
+);
+
+const fillSvg = (
+  size: number,
+  color: string,
+  children: React.ReactNode,
+  className?: string
+) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill={color}
     className={className}
     style={{ display: 'block', flexShrink: 0 }}
   >
@@ -205,12 +223,31 @@ export const LayersStackIcon = ({ size = 19, color = '#fff', className }: LumaIc
     className
   );
 
-export const LumaLabWordmark = () => (
-  <div className="luma-wordmark-wrap" aria-label="LumaLab">
-    <span className="luma-wordmark-dot" />
-    <span className="luma-wordmark-text">LumaLab</span>
-  </div>
-);
+export const LumaLabWordmark = () => {
+  const [videoFailed, setVideoFailed] = useState(false);
+  if (videoFailed) {
+    return (
+      <div className="luma-wordmark-wrap" aria-label="LumaLab">
+        <span className="luma-wordmark-dot" />
+        <span className="luma-wordmark-text">LumaLab</span>
+      </div>
+    );
+  }
+  return (
+    <div className="luma-wordmark-wrap" aria-label="LumaLab">
+      <video
+        src="./media/logo_toolbar_loop.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        disablePictureInPicture
+        className="luma-toolbar-video"
+        onError={() => setVideoFailed(true)}
+      />
+    </div>
+  );
+};
 
 // ============================================================================
 // 3. BOTTOM 5-TAB ICONS (Exact Android Shapes, Icon-Only)
@@ -680,17 +717,16 @@ export const CropIcon = ({ size = 22, color = '#fff', className }: LumaIconProps
     className
   );
 
+/** Exact Android res/drawable/ic_modern_erase.xml */
 export const EraseIcon = ({ size = 22, color = '#fff', className }: LumaIconProps) =>
-  baseSvg(
+  fillSvg(
     size,
     color,
-    <>
-      <path d="M16 4l4 4-8.5 8.5H6L4 14.5z" />
-      <line x1="11.5" y1="16.5" x2="20" y2="16.5" />
-    </>,
+    <path d="M17.73,12.02 L19.71,10.04 C21.27,8.48 21.27,5.95 19.71,4.39 C18.15,2.83 15.62,2.83 14.06,4.39 L12.08,6.37 L17.73,12.02 Z M10.67,7.78 L4.49,13.96 C2.93,15.52 2.93,18.05 4.49,19.61 C6.05,21.17 8.58,21.17 10.14,19.61 L16.32,13.43 L10.67,7.78 Z M11.5,14.5 C10.95,14.5 10.5,14.05 10.5,13.5 C10.5,12.95 10.95,12.5 11.5,12.5 C12.05,12.5 12.5,12.95 12.5,13.5 C12.5,14.05 12.05,14.5 11.5,14.5 Z M13.5,12.5 C12.95,12.5 12.5,12.05 12.5,11.5 C12.5,10.95 12.95,10.5 13.5,10.5 C14.05,10.5 14.5,10.95 14.5,11.5 C14.5,12.05 14.05,12.5 13.5,12.5 Z M9.5,16.5 C8.95,16.5 8.5,16.05 8.5,15.5 C8.5,14.95 8.95,14.5 9.5,14.5 C10.05,14.5 10.5,14.95 10.5,15.5 C10.5,16.05 10.05,16.5 9.5,16.5 Z" />,
     className
   );
 
+/** Exact Android LumaLabIcons.Adjust */
 export const ColorFiltersIcon = ({ size = 22, color = '#fff', className }: LumaIconProps) =>
   baseSvg(
     size,
@@ -699,9 +735,9 @@ export const ColorFiltersIcon = ({ size = 22, color = '#fff', className }: LumaI
       <line x1="4" y1="7" x2="20" y2="7" />
       <line x1="4" y1="12" x2="20" y2="12" />
       <line x1="4" y1="17" x2="20" y2="17" />
-      <circle cx="9" cy="7" r="2" fill={color} />
-      <circle cx="15.5" cy="12" r="2" fill={color} />
-      <circle cx="10.5" cy="17" r="2" fill={color} />
+      <line x1="9" y1="5" x2="9" y2="9" strokeWidth={2.2} />
+      <line x1="15" y1="10" x2="15" y2="14" strokeWidth={2.2} />
+      <line x1="11" y1="15" x2="11" y2="19" strokeWidth={2.2} />
     </>,
     className
   );
@@ -740,53 +776,71 @@ export const ImageSizeIcon = ({ size = 22, color = '#fff', className }: LumaIcon
 
 export const FromGalleryIcon = ImportIcon;
 
+/** Exact Android res/drawable/pl_controls_brightness.xml */
 export const BrightnessIcon = ({ size = 22, color = '#fff', className }: LumaIconProps) =>
-  baseSvg(
+  fillSvg(
     size,
     color,
-    <>
-      <circle cx="12" cy="12" r="4" />
-      <line x1="12" y1="3" x2="12" y2="5" />
-      <line x1="12" y1="19" x2="12" y2="21" />
-      <line x1="3" y1="12" x2="5" y2="12" />
-      <line x1="19" y1="12" x2="21" y2="12" />
-      <line x1="5.6" y1="5.6" x2="7.1" y2="7.1" />
-      <line x1="16.9" y1="16.9" x2="18.4" y2="18.4" />
-      <line x1="18.4" y1="5.6" x2="16.9" y2="7.1" />
-      <line x1="7.1" y1="16.9" x2="5.6" y2="18.4" />
-    </>,
+    <path d="M12,7c-2.76,0 -5,2.24 -5,5s2.24,5 5,5 5,-2.24 5,-5 -2.24,-5 -5,-5zM2,13h2c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1L2,11c-0.55,0 -1,0.45 -1,1s0.45,1 1,1zM20,13h2c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1h-2c-0.55,0 -1,0.45 -1,1s0.45,1 1,1zM11,2v2c0,0.55 0.45,1 1,1s1,-0.45 1,-1L13,2c0,-0.55 -0.45,-1 -1,-1s-1,0.45 -1,1zM11,20v2c0,0.55 0.45,1 1,1s1,-0.45 1,-1v-2c0,-0.55 -0.45,-1 -1,-1s-1,0.45 -1,1zM5.99,4.58c-0.39,-0.39 -1.03,-0.39 -1.41,0 -0.39,0.39 -0.39,1.03 0,1.41l1.06,1.06c0.39,0.39 1.03,0.39 1.41,0s0.39,-1.03 0,-1.41L5.99,4.58zM18.36,16.95c-0.39,-0.39 -1.03,-0.39 -1.41,0 -0.39,0.39 -0.39,1.03 0,1.41l1.06,1.06c0.39,0.39 1.03,0.39 1.41,0 0.39,-0.39 0.39,-1.03 0,-1.41l-1.06,-1.06zM19.42,5.99c0.39,-0.39 0.39,-1.03 0,-1.41 -0.39,-0.39 -1.03,-0.39 -1.41,0l-1.06,1.06c-0.39,0.39 -0.39,1.03 0,1.41s1.03,0.39 1.41,0l1.06,-1.06zM7.05,18.36c0.39,-0.39 0.39,-1.03 0,-1.41 -0.39,-0.39 -1.03,-0.39 -1.41,0l-1.06,1.06c-0.39,0.39 -0.39,1.03 0,1.41s1.03,0.39 1.41,0l1.06,-1.06z" />,
     className
   );
 
+/** Exact Android res/drawable/pl_controls_contrast.xml */
 export const ContrastIcon = ({ size = 22, color = '#fff', className }: LumaIconProps) =>
-  baseSvg(
+  fillSvg(
     size,
     color,
-    <>
-      <circle cx="12" cy="12" r="8" />
-      <path d="M12 4a8 8 0 0 1 0 16z" fill={color} stroke="none" />
-    </>,
+    <path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM13,19.93c-3.95,-0.49 -7,-3.85 -7,-7.93 0,-4.08 3.05,-7.44 7,-7.93v15.86z" />,
     className
   );
 
+/** Exact Android res/drawable/pl_controls_hue.xml */
 export const HueIcon = ({ size = 22, color = '#fff', className }: LumaIconProps) =>
-  baseSvg(
+  fillSvg(
+    size,
+    color,
+    <path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20L12,4c4.41,0 8,3.59 8,8s-3.59,8 -8,8z" />,
+    className
+  );
+
+/** Exact Android res/drawable/pl_controls_saturation.xml */
+export const SaturationIcon = ({ size = 22, color = '#fff', className }: LumaIconProps) =>
+  fillSvg(
+    size,
+    color,
+    <path d="M12,2.69l5.66,5.66c3.12,3.12 3.12,8.19 0,11.31 -1.56,1.56 -3.61,2.34 -5.66,2.34s-4.1,-0.78 -5.66,-2.34c-3.12,-3.12 -3.12,-8.19 0,-11.31L12,2.69zM12,18c2.21,0 4,-1.79 4,-4h-8c0,2.21 1.79,4 4,4z" />,
+    className
+  );
+
+/** Exact Android res/drawable/ic_pipette.xml */
+export const PipetteIcon = ({ size = 20, color = '#fff', className }: LumaIconProps) =>
+  fillSvg(
+    size,
+    color,
+    <path d="M19.35,4.65 C18.18,3.48 16.28,3.48 15.11,4.65 L12.99,6.77 L11.58,5.36 L10.17,6.77 L11.58,8.18 L4.16,15.6 C3.79,15.97 3.55,16.45 3.49,16.97 L3.04,20.06 C2.97,20.57 3.43,21.03 3.94,20.96 L7.03,20.51 C7.55,20.45 8.03,20.21 8.4,19.84 L15.82,12.42 L17.23,13.83 L18.64,12.42 L17.23,11.01 L19.35,8.89 C20.52,7.72 20.52,5.82 19.35,4.65 Z M7.0,18.42 L5.15,18.85 L5.58,17.0 L13.0,9.58 L14.42,11.0 L7.0,18.42 Z" />,
+    className
+  );
+
+/** Exact Android res/drawable/ic_paint_bucket.xml */
+export const PaintBucketIcon = ({ size = 20, color = '#fff', className }: LumaIconProps) =>
+  fillSvg(
     size,
     color,
     <>
-      <circle cx="12" cy="12" r="8" />
-      <circle cx="12" cy="12" r="3.2" strokeDasharray="2 2" />
+      <path d="M16.56,8.94 L7.62,0 L6.21,1.41 L8.59,3.79 L3.44,8.94 C2.85,9.53 2.85,10.48 3.44,11.06 L8.94,16.56 C9.23,16.85 9.61,17 10,17 C10.39,17 10.77,16.85 11.06,16.56 L16.56,11.06 C17.15,10.48 17.15,9.53 16.56,8.94 Z M5.21,10 L10,5.21 L14.79,10 H5.21 Z M19,11.5 C19,11.5 17,13.67 17,15 C17,16.1 17.9,17 19,17 C20.1,17 21,16.1 21,15 C21,13.67 19,11.5 19,11.5 Z" />
+      <path d="M2,20 H22 V23 H2 Z" />
     </>,
     className
   );
 
-export const SaturationIcon = ({ size = 22, color = '#fff', className }: LumaIconProps) =>
+export const Shadow3dIcon = ({ size = 22, color = '#fff', className }: LumaIconProps) =>
   baseSvg(
     size,
     color,
     <>
-      <path d="M12 3.2l5.2 6.2a7 7 0 1 1-10.4 0z" />
-      <path d="M7.6 13.5h8.8a4.4 4.4 0 0 1-8.8 0z" fill={color} stroke="none" />
+      <path d="M6 12h12" />
+      <ellipse cx="12" cy="17.5" rx="7.5" ry="2.2" fill={color} fillOpacity="0.32" />
+      <text x="6" y="10.5" fill={color} stroke="none" fontSize="9.5" fontWeight="900">3D</text>
     </>,
     className
   );

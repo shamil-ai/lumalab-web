@@ -70,6 +70,9 @@ export function LiquidBottomDock({
     velIdx: 0,
     targetIdx: activeIdx,
     scrubbing: false,
+    pressed: false,
+    pressSquash: 0,
+    pressVel: 0,
     impactAmp: 0,
     impactTime: 0,
     sloshDir: 0,
@@ -79,10 +82,11 @@ export function LiquidBottomDock({
     lastTime: 0
   });
 
-  const dragMetaRef = useRef<{ pointerId: number | null; startX: number; dragged: boolean }>({
+  const dragMetaRef = useRef<{ pointerId: number | null; startX: number; dragged: boolean; lastEmittedIdx: number }>({
     pointerId: null,
     startX: 0,
-    dragged: false
+    dragged: false,
+    lastEmittedIdx: activeIdx
   });
 
   const [frame, setFrame] = useState({
@@ -90,8 +94,7 @@ export function LiquidBottomDock({
     velPx: 0,
     sloshWobble: 0,
     sloshDir: 0,
-    rippleProgress: 1,
-    rippleAlpha: 0
+    pressSquash: 0
   });
 
   useEffect(() => {
@@ -117,7 +120,7 @@ export function LiquidBottomDock({
     return () => window.removeEventListener('resize', measure);
   }, []);
 
-  // Continuous 60fps spring + liquid slosh + ripple RAF loop
+  // Continuous 60fps spring + outer-contour liquid slosh & touch squash RAF loop (NO inner ripple)
   useEffect(() => {
     let rafId = 0;
     const tick = (now: number) => {
@@ -131,23 +134,30 @@ export function LiquidBottomDock({
 
       if (!p.scrubbing) {
         // Underdamped spring solver toward target tab index
-        const stiffness = 290;
-        const damping = 15.8;
+        const stiffness = 310;
+        const damping = 15.2;
         const force = (p.targetIdx - p.pos) * stiffness;
         const accel = force - p.velIdx * damping;
         p.velIdx += accel * dt;
         p.pos += p.velIdx * dt;
       }
 
+      // Tactile water-drop touch-down squash & elastic rebound spring
+      const pressTarget = p.pressed ? 1 : 0;
+      const pressStiffness = p.pressed ? 620 : 360;
+      const pressDamping = p.pressed ? 24 : 15;
+      p.pressVel += ((pressTarget - p.pressSquash) * pressStiffness - p.pressVel * pressDamping) * dt;
+      p.pressSquash += p.pressVel * dt;
+
       const rawVelPx = ((p.pos - prevPos) * tabW) / dt;
-      p.smoothedVelPx = p.prevVelPx * 0.48 + rawVelPx * 0.52;
+      p.smoothedVelPx = p.prevVelPx * 0.45 + rawVelPx * 0.55;
       const accelPx = (p.smoothedVelPx - p.prevVelPx) / dt;
 
       const atLeftCorner = p.pos <= 0.04 && p.smoothedVelPx < -45;
       const atRightCorner = p.pos >= TABS.length - 1 - 0.04 && p.smoothedVelPx > 45;
 
       if ((atLeftCorner || atRightCorner) && p.hitCooldown <= 0) {
-        p.impactAmp = Math.min(0.52, Math.max(0.24, Math.abs(p.smoothedVelPx) * 0.0011));
+        p.impactAmp = Math.min(0.54, Math.max(0.24, Math.abs(p.smoothedVelPx) * 0.0012));
         p.sloshDir = atRightCorner ? 1 : -1;
         p.impactTime = 0;
         p.hitCooldown = 0.14;
@@ -156,10 +166,10 @@ export function LiquidBottomDock({
         Math.abs(accelPx) > 850 &&
         Math.sign(accelPx) !== Math.sign(p.smoothedVelPx)
       ) {
-        p.impactAmp = Math.min(0.46, p.impactAmp + Math.min(0.32, Math.abs(p.smoothedVelPx) * 0.0007));
+        p.impactAmp = Math.min(0.46, p.impactAmp + Math.min(0.34, Math.abs(p.smoothedVelPx) * 0.00075));
         p.sloshDir = Math.sign(p.smoothedVelPx);
         p.impactTime = 0;
-      } else if (Math.abs(p.prevVelPx) > 85 && Math.abs(p.smoothedVelPx) < 30 && p.impactAmp < 0.08) {
+      } else if (Math.abs(p.prevVelPx) > 85 && Math.abs(p.smoothedVelPx) < 35 && p.impactAmp < 0.08) {
         p.impactAmp = 0.28;
         p.sloshDir = Math.sign(p.prevVelPx);
         p.impactTime = 0;
@@ -168,25 +178,21 @@ export function LiquidBottomDock({
       p.prevVelPx = p.smoothedVelPx;
 
       let sloshWobble = 0;
-      let rippleProgress = 1;
-      let rippleAlpha = 0;
-
       if (p.impactAmp > 0.005) {
         p.impactTime += dt;
         const decay = Math.exp(-6.8 * p.impactTime);
         sloshWobble = p.impactAmp * Math.sin(p.impactTime * 25) * decay;
-        rippleProgress = Math.min(1, p.impactTime / 0.22);
-        rippleAlpha = (1 - rippleProgress) * 0.40;
         if (decay < 0.015) {
           p.impactAmp = 0;
           sloshWobble = 0;
-          rippleAlpha = 0;
         }
       }
 
       const moving =
         Math.abs(p.pos - p.targetIdx) > 0.001 ||
         Math.abs(p.velIdx) > 0.002 ||
+        Math.abs(p.pressSquash - pressTarget) > 0.002 ||
+        Math.abs(p.pressVel) > 0.005 ||
         p.impactAmp > 0.005 ||
         p.scrubbing;
 
@@ -196,19 +202,19 @@ export function LiquidBottomDock({
           velPx: p.smoothedVelPx,
           sloshWobble,
           sloshDir: p.sloshDir,
-          rippleProgress,
-          rippleAlpha
+          pressSquash: p.pressSquash
         });
-      } else if (Math.abs(frame.pos - p.targetIdx) > 0.001 || frame.rippleAlpha > 0) {
+      } else if (Math.abs(frame.pos - p.targetIdx) > 0.001 || Math.abs(frame.pressSquash) > 0.002) {
         p.pos = p.targetIdx;
         p.velIdx = 0;
+        p.pressSquash = 0;
+        p.pressVel = 0;
         setFrame({
           pos: p.targetIdx,
           velPx: 0,
           sloshWobble: 0,
           sloshDir: 0,
-          rippleProgress: 1,
-          rippleAlpha: 0
+          pressSquash: 0
         });
       }
 
@@ -216,7 +222,7 @@ export function LiquidBottomDock({
     };
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [trackSize.width, frame.pos, frame.rippleAlpha]);
+  }, [trackSize.width, frame.pos, frame.pressSquash]);
 
   const idxFromClientX = (clientX: number): number => {
     const rect = trackRef.current?.getBoundingClientRect();
@@ -226,14 +232,31 @@ export function LiquidBottomDock({
     return Math.max(0, Math.min(TABS.length - 1, Math.floor(relX / tabW)));
   };
 
+  const triggerTick = () => {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try {
+        navigator.vibrate(6);
+      } catch {
+        // Ignore on unsupported browsers
+      }
+    }
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    dragMetaRef.current = { pointerId: e.pointerId, startX: e.clientX, dragged: false };
+    dragMetaRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      dragged: false,
+      lastEmittedIdx: activeIdx
+    };
+    physRef.current.pressed = true;
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (dragMetaRef.current.pointerId !== e.pointerId) return;
-    if (Math.abs(e.clientX - dragMetaRef.current.startX) > 7) {
+    const dx = Math.abs(e.clientX - dragMetaRef.current.startX);
+    if (dragMetaRef.current.dragged || dx > 2) {
       dragMetaRef.current.dragged = true;
       physRef.current.scrubbing = true;
       const rect = trackRef.current?.getBoundingClientRect();
@@ -244,47 +267,57 @@ export function LiquidBottomDock({
         // Elastic rubber-band squish at left/right capsule corners
         const bounded =
           rawIdx < 0
-            ? Math.max(-0.22, rawIdx * 0.35)
+            ? Math.max(-0.24, rawIdx * 0.36)
             : rawIdx > maxI
-            ? maxI + Math.min(0.22, (rawIdx - maxI) * 0.35)
+            ? maxI + Math.min(0.24, (rawIdx - maxI) * 0.36)
             : rawIdx;
         const prev = physRef.current.pos;
         physRef.current.pos = bounded;
         physRef.current.velIdx = (bounded - prev) * 35;
       }
-      const nextTab = TABS[idxFromClientX(e.clientX)].id;
-      if (nextTab !== activeTab) onSelectTab(nextTab);
+      const nextIdx = idxFromClientX(e.clientX);
+      if (nextIdx !== dragMetaRef.current.lastEmittedIdx) {
+        dragMetaRef.current.lastEmittedIdx = nextIdx;
+        triggerTick();
+        onSelectTab(TABS[nextIdx].id);
+      }
     }
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (dragMetaRef.current.pointerId !== e.pointerId) return;
     if (!dragMetaRef.current.dragged) {
-      onSelectTab(TABS[idxFromClientX(e.clientX)].id);
+      const tappedIdx = idxFromClientX(e.clientX);
+      if (tappedIdx !== dragMetaRef.current.lastEmittedIdx) {
+        triggerTick();
+        onSelectTab(TABS[tappedIdx].id);
+      }
     }
     dragMetaRef.current.pointerId = null;
     physRef.current.scrubbing = false;
+    physRef.current.pressed = false;
   };
 
-  // Compute liquid droplet SVG geometry for current frame
+  // Compute pure water-droplet outer contour geometry (touch press squash + velocity stretch + corner slosh)
   const w = trackSize.width;
   const h = trackSize.height;
   const tabW = w / TABS.length;
   const curCenterX = (frame.pos + 0.5) * tabW;
   const centerY = h / 2;
   const cornerOver = Math.max(0, -frame.pos, frame.pos - (TABS.length - 1));
-  const transitStretch = Math.min(0.42, Math.abs(frame.velPx) * 0.00042);
+  const transitStretch = Math.min(0.42, Math.abs(frame.velPx) * 0.00044);
   const impactSquash = -Math.abs(frame.sloshWobble) * 0.28 - cornerOver * 0.55;
-  const stretchX = Math.max(0.76, Math.min(1.44, 1 + transitStretch + impactSquash));
-  const squashY = Math.max(0.76, Math.min(1.18, 1 / Math.sqrt(stretchX)));
+  const baseStretchX = Math.max(0.76, Math.min(1.44, 1 + transitStretch + impactSquash));
+  const stretchX = Math.max(0.76, Math.min(1.48, baseStretchX + frame.pressSquash * 0.08));
+  const squashY = Math.max(0.72, Math.min(1.18, (1 / Math.sqrt(baseStretchX)) * (1 - frame.pressSquash * 0.11)));
 
-  const basePillW = Math.max(48, tabW * 0.88);
-  const basePillH = Math.max(34, h * 0.84);
+  const basePillW = Math.max(48, tabW * 0.90);
+  const basePillH = Math.max(34, h * 0.86);
   const pillW = basePillW * stretchX;
-  const pillH = Math.min(h * 0.94, basePillH * squashY);
+  const pillH = Math.min(h * 0.96, basePillH * squashY);
 
   const lean =
-    Math.max(-9, Math.min(9, frame.velPx * 0.007)) +
+    Math.max(-9, Math.min(9, frame.velPx * 0.0072)) +
     frame.sloshWobble * 13 * (frame.sloshDir === 0 ? 1 : frame.sloshDir);
 
   const left = Math.max(2, curCenterX - pillW / 2);
@@ -294,16 +327,11 @@ export function LiquidBottomDock({
   const r = Math.min(pillH / 2, (right - left) * 0.48);
 
   const dropletD = buildDropletPathD(left, right, top, bottom, centerY, r, lean);
-  const glintY = top + 2.4;
-  const glintLeft = left + r * 0.68;
-  const glintRight = right - (right - left) * 0.16 - r * 0.48;
+  const glintY = top + 2.2;
+  const glintLeft = left + r * 0.72;
+  const glintRight = right - (right - left) * 0.16 - r * 0.55;
   const glintMid = (left + right) * 0.42;
-  const highlightD = `M ${glintLeft.toFixed(1)} ${(glintY + 1.4).toFixed(1)} Q ${glintMid.toFixed(1)} ${(glintY - 0.6).toFixed(1)} ${Math.max(glintLeft + 4, glintRight).toFixed(1)} ${(glintY + 1.0).toFixed(1)}`;
-
-  const ripScale = 0.56 + 0.44 * frame.rippleProgress;
-  const ripW = Math.max(8, (right - left) * ripScale);
-  const ripH = Math.max(8, (bottom - top) * ripScale);
-  const ripCx = (left + right) * 0.5 + lean * 0.16;
+  const highlightD = `M ${glintLeft.toFixed(1)} ${(glintY + 1.4).toFixed(1)} Q ${glintMid.toFixed(1)} ${(glintY - 0.5).toFixed(1)} ${Math.max(glintLeft + 4, glintRight).toFixed(1)} ${(glintY + 1.0).toFixed(1)}`;
 
   return (
     <footer className="android-bottom-dock">
@@ -349,68 +377,48 @@ export function LiquidBottomDock({
           >
             <defs>
               <linearGradient id="lumaDropFill" x1="0" y1={top} x2="0" y2={bottom} gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#3c3c3c" stopOpacity="0.88" />
-                <stop offset="48%" stopColor="#252525" stopOpacity="0.80" />
-                <stop offset="100%" stopColor="#313131" stopOpacity="0.90" />
+                <stop offset="0%" stopColor="#3a3a3a" stopOpacity="0.66" />
+                <stop offset="50%" stopColor="#242424" stopOpacity="0.56" />
+                <stop offset="100%" stopColor="#303030" stopOpacity="0.64" />
               </linearGradient>
               <radialGradient
                 id="lumaDropCaustic"
                 cx={(left + right) * 0.5}
-                cy={bottom - pillH * 0.22}
+                cy={bottom - pillH * 0.24}
                 r={Math.max(16, pillW * 0.55)}
                 gradientUnits="userSpaceOnUse"
               >
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.18" />
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.11" />
                 <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
               </radialGradient>
               <linearGradient id="lumaDropGlint" x1={glintLeft} y1={glintY} x2={glintRight} y2={glintY} gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.65" />
-                <stop offset="55%" stopColor="#ffffff" stopOpacity="0.24" />
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.52" />
+                <stop offset="55%" stopColor="#ffffff" stopOpacity="0.18" />
                 <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="lumaDropRim" x1="0" y1={top} x2="0" y2={bottom} gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.54" />
-                <stop offset="50%" stopColor="#ffffff" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0.30" />
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.48" />
+                <stop offset="50%" stopColor="#ffffff" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0.26" />
               </linearGradient>
-              <clipPath id="lumaDropClip">
-                <path d={dropletD} />
-              </clipPath>
             </defs>
 
-            {/* Translucent liquid lens body */}
+            {/* Crystal-clear translucent liquid lens body (zero inner ripple) */}
             <path d={dropletD} fill="url(#lumaDropFill)" />
-            {/* Soft lower caustic glow */}
+            {/* Soft lower internal water depth */}
             <path d={dropletD} fill="url(#lumaDropCaustic)" />
 
-            {/* Liquid impact splash-ripple clipped cleanly inside water droplet */}
-            {frame.rippleAlpha > 0.01 && (
-              <rect
-                clipPath="url(#lumaDropClip)"
-                x={ripCx - ripW * 0.5}
-                y={centerY - ripH * 0.5}
-                width={ripW}
-                height={ripH}
-                rx={ripH * 0.5}
-                ry={ripH * 0.5}
-                fill="none"
-                stroke="#ffffff"
-                strokeOpacity={frame.rippleAlpha}
-                strokeWidth="1.2"
-              />
-            )}
-
-            {/* Top-left specular surface water glint arc */}
+            {/* Subtle static top-left specular surface water glint arc */}
             <path
               d={highlightD}
               fill="none"
               stroke="url(#lumaDropGlint)"
-              strokeWidth="1.65"
+              strokeWidth="1.45"
               strokeLinecap="round"
             />
 
-            {/* Crisp outer meniscus refraction rim */}
-            <path d={dropletD} fill="none" stroke="url(#lumaDropRim)" strokeWidth="1.05" />
+            {/* Delicate outer meniscus refraction rim */}
+            <path d={dropletD} fill="none" stroke="url(#lumaDropRim)" strokeWidth="1.0" />
           </svg>
 
           {/* 5 Icon-Only Tab Buttons */}
@@ -427,7 +435,6 @@ export function LiquidBottomDock({
                   className="liquid-tab-btn"
                   title={t.title}
                   aria-label={t.title}
-                  onClick={() => onSelectTab(t.id)}
                 >
                   <span style={{ transform: `scale(${scale.toFixed(3)})`, display: 'inline-flex' }}>
                     {t.id === 'presets' && <TabPresetsIcon size={20} color={tint} />}

@@ -85,6 +85,7 @@ export function EditorCanvas({
   const [stageSize, setStageSize] = useState({ width: 360, height: 420 });
   const [renderTick, setRenderTick] = useState(0);
   const [contextMenu, setContextMenu] = useState<{ layerId: string; x: number; y: number } | null>(null);
+  const [snapGuides, setSnapGuides] = useState<{ v: boolean; h: boolean }>({ v: false, h: false });
 
   const maxPreviewEdge = useMemo(() => (isLowMemoryOrIosDevice() ? 1280 : 1600), []);
   const previewDims = useMemo(
@@ -269,7 +270,7 @@ export function EditorCanvas({
       const pts = Array.from(pointersRef.current.values());
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       const ratio = dist / pinchStartRef.current.dist;
-      const nextZoom = Math.max(1, Math.min(5, pinchStartRef.current.zoom * ratio));
+      const nextZoom = Math.max(1, Math.min(8, pinchStartRef.current.zoom * ratio));
       onZoomPanChange(nextZoom, pinchStartRef.current.panX, pinchStartRef.current.panY);
       return;
     }
@@ -292,13 +293,22 @@ export function EditorCanvas({
       if (target && !target.isLocked && mode.moved) {
         let nextX = mode.baseX + dx;
         let nextY = mode.baseY + dy;
+        let snapV = false;
+        let snapH = false;
         if (isMagnetEnabled) {
           const snapThresh = 12 / viewport.totalScale;
           const cxMid = doc.canvasWidth / 2;
           const cyMid = doc.canvasHeight / 2;
-          if (Math.abs(nextX - cxMid) < snapThresh) nextX = cxMid;
-          if (Math.abs(nextY - cyMid) < snapThresh) nextY = cyMid;
+          if (Math.abs(nextX - cxMid) < snapThresh) {
+            nextX = cxMid;
+            snapV = true;
+          }
+          if (Math.abs(nextY - cyMid) < snapThresh) {
+            nextY = cyMid;
+            snapH = true;
+          }
         }
+        setSnapGuides((cur) => (cur.v === snapV && cur.h === snapH ? cur : { v: snapV, h: snapH }));
         onUpdateLayerLive(mode.layerId, { x: nextX, y: nextY });
       }
       return;
@@ -339,6 +349,7 @@ export function EditorCanvas({
     pointersRef.current.delete(e.pointerId);
     if (pointersRef.current.size < 2) pinchStartRef.current = null;
     dragRef.current = { type: 'none' };
+    setSnapGuides({ v: false, h: false });
   };
 
   const startHandleDrag = (
@@ -400,7 +411,7 @@ export function EditorCanvas({
         if (!zoomEnabled) return;
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.1 : 0.9;
-        const nextZoom = Math.max(1, Math.min(5, zoom * factor));
+        const nextZoom = Math.max(1, Math.min(8, zoom * factor));
         onZoomPanChange(nextZoom, nextZoom === 1 ? 0 : panX, nextZoom === 1 ? 0 : panY);
       }}
     >
@@ -433,6 +444,38 @@ export function EditorCanvas({
             backgroundImage:
               'linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)',
             backgroundSize: `${viewport.drawnW / 3}px ${viewport.drawnH / 3}px`
+          }}
+        />
+      )}
+
+      {/* Magnet center snap guide lines */}
+      {snapGuides.v && (
+        <div
+          style={{
+            position: 'absolute',
+            left: viewport.originX + viewport.drawnW / 2,
+            top: viewport.originY,
+            width: 1,
+            height: viewport.drawnH,
+            background: '#ffffff',
+            opacity: 0.72,
+            pointerEvents: 'none',
+            zIndex: 8
+          }}
+        />
+      )}
+      {snapGuides.h && (
+        <div
+          style={{
+            position: 'absolute',
+            left: viewport.originX,
+            top: viewport.originY + viewport.drawnH / 2,
+            width: viewport.drawnW,
+            height: 1,
+            background: '#ffffff',
+            opacity: 0.72,
+            pointerEvents: 'none',
+            zIndex: 8
           }}
         />
       )}
@@ -515,15 +558,16 @@ export function EditorCanvas({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: 13,
-                  fontWeight: 700,
                   boxShadow: '0 2px 8px rgba(0,0,0,0.65)',
                   pointerEvents: 'auto',
                   touchAction: 'none',
                   cursor: 'grab'
                 }}
               >
-                ↻
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 10a7.5 7.5 0 0 1 13.2-3.2" />
+                  <polyline points="18.8 3.6 18.6 7.4 14.8 7.1" />
+                </svg>
               </div>
             </>
           )}

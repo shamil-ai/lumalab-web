@@ -2,8 +2,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AiStudioSheet,
   FontDialogModal,
-  LayerSlideDrawer
+  ImageSizeModal,
+  LayerSlideDrawer,
+  QuotesPickerDialog,
+  ShapesPickerModal
 } from './components/AndroidDialogs';
+import {
+  BezierCurveModal,
+  DrawCanvasModal,
+  InteractiveEraserModal
+} from './components/InteractiveToolOverlays';
 import {
   BackgroundAssetPicker,
   PresetsPicker,
@@ -27,6 +35,8 @@ import {
 import {
   AddIcon,
   AlignIcon,
+  ArrowIcon,
+  BezierIcon,
   BgColorIcon,
   BlendingCirclesIcon,
   BrightnessIcon,
@@ -40,6 +50,8 @@ import {
   DeleteIcon,
   DrawIcon,
   EditIcon,
+  EmbossIcon,
+  EraseColorIcon,
   EraseIcon,
   FontAbIcon,
   FormatBIcon,
@@ -53,6 +65,7 @@ import {
   NoiseIcon,
   OpacityHatchedIcon,
   PaddingIcon,
+  PerspectiveIcon,
   PositionIcon,
   ProjectsSquareIcon,
   QuoteDocIcon,
@@ -61,6 +74,7 @@ import {
   Rotate3dIcon,
   RotateDualIcon,
   SaturationIcon,
+  Shadow3dIcon,
   ShadowIcon,
   ShapesIcon,
   SizeIcon,
@@ -118,9 +132,13 @@ import {
 type ActiveOverlayModal =
   | null
   | 'presets'
+  | 'quotes'
   | 'stickers'
   | 'shapes'
   | 'font'
+  | 'draw'
+  | 'bezier'
+  | 'interactive_eraser'
   | 'bg_gallery'
   | 'canvas_size'
   | 'layers'
@@ -247,6 +265,7 @@ export default function App() {
   const [editingTextId, setEditingTextId] = useState<string | null>(null);
   const [exportFormat, setExportFormat] = useState<'image/png' | 'image/jpeg' | 'image/webp'>('image/png');
   const [exportTransparent, setExportTransparent] = useState(false);
+  const [exportScale, setExportScale] = useState<1 | 2>(1);
 
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -439,13 +458,13 @@ export default function App() {
     }));
   };
 
-  const addTextLayer = () => {
+  const addTextLayerWithText = (initialText = 'New Text') => {
     pushHistorySnapshot();
     const id = `txt_${Date.now()}`;
     const layer: TextLayer = {
       id,
       type: 'text',
-      name: `Text ${doc.layers.length + 1}`,
+      name: initialText.slice(0, 18) || `Text ${doc.layers.length + 1}`,
       x: doc.canvasWidth / 2,
       y: doc.canvasHeight / 2,
       width: Math.min(720, doc.canvasWidth * 0.72),
@@ -456,8 +475,8 @@ export default function App() {
       opacity: 1,
       isVisible: true,
       isLocked: false,
-      text: 'New Text',
-      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      text: initialText,
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", "Noto Naskh Arabic", sans-serif',
       fontSize: 78,
       color: '#ffffff',
       gradient: null,
@@ -476,6 +495,41 @@ export default function App() {
     };
     setDoc((p) => ({ ...p, layers: [...p.layers, layer], selectedLayerId: id }));
     setBottomTab('text');
+  };
+
+  const addTextLayer = () => addTextLayerWithText('New Text');
+
+  const commitOverlayDrawingLayer = (res: { dataUrl: string; width: number; height: number; x: number; y: number }, label: string) => {
+    pushHistorySnapshot();
+    const id = `drw_${Date.now()}`;
+    const layer: ImageLayer = {
+      id,
+      type: 'image',
+      name: label,
+      x: res.x,
+      y: res.y,
+      width: res.width,
+      height: res.height,
+      scaleX: 1,
+      scaleY: 1,
+      rotation: 0,
+      opacity: 1,
+      isVisible: true,
+      isLocked: false,
+      imageDataUrl: res.dataUrl,
+      assetName: `${label}.png`,
+      cornerRadius: 0,
+      cropX: 0,
+      cropY: 0,
+      cropW: 1,
+      cropH: 1,
+      brightness: 0,
+      contrast: 0,
+      saturation: 0
+    };
+    setDoc((p) => ({ ...p, layers: [...p.layers, layer], selectedLayerId: id }));
+    setBottomTab('elements');
+    setOverlayModal(null);
   };
 
   const importImageFile = async (file: File) => {
@@ -742,7 +796,8 @@ export default function App() {
 
   const handleExportImage = async () => {
     try {
-      const { blob } = await renderExportBlob(exportFormat, exportTransparent);
+      const cap = isLowMemoryOrIosDevice() ? 1600 : exportScale === 2 ? 2560 : 2048;
+      const { blob } = await renderExportBlob(exportFormat, exportTransparent, cap);
       const ext = exportFormat === 'image/jpeg' ? 'jpg' : exportFormat === 'image/webp' ? 'webp' : 'png';
       const safeName = (doc.projectName || 'LumaLab').replace(/[^a-zA-Z0-9_-]+/g, '_');
       const fileName = `${safeName}.${ext}`;
@@ -793,6 +848,7 @@ export default function App() {
         { id: 'templates', label: 'templates', icon: <QuoteDocIcon size={22} />, onClick: () => setOverlayModal('presets') },
         { id: 'projects', label: 'projects', icon: <ProjectsSquareIcon size={22} />, onClick: () => setOverlayModal('projects') },
         { id: 'open_llp', label: 'open .llp', icon: <ImportIcon />, onClick: () => llpOpenRef.current?.click() },
+        { id: 'quotes', label: 'quotes', icon: <QuoteDocIcon size={22} />, onClick: () => setOverlayModal('quotes') },
         { id: 'img_size', label: 'image size', icon: <ImageSizeIcon />, onClick: () => setOverlayModal('canvas_size') },
         ...ASPECT_PRESETS.map((p) => ({
           id: `ar_${p.id}`,
@@ -811,7 +867,8 @@ export default function App() {
       if (!selectedText) {
         return [
           { id: 'add_text', label: '+ Text', icon: <AddIcon size={22} />, onClick: addTextLayer },
-          { id: 'quotes', label: 'Quotes', icon: <QuoteDocIcon size={22} />, onClick: () => setOverlayModal('presets') }
+          { id: 'quotes', label: 'Quotes', icon: <QuoteDocIcon size={22} />, onClick: () => setOverlayModal('quotes') },
+          { id: 'styles', label: 'Styles', icon: <StylesStarIcon />, onClick: () => setOverlayModal('presets') }
         ];
       }
       return [
@@ -821,8 +878,8 @@ export default function App() {
         { id: 'copy', label: 'copy', icon: <CopyIcon />, onClick: () => duplicateLayer(selectedText.id) },
         { id: 'front', label: 'to front', icon: <ToFrontIcon />, onClick: () => moveLayerDepth(selectedText.id, true) },
         { id: 'back', label: 'to back', icon: <ToBackIcon />, onClick: () => moveLayerDepth(selectedText.id, false) },
-        { id: 'pos', label: 'position', icon: <PositionIcon />, onClick: () => updateLayer(selectedText.id, { x: doc.canvasWidth / 2, y: doc.canvasHeight / 2 }, true) },
-        { id: 'rel_pos', label: 'rel pos', icon: <RelPosIcon />, onClick: () => updateLayer(selectedText.id, { x: doc.canvasWidth / 2, y: doc.canvasHeight / 2 }, true) },
+        { id: 'pos', label: 'position', active: activeTool === 'position', icon: <PositionIcon />, onClick: () => toggleToolDrawer('position') },
+        { id: 'rel_pos', label: 'rel pos', active: activeTool === 'rel_pos', icon: <RelPosIcon />, onClick: () => toggleToolDrawer('rel_pos') },
         { id: 'size', label: 'size', icon: <SizeIcon />, active: activeTool === 'size', onClick: () => toggleToolDrawer('size') },
         { id: 'padding', label: 'padding', icon: <PaddingIcon />, active: activeTool === 'padding', onClick: () => toggleToolDrawer('padding') },
         { id: 'color', label: 'color', icon: <ColorDropIcon />, active: activeTool === 'color', onClick: () => toggleToolDrawer('color') },
@@ -832,26 +889,20 @@ export default function App() {
         { id: 'rotate', label: 'rotate', icon: <RotateDualIcon />, active: activeTool === 'rotate', onClick: () => toggleToolDrawer('rotate') },
         { id: 'mask', label: 'mask', icon: <MaskBezAIcon />, active: activeTool === 'mask' || Boolean(selectedText.maskCircle), onClick: () => toggleToolDrawer('mask') },
         { id: 'font', label: 'font', icon: <FontAbIcon />, onClick: () => setOverlayModal('font') },
-        { id: 'format', label: 'format', active: activeTool === 'format' || selectedText.isBold || selectedText.isItalic, icon: <FormatBIcon />, onClick: () => toggleToolDrawer('format') },
+        { id: 'format', label: 'format', active: activeTool === 'format' || selectedText.isBold || selectedText.isItalic || Boolean(selectedText.isUnderline), icon: <FormatBIcon />, onClick: () => toggleToolDrawer('format') },
         { id: 'curve', label: 'curve', icon: <CurveAbcIcon />, active: activeTool === 'curve' || Math.abs(selectedText.curveAngle ?? 0) >= 3, onClick: () => toggleToolDrawer('curve') },
         { id: 'bg', label: 'background', icon: <TextBgIcon />, active: activeTool === 'text_bg' || Boolean(selectedText.bgEnabled), onClick: () => toggleToolDrawer('text_bg') },
-        {
-          id: 'align',
-          label: 'align',
-          icon: <AlignIcon />,
-          onClick: () => {
-            const order: ('left' | 'center' | 'right')[] = ['left', 'center', 'right'];
-            const next = order[(order.indexOf(selectedText.align) + 1) % order.length];
-            updateLayer(selectedText.id, { align: next }, true);
-          }
-        },
+        { id: 'align', label: 'align', icon: <AlignIcon />, active: activeTool === 'align', onClick: () => toggleToolDrawer('align') },
         { id: 'spacing', label: 'spacing', icon: <SpacingIcon />, active: activeTool === 'spacing', onClick: () => toggleToolDrawer('spacing') },
         { id: 'line_sp', label: 'line spacing', icon: <LineSpacingIcon />, active: activeTool === 'line_sp', onClick: () => toggleToolDrawer('line_sp') },
         { id: 'stroke', label: 'stroke', active: activeTool === 'stroke' || selectedText.strokeWidth > 0, icon: <StrokeIcon />, onClick: () => toggleToolDrawer('stroke') },
         { id: 'shadow', label: 'shadow', active: activeTool === 'shadow' || selectedText.shadowBlur > 0, icon: <ShadowIcon />, onClick: () => toggleToolDrawer('shadow') },
         { id: 'inner_sh', label: 'inner shadow', active: activeTool === 'inner_sh' || (selectedText.innerShadowBlur ?? 0) > 0, icon: <InnerShadowIcon />, onClick: () => toggleToolDrawer('inner_sh') },
-        { id: '3d_rot', label: '3d rotate', active: activeTool === '3d_rot' || Math.abs(selectedText.rotate3dY ?? 0) > 0, icon: <Rotate3dIcon />, onClick: () => toggleToolDrawer('3d_rot') },
+        { id: 'emboss', label: 'emboss', active: activeTool === 'emboss' || Boolean(selectedText.embossEnabled), icon: <EmbossIcon />, onClick: () => toggleToolDrawer('emboss') },
+        { id: 'persp', label: 'perspective', active: activeTool === 'perspective' || Boolean(selectedText.perspectiveSkewX || selectedText.perspectiveSkewY), icon: <PerspectiveIcon />, onClick: () => toggleToolDrawer('perspective') },
+        { id: '3d_rot', label: '3d rotate', active: activeTool === '3d_rot' || Math.abs(selectedText.rotate3dY ?? 0) > 0 || Math.abs(selectedText.rotate3dX ?? 0) > 0, icon: <Rotate3dIcon />, onClick: () => toggleToolDrawer('3d_rot') },
         { id: '3d_text', label: '3d text', active: activeTool === '3d_text' || (selectedText.depth3d ?? 0) > 0, icon: <Text3dIcon />, onClick: () => toggleToolDrawer('3d_text') },
+        { id: '3d_shad', label: '3d shadow', active: activeTool === '3d_shadow' || (selectedText.shadow3dOpacity ?? 0) > 0, icon: <Shadow3dIcon />, onClick: () => toggleToolDrawer('3d_shadow') },
         { id: 'reflection', label: 'reflection', active: activeTool === 'reflection' || (selectedText.reflectionAlpha ?? 0) > 0, icon: <ReflectionIcon />, onClick: () => toggleToolDrawer('reflection') }
       ];
     }
@@ -860,16 +911,18 @@ export default function App() {
       const base: ToolTileSpec[] = [
         { id: 'stickers', label: 'stickers', icon: <StickersIcon />, onClick: () => setOverlayModal('stickers') },
         { id: 'import', label: 'import', icon: <ImportIcon />, onClick: () => galleryInputRef.current?.click() },
+        { id: 'draw', label: 'draw', icon: <DrawIcon />, onClick: () => setOverlayModal('draw') },
         { id: 'shapes', label: 'shapes', icon: <ShapesIcon />, onClick: () => setOverlayModal('shapes') },
-        { id: 'draw', label: 'draw', icon: <DrawIcon />, onClick: () => showToast('Brush Draw ready in Shapes/Overlay tools') }
+        { id: 'bezier', label: 'bezier', icon: <BezierIcon />, onClick: () => setOverlayModal('bezier') },
+        { id: 'arrows', label: 'arrows', icon: <ArrowIcon />, onClick: () => addShapeLayer('arrow') }
       ];
       if (selectedImage || selectedShape) {
         const target = selectedImage || selectedShape!;
         return [
           ...base,
-          { id: 'el_edit', label: 'edit', icon: <EditIcon size={22} />, onClick: () => setOverlayModal(selectedShape ? 'shapes' : 'stickers') },
+          { id: 'el_edit', label: 'edit', icon: <EditIcon size={22} />, onClick: () => toggleToolDrawer(selectedShape ? 'shape_edit' : 'color_filters') },
           { id: 'el_del', label: 'delete', icon: <DeleteIcon size={22} />, onClick: () => deleteLayer(target.id) },
-          { id: 'el_crop', label: 'crop', active: activeTool === 'crop', icon: <CropIcon />, onClick: () => toggleToolDrawer('crop') },
+          { id: 'el_crop', label: 'crop', active: activeTool === 'crop', icon: <CropIcon />, onClick: () => toggleToolDrawer(selectedImage ? 'crop' : 'shape_edit') },
           { id: 'el_copy', label: 'copy', icon: <CopyIcon />, onClick: () => duplicateLayer(target.id) },
           { id: 'el_front', label: 'to front', icon: <ToFrontIcon />, onClick: () => moveLayerDepth(target.id, true) },
           { id: 'el_back', label: 'to back', icon: <ToBackIcon />, onClick: () => moveLayerDepth(target.id, false) },
@@ -880,13 +933,21 @@ export default function App() {
           { id: 'el_tex', label: 'texture', active: activeTool === 'texture', icon: <TextureStripesIcon />, onClick: () => toggleToolDrawer('texture') },
           { id: 'el_opac', label: 'opacity', active: activeTool === 'opacity', icon: <OpacityHatchedIcon />, onClick: () => toggleToolDrawer('opacity') },
           { id: 'el_blend', label: 'blending', active: activeTool === 'blending', icon: <BlendingCirclesIcon />, onClick: () => toggleToolDrawer('blending') },
-          { id: 'el_rot', label: 'rotate', active: activeTool === 'rotate', icon: <RotateDualIcon />, onClick: () => toggleToolDrawer('rotate') },
-          { id: 'el_mask', label: 'mask', active: activeTool === 'mask' || Boolean(target.maskCircle), icon: <MaskBezAIcon />, onClick: () => toggleToolDrawer('mask') },
-          { id: 'el_erase', label: 'erase', active: activeTool === 'erase', icon: <EraseIcon />, onClick: () => toggleToolDrawer('erase') },
+          ...(selectedImage
+            ? [
+                { id: 'el_filters', label: 'color filters', active: activeTool === 'color_filters', icon: <ColorFiltersIcon />, onClick: () => toggleToolDrawer('color_filters') },
+                { id: 'el_erase', label: 'eraser', icon: <EraseIcon />, onClick: () => setOverlayModal('interactive_eraser') },
+                { id: 'el_rmcolor', label: 'erase color', active: activeTool === 'erase_color', icon: <EraseColorIcon />, onClick: () => toggleToolDrawer('erase_color') }
+              ]
+            : []),
           { id: 'el_stroke', label: 'stroke', active: activeTool === 'stroke', icon: <StrokeIcon />, onClick: () => toggleToolDrawer('stroke') },
+          { id: 'el_mask', label: 'mask', active: activeTool === 'mask' || Boolean(target.maskCircle), icon: <MaskBezAIcon />, onClick: () => toggleToolDrawer('mask') },
+          { id: 'el_rot', label: 'rotate', active: activeTool === 'rotate', icon: <RotateDualIcon />, onClick: () => toggleToolDrawer('rotate') },
+          { id: 'el_persp', label: 'perspective', active: activeTool === 'perspective', icon: <PerspectiveIcon />, onClick: () => toggleToolDrawer('perspective') },
+          { id: 'el_3drot', label: '3d rotate', active: activeTool === '3d_rot', icon: <Rotate3dIcon />, onClick: () => toggleToolDrawer('3d_rot') },
           { id: 'el_shadow', label: 'shadow', active: activeTool === 'shadow', icon: <ShadowIcon />, onClick: () => toggleToolDrawer('shadow') },
           { id: 'el_inner', label: 'inner shadow', active: activeTool === 'inner_sh', icon: <InnerShadowIcon />, onClick: () => toggleToolDrawer('inner_sh') },
-          { id: 'el_3drot', label: '3d rotate', active: activeTool === '3d_rot', icon: <Rotate3dIcon />, onClick: () => toggleToolDrawer('3d_rot') }
+          { id: 'el_emboss', label: 'emboss', active: activeTool === 'emboss', icon: <EmbossIcon />, onClick: () => toggleToolDrawer('emboss') }
         ];
       }
       return base;
@@ -948,11 +1009,15 @@ export default function App() {
         totalPacksCount={assetSnapshot.totalPacks}
         isStandalone={installedStandalone}
         onAddText={addTextLayer}
+        onAddDate={() => addTextLayerWithText(new Date().toLocaleDateString())}
         onOpenStickers={() => setOverlayModal('stickers')}
         onOpenShapes={() => setOverlayModal('shapes')}
         onPickGalleryImage={() => galleryInputRef.current?.click()}
+        onOpenDraw={() => setOverlayModal('draw')}
         onImportLlp={() => llpOpenRef.current?.click()}
         onOpenPresetsModal={() => setOverlayModal('presets')}
+        onOpenQuotesModal={() => setOverlayModal('quotes')}
+        onUseBgFromGallery={() => bgGalleryInputRef.current?.click()}
         onSaveOfflineProject={handleSaveOfflineProject}
         onSaveAsLlp={handleSaveAsLlp}
         onOpenExportModal={() => setOverlayModal('export')}
@@ -965,8 +1030,8 @@ export default function App() {
         onOpenAboutModal={() => setOverlayModal('about')}
         onQuickEdit={() => {
           if (selectedText) setEditingTextId(selectedText.id);
-          else if (selectedShape) toggleToolDrawer('color');
-          else if (selectedImage) toggleToolDrawer('opacity');
+          else if (selectedShape) toggleToolDrawer('shape_edit');
+          else if (selectedImage) toggleToolDrawer('color_filters');
         }}
         onQuickDelete={() => {
           if (selectedLayer) deleteLayer(selectedLayer.id);
@@ -1238,6 +1303,13 @@ export default function App() {
                 </button>
               ))}
             </div>
+            <div className="control-row">
+              {([1, 2] as const).map((s) => (
+                <button key={s} type="button" className={`chip-btn ${exportScale === s ? 'active' : ''}`} onClick={() => setExportScale(s)}>
+                  {s}x Resolution
+                </button>
+              ))}
+            </div>
             {exportFormat !== 'image/jpeg' && (
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12 }}>
                 <input type="checkbox" checked={exportTransparent} onChange={(e) => setExportTransparent(e.target.checked)} />
@@ -1250,6 +1322,54 @@ export default function App() {
         </div>
       )}
 
+      <QuotesPickerDialog
+        open={overlayModal === 'quotes'}
+        onPickQuote={(q) => addTextLayerWithText(q)}
+        onDismiss={() => setOverlayModal(null)}
+      />
+
+      <ShapesPickerModal
+        open={overlayModal === 'shapes'}
+        onSelectShape={addShapeLayer}
+        onClose={() => setOverlayModal(null)}
+      />
+
+      <ImageSizeModal
+        open={overlayModal === 'canvas_size'}
+        width={doc.canvasWidth}
+        height={doc.canvasHeight}
+        onApply={(nextW, nextH) => {
+          pushHistorySnapshot();
+          setDoc((prev) => ({ ...prev, canvasWidth: nextW, canvasHeight: nextH }));
+        }}
+        onClose={() => setOverlayModal(null)}
+      />
+
+      <DrawCanvasModal
+        open={overlayModal === 'draw'}
+        canvasWidth={doc.canvasWidth}
+        canvasHeight={doc.canvasHeight}
+        onCommit={(res) => commitOverlayDrawingLayer(res, 'Drawing')}
+        onClose={() => setOverlayModal(null)}
+      />
+
+      <BezierCurveModal
+        open={overlayModal === 'bezier'}
+        canvasWidth={doc.canvasWidth}
+        canvasHeight={doc.canvasHeight}
+        onCommit={(res) => commitOverlayDrawingLayer(res, 'Bezier Curve')}
+        onClose={() => setOverlayModal(null)}
+      />
+
+      <InteractiveEraserModal
+        open={overlayModal === 'interactive_eraser'}
+        layer={selectedImage}
+        onCommitDataUrl={(nextDataUrl) => {
+          if (selectedImage) updateLayer(selectedImage.id, { imageDataUrl: nextDataUrl }, true);
+        }}
+        onClose={() => setOverlayModal(null)}
+      />
+
       {overlayModal === 'about' && (
         <div className="modal-backdrop" onClick={() => setOverlayModal(null)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
@@ -1261,51 +1381,6 @@ export default function App() {
               <strong>LumaLab Studio PWA v{APP_VERSION}</strong><br />
               Offline-first monochrome graphic design studio compatible with LumaLab Android `.llp` &amp; `.llpack` offline packs.
             </p>
-          </div>
-        </div>
-      )}
-
-      {overlayModal === 'shapes' && (
-        <div className="modal-backdrop" onClick={() => setOverlayModal(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong>Add Shape</strong>
-              <button type="button" className="icon-btn" onClick={() => setOverlayModal(null)}><CloseIcon /></button>
-            </div>
-            <div className="control-row">
-              {(['rect', 'rounded', 'circle', 'line', 'badge'] as ShapeKind[]).map((k) => (
-                <button key={k} type="button" className="chip-btn" onClick={() => addShapeLayer(k)}>
-                  {k[0].toUpperCase() + k.slice(1)}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {overlayModal === 'canvas_size' && (
-        <div className="modal-backdrop" onClick={() => setOverlayModal(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong>Image Size</strong>
-              <button type="button" className="icon-btn" onClick={() => setOverlayModal(null)}><CloseIcon /></button>
-            </div>
-            <div className="control-row">
-              {ASPECT_PRESETS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  className={`chip-btn ${doc.canvasWidth === p.width && doc.canvasHeight === p.height ? 'active' : ''}`}
-                  onClick={() => {
-                    pushHistorySnapshot();
-                    setDoc((prev) => ({ ...prev, canvasWidth: p.width, canvasHeight: p.height }));
-                    setOverlayModal(null);
-                  }}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       )}
