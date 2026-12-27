@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  CloudDownload,
   Download,
   FileArchive,
+  MoreVertical,
   Redo2,
   Save,
   Search,
@@ -15,6 +17,7 @@ import {
   InstallPromptModal,
   isStandalonePwa
 } from './components/InstallPromptModal';
+import { OfflinePacksModal } from './components/OfflinePacksModal';
 import { ToolPanels } from './components/ToolPanels';
 import { exportProjectToLlpBlob, importProjectFromLlpFile } from './engine/llpCodec';
 import {
@@ -24,6 +27,11 @@ import {
   preloadProjectImages,
   renderProjectToCanvas
 } from './engine/renderEngine';
+import {
+  AssetManagerSnapshot,
+  AssetPackManager,
+  ManifestAssetItem
+} from './storage/AssetPackManager';
 import {
   deleteProjectFromDb,
   listCustomFontsFromDb,
@@ -37,6 +45,7 @@ import {
   CanvasLayer,
   CustomFontRecord,
   EditorTab,
+  GradientConfig,
   ImageLayer,
   ProjectDocument,
   SavedProjectSummary,
@@ -46,6 +55,24 @@ import {
 } from './types/editor';
 
 const MAX_HISTORY = 25;
+
+interface TextStylePayload {
+  id: string;
+  name: string;
+  color: string;
+  gradient: GradientConfig | null;
+  fontId: string | null;
+  fontFamily: string | null;
+  isBold: boolean;
+  isItalic: boolean;
+  strokeColor: string;
+  strokeWidth: number;
+  shadowColor: string;
+  shadowBlur: number;
+  shadowOffsetX: number;
+  shadowOffsetY: number;
+  letterSpacing: number;
+}
 
 function createInitialDoc(): ProjectDocument {
   const headlineId = 'layer_welcome_title';
@@ -123,6 +150,20 @@ export default function App() {
   const [savedProjects, setSavedProjects] = useState<SavedProjectSummary[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
+  const [assetSnapshot, setAssetSnapshot] = useState<AssetManagerSnapshot>(() => ({
+    manifest: null,
+    packStatuses: {},
+    autoDownloadEnabled: true,
+    isPaused: false,
+    activePackId: null,
+    activePackProgress: 0,
+    downloadedCount: 0,
+    totalPacks: 0,
+    storageNotice: null,
+    bundledFontsReady: []
+  }));
+  const [packsModalOpen, setPacksModalOpen] = useState(false);
+
   const [editingTextId, setEditingTextId] = useState<string | null>(null);
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [exportFormat, setExportFormat] = useState<'image/png' | 'image/jpeg' | 'image/webp'>('image/png');
@@ -141,6 +182,15 @@ export default function App() {
     const t = window.setTimeout(() => setToast(null), 2600);
     return () => window.clearTimeout(t);
   }, [toast]);
+
+  useEffect(() => {
+    const unsub = AssetPackManager.subscribe(setAssetSnapshot);
+    AssetPackManager.init();
+    return () => {
+      unsub();
+      AssetPackManager.revokeAllObjectUrls();
+    };
+  }, []);
 
   useEffect(() => {
     const onBeforeInstall = (e: Event) => {
@@ -280,6 +330,162 @@ export default function App() {
     } catch {
       showToast('Could not import image.');
     }
+  };
+
+  const handleSelectSticker = async (packId: string, item: ManifestAssetItem) => {
+    const dataUrl = await AssetPackManager.getAssetDataUrl(packId, item);
+    if (!dataUrl) {
+      showToast('Failed to load sticker pack');
+      return;
+    }
+    const img = await new Promise<HTMLImageElement>((res, rej) => {
+      const el = new Image();
+      el.onload = () => res(el);
+      el.onerror = () => rej(new Error('Sticker decode failed'));
+      el.src = dataUrl;
+    });
+    const ratio = (img.naturalHeight || 1) / Math.max(1, img.naturalWidth || 1);
+    const w = Math.min(doc.canvasWidth * 0.45, 420);
+    const h = Math.max(50, w * ratio);
+    pushHistorySnapshot();
+    const id = `stk_${Date.now()}`;
+    const layer: ImageLayer = {
+      id,
+      type: 'image',
+      name: item.title,
+      x: doc.canvasWidth / 2,
+      y: doc.canvasHeight / 2,
+      width: w,
+      height: h,
+      scaleX: 1,
+      scaleY: 1,
+      rotation: 0,
+      opacity: 1,
+      isVisible: true,
+      isLocked: false,
+      imageDataUrl: dataUrl,
+      assetName: item.title,
+      cornerRadius: 0,
+      cropX: 0,
+      cropY: 0,
+      cropW: 1,
+      cropH: 1,
+      brightness: 0,
+      contrast: 0,
+      saturation: 0
+    };
+    setDoc((p) => ({ ...p, layers: [...p.layers, layer], selectedLayerId: id }));
+    showToast(`Added: ${item.title}`);
+  };
+
+  const handleSelectBgAsset = async (packId: string, item: ManifestAssetItem) => {
+    const dataUrl = await AssetPackManager.getAssetDataUrl(packId, item);
+    if (!dataUrl) {
+      showToast('Failed to load background pack');
+      return;
+    }
+    pushHistorySnapshot();
+    setDoc((p) => ({
+      ...p,
+      background: { type: 'image', imageDataUrl: dataUrl, assetName: item.title }
+    }));
+    showToast(`Background: ${item.title}`);
+  };
+
+  const handleSelectTextureAsset = async (layerId: string, packId: string, item: ManifestAssetItem) => {
+    const dataUrl = await AssetPackManager.getAssetDataUrl(packId, item);
+    if (!dataUrl) {
+      showToast('Failed to load texture pack');
+      return;
+    }
+    updateLayer(layerId, { textureDataUrl: dataUrl, textureScale: 1 }, true);
+    showToast(`Applied texture: ${item.title}`);
+  };
+
+  const handleApplyPreset = async (packId: string, item: ManifestAssetItem) => {
+    const presetDoc = await AssetPackManager.getAssetJson<Partial<ProjectDocument>>(packId, item);
+    if (!presetDoc) {
+      showToast('Failed to load preset pack');
+      return;
+    }
+    pushHistorySnapshot();
+    const layers = Array.isArray(presetDoc.layers) ? (presetDoc.layers as CanvasLayer[]) : [];
+    setDoc({
+      projectId: `proj_${Date.now()}`,
+      projectName: item.title,
+      canvasWidth: presetDoc.canvasWidth || 1080,
+      canvasHeight: presetDoc.canvasHeight || 1080,
+      background: presetDoc.background || { type: 'solid', color: '#262626' },
+      layers,
+      selectedLayerId: layers[layers.length - 1]?.id ?? null,
+      updatedAt: Date.now()
+    });
+    showToast(`Loaded preset: ${item.title}`);
+  };
+
+  const handleApplyTextStyle = async (packId: string, item: ManifestAssetItem) => {
+    await AssetPackManager.ensurePackDownloaded('fonts_bundled');
+    const styleDef = await AssetPackManager.getAssetJson<TextStylePayload>(packId, item);
+    if (!styleDef) {
+      showToast('Failed to load style pack');
+      return;
+    }
+    const sel = doc.layers.find((l) => l.id === doc.selectedLayerId && l.type === 'text') as TextLayer | undefined;
+    const stylePatch: Partial<TextLayer> = {
+      color: styleDef.color || '#ffffff',
+      gradient: styleDef.gradient || null,
+      isBold: styleDef.isBold,
+      isItalic: styleDef.isItalic,
+      strokeColor: styleDef.strokeColor || '#000000',
+      strokeWidth: styleDef.strokeWidth || 0,
+      shadowColor: styleDef.shadowColor || 'rgba(0,0,0,0.6)',
+      shadowBlur: styleDef.shadowBlur || 0,
+      shadowOffsetX: styleDef.shadowOffsetX || 0,
+      shadowOffsetY: styleDef.shadowOffsetY || 0,
+      letterSpacing: styleDef.letterSpacing || 0
+    };
+    if (styleDef.fontFamily) stylePatch.fontFamily = styleDef.fontFamily;
+
+    if (sel) {
+      updateLayer(sel.id, stylePatch, true);
+    } else {
+      pushHistorySnapshot();
+      const id = `txt_${Date.now()}`;
+      const newLayer: TextLayer = {
+        id,
+        type: 'text',
+        name: item.title,
+        x: doc.canvasWidth / 2,
+        y: doc.canvasHeight / 2,
+        width: 720,
+        height: 180,
+        scaleX: 1,
+        scaleY: 1,
+        rotation: 0,
+        opacity: 1,
+        isVisible: true,
+        isLocked: false,
+        text: 'Styled Text',
+        fontFamily: styleDef.fontFamily || '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: 88,
+        color: stylePatch.color || '#ffffff',
+        gradient: stylePatch.gradient ?? null,
+        align: 'center',
+        direction: 'auto',
+        isBold: stylePatch.isBold ?? true,
+        isItalic: stylePatch.isItalic ?? false,
+        strokeColor: stylePatch.strokeColor || '#000000',
+        strokeWidth: stylePatch.strokeWidth ?? 0,
+        shadowColor: stylePatch.shadowColor || '#000000',
+        shadowBlur: stylePatch.shadowBlur ?? 0,
+        shadowOffsetX: stylePatch.shadowOffsetX ?? 0,
+        shadowOffsetY: stylePatch.shadowOffsetY ?? 0,
+        letterSpacing: stylePatch.letterSpacing ?? 0,
+        lineHeight: 1.25
+      };
+      setDoc((p) => ({ ...p, layers: [...p.layers, newLayer], selectedLayerId: id }));
+    }
+    showToast(`Applied style: ${item.title}`);
   };
 
   const addShapeLayer = (kind: ShapeKind) => {
@@ -488,6 +694,19 @@ export default function App() {
           >
             <Search size={15} />
           </button>
+          <button
+            type="button"
+            className="icon-btn pill-outline"
+            onClick={() => setPacksModalOpen(true)}
+            title="Offline Assets & Packs"
+          >
+            <CloudDownload size={14} />
+            <span>
+              {assetSnapshot.activePackId
+                ? `${assetSnapshot.downloadedCount}/${assetSnapshot.totalPacks}…`
+                : `${assetSnapshot.downloadedCount}/${assetSnapshot.totalPacks}`}
+            </span>
+          </button>
           <button type="button" className="icon-btn" onClick={handleSaveOfflineProject} title="Save Project Offline">
             <Save size={15} />
           </button>
@@ -510,6 +729,9 @@ export default function App() {
               <span>Install App</span>
             </button>
           )}
+          <button type="button" className="icon-btn" onClick={() => setPacksModalOpen(true)} title="Offline Asset Manager">
+            <MoreVertical size={15} />
+          </button>
         </div>
       </header>
 
@@ -542,11 +764,18 @@ export default function App() {
           activeTab={activeTab}
           onChangeTab={setActiveTab}
           doc={doc}
+          assetSnapshot={assetSnapshot}
           customFonts={customFonts}
           savedProjects={savedProjects}
           onAddText={addTextLayer}
           onImportImage={importImageFile}
           onAddShape={addShapeLayer}
+          onSelectSticker={handleSelectSticker}
+          onSelectBgAsset={handleSelectBgAsset}
+          onSelectTextureAsset={handleSelectTextureAsset}
+          onApplyPreset={handleApplyPreset}
+          onApplyTextStyle={handleApplyTextStyle}
+          onOpenPacksModal={() => setPacksModalOpen(true)}
           onUploadFont={handleUploadFont}
           onUpdateLayer={updateLayer}
           onUpdateBackground={(bg) => {
@@ -664,6 +893,12 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <OfflinePacksModal
+        open={packsModalOpen}
+        onClose={() => setPacksModalOpen(false)}
+        snapshot={assetSnapshot}
+      />
 
       <InstallPromptModal
         open={installModalOpen}

@@ -257,10 +257,35 @@ function renderBackground(
   }
 }
 
-function drawShapeLayer(ctx: CanvasRenderingContext2D, layer: ShapeLayer) {
+function createTexturePatternFill(
+  ctx: CanvasRenderingContext2D,
+  textureUrl: string | null | undefined,
+  textureScale: number | undefined,
+  imageCache: Map<string, HTMLImageElement>
+): CanvasPattern | null {
+  if (!textureUrl) return null;
+  const img = imageCache.get(textureUrl);
+  if (!img || !img.complete || img.naturalWidth <= 0) return null;
+  const pat = ctx.createPattern(img, 'repeat');
+  if (!pat) return null;
+  const s = Math.max(0.2, Math.min(4, textureScale ?? 1));
+  if (typeof DOMMatrix !== 'undefined' && 'setTransform' in pat) {
+    pat.setTransform(new DOMMatrix().scale(s, s));
+  }
+  return pat;
+}
+
+function drawShapeLayer(
+  ctx: CanvasRenderingContext2D,
+  layer: ShapeLayer,
+  imageCache: Map<string, HTMLImageElement>
+) {
   const hw = layer.width / 2;
   const hh = layer.height / 2;
-  const fill = layer.fillGradient
+  const texPat = createTexturePatternFill(ctx, layer.textureDataUrl, layer.textureScale, imageCache);
+  const fill: string | CanvasGradient | CanvasPattern = texPat
+    ? texPat
+    : layer.fillGradient
     ? createCanvasGradient(ctx, layer.fillGradient, -hw, -hh, layer.width, layer.height)
     : layer.fillColor;
 
@@ -328,20 +353,44 @@ function drawImageLayer(
     if ('filter' in ctx) {
       ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
     }
+    if (layer.shadowBlur && layer.shadowBlur > 0) {
+      ctx.shadowColor = layer.shadowColor || 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = layer.shadowBlur;
+    }
     const sx = Math.max(0, Math.min(0.95, layer.cropX)) * img.naturalWidth;
     const sy = Math.max(0, Math.min(0.95, layer.cropY)) * img.naturalHeight;
     const sw = Math.max(1, Math.min(1 - layer.cropX, layer.cropW) * img.naturalWidth);
     const sh = Math.max(1, Math.min(1 - layer.cropY, layer.cropH) * img.naturalHeight);
     ctx.drawImage(img, sx, sy, sw, sh, -hw, -hh, layer.width, layer.height);
     ctx.filter = 'none';
+    if (layer.tintColor && (layer.tintAlpha ?? 0) > 0.01) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.globalAlpha = Math.max(0, Math.min(1, layer.tintAlpha ?? 0.5));
+      ctx.fillStyle = layer.tintColor;
+      ctx.fillRect(-hw, -hh, layer.width, layer.height);
+      ctx.restore();
+    }
   } else {
     ctx.fillStyle = '#333333';
     ctx.fillRect(-hw, -hh, layer.width, layer.height);
   }
   ctx.restore();
+  if (layer.borderWidth && layer.borderWidth > 0) {
+    ctx.save();
+    drawRoundedRectPath(ctx, -hw, -hh, layer.width, layer.height, layer.cornerRadius);
+    ctx.strokeStyle = layer.borderColor || '#ffffff';
+    ctx.lineWidth = layer.borderWidth;
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
-function drawTextLayer(ctx: CanvasRenderingContext2D, layer: TextLayer) {
+function drawTextLayer(
+  ctx: CanvasRenderingContext2D,
+  layer: TextLayer,
+  imageCache: Map<string, HTMLImageElement>
+) {
   const bounds = computeLayerLocalBounds(layer, ctx);
   const lines = bounds.lines || [layer.text];
   const lineH = bounds.lineHeightPx || layer.fontSize * 1.25;
@@ -378,7 +427,10 @@ function drawTextLayer(ctx: CanvasRenderingContext2D, layer: TextLayer) {
   }
 
   const startY = -((lines.length - 1) * lineH) / 2;
-  const fillStyle = layer.gradient
+  const texPat = createTexturePatternFill(ctx, layer.textureDataUrl, layer.textureScale, imageCache);
+  const fillStyle: string | CanvasGradient | CanvasPattern = texPat
+    ? texPat
+    : layer.gradient
     ? createCanvasGradient(ctx, layer.gradient, -hw, -hh, bounds.width, bounds.height)
     : layer.color;
 
@@ -410,9 +462,9 @@ export function renderProjectToCanvas(
     ctx.scale(layer.scaleX, layer.scaleY);
     ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
 
-    if (layer.type === 'shape') drawShapeLayer(ctx, layer);
+    if (layer.type === 'shape') drawShapeLayer(ctx, layer, imageCache);
     else if (layer.type === 'image') drawImageLayer(ctx, layer, imageCache);
-    else drawTextLayer(ctx, layer);
+    else drawTextLayer(ctx, layer, imageCache);
 
     ctx.restore();
   }
@@ -428,6 +480,7 @@ export async function preloadProjectImages(
   }
   for (const l of doc.layers) {
     if (l.type === 'image' && l.imageDataUrl) urls.add(l.imageDataUrl);
+    if ((l.type === 'text' || l.type === 'shape') && l.textureDataUrl) urls.add(l.textureDataUrl);
   }
   const tasks: Promise<void>[] = [];
   urls.forEach((url) => {

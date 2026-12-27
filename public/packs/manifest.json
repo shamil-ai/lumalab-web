@@ -1,0 +1,5387 @@
+{
+  "version": "1.1.0",
+  "generatedAt": "2026-12-27T01:21:47.465Z",
+  "totalPacks": 7,
+  "totalItems": 368,
+  "totalPackBytes": 22821041,
+  "counts": {
+    "stickers": 169,
+    "backgrounds": 48,
+    "textures": 25,
+    "fonts": 7,
+    "presets": 41,
+    "textstyles": 78
+  },
+  "packs": [
+    {
+      "id": "stickers_3d",
+      "type": "sticker",
+      "name": "3D Graphics & Icons",
+      "category": "3D Elements",
+      "itemCount": 56,
+      "sizeBytes": 7517553,
+      "packUrl": "./packs/stickers_3d.llpack",
+      "items": [
+        {
+          "id": "3d/3D_Chrome_Sparkles/chrome_sparkle_4pt.png",
+          "title": "Chrome Sparkle 4Pt",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "chrome sparkle 4pt"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/chrome_sparkle_4pt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/chrome_sparkle_4pt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 101055
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/chrome_sparkle_sharp.png",
+          "title": "Chrome Sparkle Sharp",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "chrome sparkle sharp"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/chrome_sparkle_sharp.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/chrome_sparkle_sharp_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 48757
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/chrome_sparkle_tilted.png",
+          "title": "Chrome Sparkle Tilted",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "chrome sparkle tilted"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/chrome_sparkle_tilted.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/chrome_sparkle_tilted_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 93957
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/chrome_sparkle_trio.png",
+          "title": "Chrome Sparkle Trio",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "chrome sparkle trio"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/chrome_sparkle_trio.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/chrome_sparkle_trio_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 93086
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/chrome_star_6pt.png",
+          "title": "Chrome Star 6Pt",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "chrome star 6pt"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/chrome_star_6pt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/chrome_star_6pt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 164735
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/chrome_star_8pt.png",
+          "title": "Chrome Star 8Pt",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "chrome star 8pt"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/chrome_star_8pt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/chrome_star_8pt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 162370
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/glass_cyan_sparkle.png",
+          "title": "Glass Cyan Sparkle",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "glass cyan sparkle"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/glass_cyan_sparkle.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/glass_cyan_sparkle_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 75365
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/glass_pink_sparkle.png",
+          "title": "Glass Pink Sparkle",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "glass pink sparkle"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/glass_pink_sparkle.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/glass_pink_sparkle_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 79122
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/gold_sparkle_4pt.png",
+          "title": "Gold Sparkle 4Pt",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "gold sparkle 4pt"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/gold_sparkle_4pt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/gold_sparkle_4pt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 87551
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/holo_sparkle_4pt.png",
+          "title": "Holo Sparkle 4Pt",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "holo sparkle 4pt"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/holo_sparkle_4pt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/holo_sparkle_4pt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 109386
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/holo_sparkle_trio.png",
+          "title": "Holo Sparkle Trio",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "holo sparkle trio"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/holo_sparkle_trio.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/holo_sparkle_trio_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 98830
+        },
+        {
+          "id": "3d/3D_Chrome_Sparkles/holo_star_8pt.png",
+          "title": "Holo Star 8Pt",
+          "category": "Chrome Sparkles",
+          "tags": [
+            "chrome sparkles",
+            "3d",
+            "sticker",
+            "holo star 8pt"
+          ],
+          "zipPath": "3d/3D_Chrome_Sparkles/holo_star_8pt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Chrome_Sparkles/holo_star_8pt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 182540
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/chrome_plus_metal.png",
+          "title": "Chrome Plus Metal",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "chrome plus metal"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/chrome_plus_metal.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/chrome_plus_metal_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 113242
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/chrome_ring_torus.png",
+          "title": "Chrome Ring Torus",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "chrome ring torus"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/chrome_ring_torus.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/chrome_ring_torus_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 228124
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/chrome_sphere_silver.png",
+          "title": "Chrome Sphere Silver",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "chrome sphere silver"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/chrome_sphere_silver.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/chrome_sphere_silver_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 164888
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/glass_flower_ice.png",
+          "title": "Glass Flower Ice",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "glass flower ice"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/glass_flower_ice.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/glass_flower_ice_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 142928
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/glass_flower_rose.png",
+          "title": "Glass Flower Rose",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "glass flower rose"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/glass_flower_rose.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/glass_flower_rose_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 141303
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/glass_heart_ruby.png",
+          "title": "Glass Heart Ruby",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "glass heart ruby"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/glass_heart_ruby.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/glass_heart_ruby_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 132882
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/glass_pill_silver.png",
+          "title": "Glass Pill Silver",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "glass pill silver"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/glass_pill_silver.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/glass_pill_silver_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 65291
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/glass_plus_cobalt.png",
+          "title": "Glass Plus Cobalt",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "glass plus cobalt"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/glass_plus_cobalt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/glass_plus_cobalt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 71030
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/glass_ring_cobalt.png",
+          "title": "Glass Ring Cobalt",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "glass ring cobalt"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/glass_ring_cobalt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/glass_ring_cobalt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 155588
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/glass_sphere_blue.png",
+          "title": "Glass Sphere Blue",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "glass sphere blue"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/glass_sphere_blue.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/glass_sphere_blue_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 110297
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/glass_sphere_pink.png",
+          "title": "Glass Sphere Pink",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "glass sphere pink"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/glass_sphere_pink.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/glass_sphere_pink_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 112719
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/holo_diamond_crystal.png",
+          "title": "Holo Diamond Crystal",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "holo diamond crystal"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/holo_diamond_crystal.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/holo_diamond_crystal_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 87760
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/holo_plus_prism.png",
+          "title": "Holo Plus Prism",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "holo plus prism"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/holo_plus_prism.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/holo_plus_prism_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 160720
+        },
+        {
+          "id": "3d/3D_Glass_Shapes/holo_ring_iridescent.png",
+          "title": "Holo Ring Iridescent",
+          "category": "Glass Shapes",
+          "tags": [
+            "glass shapes",
+            "3d",
+            "sticker",
+            "holo ring iridescent"
+          ],
+          "zipPath": "3d/3D_Glass_Shapes/holo_ring_iridescent.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Glass_Shapes/holo_ring_iridescent_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 264843
+        },
+        {
+          "id": "3d/3D_Holographic/3d_orb_cyber_blue.png",
+          "title": "3D Orb Cyber Blue",
+          "category": "Holographic",
+          "tags": [
+            "holographic",
+            "3d",
+            "sticker",
+            "3d orb cyber blue"
+          ],
+          "zipPath": "3d/3D_Holographic/3d_orb_cyber_blue.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Holographic/3d_orb_cyber_blue_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 115198
+        },
+        {
+          "id": "3d/3D_Holographic/3d_orb_emerald_aura.png",
+          "title": "3D Orb Emerald Aura",
+          "category": "Holographic",
+          "tags": [
+            "holographic",
+            "3d",
+            "sticker",
+            "3d orb emerald aura"
+          ],
+          "zipPath": "3d/3D_Holographic/3d_orb_emerald_aura.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Holographic/3d_orb_emerald_aura_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 72407
+        },
+        {
+          "id": "3d/3D_Holographic/3d_orb_neon_violet.png",
+          "title": "3D Orb Neon Violet",
+          "category": "Holographic",
+          "tags": [
+            "holographic",
+            "3d",
+            "sticker",
+            "3d orb neon violet"
+          ],
+          "zipPath": "3d/3D_Holographic/3d_orb_neon_violet.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Holographic/3d_orb_neon_violet_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 59285
+        },
+        {
+          "id": "3d/3D_Holographic/3d_orb_sunset_glow.png",
+          "title": "3D Orb Sunset Glow",
+          "category": "Holographic",
+          "tags": [
+            "holographic",
+            "3d",
+            "sticker",
+            "3d orb sunset glow"
+          ],
+          "zipPath": "3d/3D_Holographic/3d_orb_sunset_glow.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Holographic/3d_orb_sunset_glow_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 107784
+        },
+        {
+          "id": "3d/3D_Holographic/holo_cd_classic.png",
+          "title": "Holo Cd Classic",
+          "category": "Holographic",
+          "tags": [
+            "holographic",
+            "3d",
+            "sticker",
+            "holo cd classic"
+          ],
+          "zipPath": "3d/3D_Holographic/holo_cd_classic.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Holographic/holo_cd_classic_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 183520
+        },
+        {
+          "id": "3d/3D_Holographic/holo_cd_cyber.png",
+          "title": "Holo Cd Cyber",
+          "category": "Holographic",
+          "tags": [
+            "holographic",
+            "3d",
+            "sticker",
+            "holo cd cyber"
+          ],
+          "zipPath": "3d/3D_Holographic/holo_cd_cyber.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Holographic/holo_cd_cyber_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 184928
+        },
+        {
+          "id": "3d/3D_Holographic/holo_cd_gold.png",
+          "title": "Holo Cd Gold",
+          "category": "Holographic",
+          "tags": [
+            "holographic",
+            "3d",
+            "sticker",
+            "holo cd gold"
+          ],
+          "zipPath": "3d/3D_Holographic/holo_cd_gold.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Holographic/holo_cd_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 185578
+        },
+        {
+          "id": "3d/3D_Holographic/holo_cd_violet.png",
+          "title": "Holo Cd Violet",
+          "category": "Holographic",
+          "tags": [
+            "holographic",
+            "3d",
+            "sticker",
+            "holo cd violet"
+          ],
+          "zipPath": "3d/3D_Holographic/holo_cd_violet.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Holographic/holo_cd_violet_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 183955
+        },
+        {
+          "id": "3d/3D_Wireframe/perspective_grid_neon_cyan.png",
+          "title": "Perspective Grid Neon Cyan",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "perspective grid neon cyan"
+          ],
+          "zipPath": "3d/3D_Wireframe/perspective_grid_neon_cyan.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/perspective_grid_neon_cyan_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 135504
+        },
+        {
+          "id": "3d/3D_Wireframe/perspective_grid_white.png",
+          "title": "Perspective Grid White",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "perspective grid white"
+          ],
+          "zipPath": "3d/3D_Wireframe/perspective_grid_white.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/perspective_grid_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 78677
+        },
+        {
+          "id": "3d/3D_Wireframe/vortex_spiral_gold.png",
+          "title": "Vortex Spiral Gold",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "vortex spiral gold"
+          ],
+          "zipPath": "3d/3D_Wireframe/vortex_spiral_gold.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/vortex_spiral_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 256496
+        },
+        {
+          "id": "3d/3D_Wireframe/vortex_spiral_white.png",
+          "title": "Vortex Spiral White",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "vortex spiral white"
+          ],
+          "zipPath": "3d/3D_Wireframe/vortex_spiral_white.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/vortex_spiral_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 176010
+        },
+        {
+          "id": "3d/3D_Wireframe/warped_mesh_black.png",
+          "title": "Warped Mesh Black",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "warped mesh black"
+          ],
+          "zipPath": "3d/3D_Wireframe/warped_mesh_black.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/warped_mesh_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 190921
+        },
+        {
+          "id": "3d/3D_Wireframe/warped_mesh_cyan.png",
+          "title": "Warped Mesh Cyan",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "warped mesh cyan"
+          ],
+          "zipPath": "3d/3D_Wireframe/warped_mesh_cyan.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/warped_mesh_cyan_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 218549
+        },
+        {
+          "id": "3d/3D_Wireframe/warped_mesh_white.png",
+          "title": "Warped Mesh White",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "warped mesh white"
+          ],
+          "zipPath": "3d/3D_Wireframe/warped_mesh_white.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/warped_mesh_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 134502
+        },
+        {
+          "id": "3d/3D_Wireframe/wireframe_globe_black.png",
+          "title": "Wireframe Globe Black",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "wireframe globe black"
+          ],
+          "zipPath": "3d/3D_Wireframe/wireframe_globe_black.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/wireframe_globe_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 194510
+        },
+        {
+          "id": "3d/3D_Wireframe/wireframe_globe_cyan.png",
+          "title": "Wireframe Globe Cyan",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "wireframe globe cyan"
+          ],
+          "zipPath": "3d/3D_Wireframe/wireframe_globe_cyan.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/wireframe_globe_cyan_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 219707
+        },
+        {
+          "id": "3d/3D_Wireframe/wireframe_globe_white.png",
+          "title": "Wireframe Globe White",
+          "category": "Wireframe",
+          "tags": [
+            "wireframe",
+            "3d",
+            "sticker",
+            "wireframe globe white"
+          ],
+          "zipPath": "3d/3D_Wireframe/wireframe_globe_white.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Wireframe/wireframe_globe_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 133692
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/chrome_cursor_arrow.png",
+          "title": "Chrome Cursor Arrow",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "chrome cursor arrow"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/chrome_cursor_arrow.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/chrome_cursor_arrow_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 117792
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/chrome_gear_metal.png",
+          "title": "Chrome Gear Metal",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "chrome gear metal"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/chrome_gear_metal.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/chrome_gear_metal_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 218620
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/chrome_lightning_bolt.png",
+          "title": "Chrome Lightning Bolt",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "chrome lightning bolt"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/chrome_lightning_bolt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/chrome_lightning_bolt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 110684
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/chrome_liquid_blob.png",
+          "title": "Chrome Liquid Blob",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "chrome liquid blob"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/chrome_liquid_blob.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/chrome_liquid_blob_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 151526
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/chrome_music_note.png",
+          "title": "Chrome Music Note",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "chrome music note"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/chrome_music_note.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/chrome_music_note_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 130215
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/chrome_paper_arrow.png",
+          "title": "Chrome Paper Arrow",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "chrome paper arrow"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/chrome_paper_arrow.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/chrome_paper_arrow_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 112538
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/glass_cursor_blue.png",
+          "title": "Glass Cursor Blue",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "glass cursor blue"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/glass_cursor_blue.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/glass_cursor_blue_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 68340
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/glass_gear_cyan.png",
+          "title": "Glass Gear Cyan",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "glass gear cyan"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/glass_gear_cyan.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/glass_gear_cyan_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 157902
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/glass_paper_arrow.png",
+          "title": "Glass Paper Arrow",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "glass paper arrow"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/glass_paper_arrow.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/glass_paper_arrow_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 78243
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/gold_lightning_bolt.png",
+          "title": "Gold Lightning Bolt",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "gold lightning bolt"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/gold_lightning_bolt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/gold_lightning_bolt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 108259
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/holo_lightning_bolt.png",
+          "title": "Holo Lightning Bolt",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "holo lightning bolt"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/holo_lightning_bolt.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/holo_lightning_bolt_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 130825
+        },
+        {
+          "id": "3d/3D_Y2K_Icons/holo_music_note.png",
+          "title": "Holo Music Note",
+          "category": "Y2K Icons",
+          "tags": [
+            "y2k icons",
+            "3d",
+            "sticker",
+            "holo music note"
+          ],
+          "zipPath": "3d/3D_Y2K_Icons/holo_music_note.png",
+          "thumbUrl": "./packs/thumbs/3d/3D_Y2K_Icons/holo_music_note_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 162527
+        }
+      ]
+    },
+    {
+      "id": "stickers_pro",
+      "type": "sticker",
+      "name": "Pro Stickers & Overlays",
+      "category": "Pro Overlays",
+      "itemCount": 113,
+      "sizeBytes": 7469110,
+      "packUrl": "./packs/stickers_pro.llpack",
+      "items": [
+        {
+          "id": "pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_black.png",
+          "title": "Divider Diamond Black",
+          "category": "DIVIDERS",
+          "tags": [
+            "dividers",
+            "pro",
+            "sticker",
+            "divider diamond black"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 4110
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_gold.png",
+          "title": "Divider Diamond Gold",
+          "category": "DIVIDERS",
+          "tags": [
+            "dividers",
+            "pro",
+            "sticker",
+            "divider diamond gold"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 4413
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_white.png",
+          "title": "Divider Diamond White",
+          "category": "DIVIDERS",
+          "tags": [
+            "dividers",
+            "pro",
+            "sticker",
+            "divider diamond white"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_DIVIDERS/divider_diamond_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 3994
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_corners_black.png",
+          "title": "Frame Corners Black",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame corners black"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_corners_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_corners_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 18911
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_corners_gold.png",
+          "title": "Frame Corners Gold",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame corners gold"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_corners_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_corners_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 19221
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_corners_white.png",
+          "title": "Frame Corners White",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame corners white"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_corners_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_corners_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 18678
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_double_black.png",
+          "title": "Frame Double Black",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame double black"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_double_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_double_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 22006
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_double_gold.png",
+          "title": "Frame Double Gold",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame double gold"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_double_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_double_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 22345
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_double_white.png",
+          "title": "Frame Double White",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame double white"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_double_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_double_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 21781
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_rounded_black.png",
+          "title": "Frame Rounded Black",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame rounded black"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_rounded_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_rounded_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 34811
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_rounded_gold.png",
+          "title": "Frame Rounded Gold",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame rounded gold"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_rounded_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_rounded_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 38845
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_rounded_white.png",
+          "title": "Frame Rounded White",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame rounded white"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_rounded_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_rounded_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 32723
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_thin_black.png",
+          "title": "Frame Thin Black",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame thin black"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_thin_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_thin_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 21434
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_thin_gold.png",
+          "title": "Frame Thin Gold",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame thin gold"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_thin_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_thin_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 21547
+        },
+        {
+          "id": "pro_stickers/ELEMENTS_FRAMES/frame_thin_white.png",
+          "title": "Frame Thin White",
+          "category": "FRAMES",
+          "tags": [
+            "frames",
+            "pro",
+            "sticker",
+            "frame thin white"
+          ],
+          "zipPath": "pro_stickers/ELEMENTS_FRAMES/frame_thin_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/ELEMENTS_FRAMES/frame_thin_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 21317
+        },
+        {
+          "id": "pro_stickers/LIGHT_BOKEH/bokeh_gold_frame.png",
+          "title": "Bokeh Gold Frame",
+          "category": "BOKEH",
+          "tags": [
+            "bokeh",
+            "pro",
+            "sticker",
+            "bokeh gold frame"
+          ],
+          "zipPath": "pro_stickers/LIGHT_BOKEH/bokeh_gold_frame.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_BOKEH/bokeh_gold_frame_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 401181
+        },
+        {
+          "id": "pro_stickers/LIGHT_BOKEH/bokeh_gold_full.png",
+          "title": "Bokeh Gold Full",
+          "category": "BOKEH",
+          "tags": [
+            "bokeh",
+            "pro",
+            "sticker",
+            "bokeh gold full"
+          ],
+          "zipPath": "pro_stickers/LIGHT_BOKEH/bokeh_gold_full.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_BOKEH/bokeh_gold_full_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 378210
+        },
+        {
+          "id": "pro_stickers/LIGHT_BOKEH/bokeh_pastel_dream.png",
+          "title": "Bokeh Pastel Dream",
+          "category": "BOKEH",
+          "tags": [
+            "bokeh",
+            "pro",
+            "sticker",
+            "bokeh pastel dream"
+          ],
+          "zipPath": "pro_stickers/LIGHT_BOKEH/bokeh_pastel_dream.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_BOKEH/bokeh_pastel_dream_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 429518
+        },
+        {
+          "id": "pro_stickers/LIGHT_BOKEH/bokeh_white_soft.png",
+          "title": "Bokeh White Soft",
+          "category": "BOKEH",
+          "tags": [
+            "bokeh",
+            "pro",
+            "sticker",
+            "bokeh white soft"
+          ],
+          "zipPath": "pro_stickers/LIGHT_BOKEH/bokeh_white_soft.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_BOKEH/bokeh_white_soft_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 338332
+        },
+        {
+          "id": "pro_stickers/LIGHT_GLOW/glow_amber_sun.png",
+          "title": "Glow Amber Sun",
+          "category": "GLOW",
+          "tags": [
+            "glow",
+            "pro",
+            "sticker",
+            "glow amber sun"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GLOW/glow_amber_sun.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GLOW/glow_amber_sun_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 81628
+        },
+        {
+          "id": "pro_stickers/LIGHT_GLOW/glow_cyan_soft.png",
+          "title": "Glow Cyan Soft",
+          "category": "GLOW",
+          "tags": [
+            "glow",
+            "pro",
+            "sticker",
+            "glow cyan soft"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GLOW/glow_cyan_soft.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GLOW/glow_cyan_soft_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 81227
+        },
+        {
+          "id": "pro_stickers/LIGHT_GLOW/glow_emerald_soft.png",
+          "title": "Glow Emerald Soft",
+          "category": "GLOW",
+          "tags": [
+            "glow",
+            "pro",
+            "sticker",
+            "glow emerald soft"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GLOW/glow_emerald_soft.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GLOW/glow_emerald_soft_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 80086
+        },
+        {
+          "id": "pro_stickers/LIGHT_GLOW/glow_gold_warm.png",
+          "title": "Glow Gold Warm",
+          "category": "GLOW",
+          "tags": [
+            "glow",
+            "pro",
+            "sticker",
+            "glow gold warm"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GLOW/glow_gold_warm.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GLOW/glow_gold_warm_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 82780
+        },
+        {
+          "id": "pro_stickers/LIGHT_GLOW/glow_rose_warm.png",
+          "title": "Glow Rose Warm",
+          "category": "GLOW",
+          "tags": [
+            "glow",
+            "pro",
+            "sticker",
+            "glow rose warm"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GLOW/glow_rose_warm.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GLOW/glow_rose_warm_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 80086
+        },
+        {
+          "id": "pro_stickers/LIGHT_GLOW/glow_white_studio.png",
+          "title": "Glow White Studio",
+          "category": "GLOW",
+          "tags": [
+            "glow",
+            "pro",
+            "sticker",
+            "glow white studio"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GLOW/glow_white_studio.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GLOW/glow_white_studio_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 70148
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/black_gradient_fade.webp",
+          "title": "Black Gradient Fade",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "black gradient fade"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/black_gradient_fade.webp",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/black_gradient_fade_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 12114
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_black.png",
+          "title": "Fade Bottom Black",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade bottom black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_bottom_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6322
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_crimson.png",
+          "title": "Fade Bottom Crimson",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade bottom crimson"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_crimson.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_bottom_crimson_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6394
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_emerald.png",
+          "title": "Fade Bottom Emerald",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade bottom emerald"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_emerald.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_bottom_emerald_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6395
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_gold.png",
+          "title": "Fade Bottom Gold",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade bottom gold"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_bottom_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6394
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_navy.png",
+          "title": "Fade Bottom Navy",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade bottom navy"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_navy.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_bottom_navy_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6395
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_sunset.png",
+          "title": "Fade Bottom Sunset",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade bottom sunset"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_sunset.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_bottom_sunset_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6395
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_white.png",
+          "title": "Fade Bottom White",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade bottom white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_bottom_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_bottom_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6391
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_dual_black.png",
+          "title": "Fade Dual Black",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade dual black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_dual_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_dual_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6217
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_dual_navy.png",
+          "title": "Fade Dual Navy",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade dual navy"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_dual_navy.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_dual_navy_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6433
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_dual_white.png",
+          "title": "Fade Dual White",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade dual white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_dual_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_dual_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6428
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_left_black.png",
+          "title": "Fade Left Black",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade left black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_left_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_left_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 5791
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_left_navy.png",
+          "title": "Fade Left Navy",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade left navy"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_left_navy.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_left_navy_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 5800
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_left_white.png",
+          "title": "Fade Left White",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade left white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_left_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_left_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 5794
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_right_black.png",
+          "title": "Fade Right Black",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade right black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_right_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_right_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 5779
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_right_navy.png",
+          "title": "Fade Right Navy",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade right navy"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_right_navy.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_right_navy_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 5787
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_right_white.png",
+          "title": "Fade Right White",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade right white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_right_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_right_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 5782
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_top_black.png",
+          "title": "Fade Top Black",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade top black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_top_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_top_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6308
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_top_crimson.png",
+          "title": "Fade Top Crimson",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade top crimson"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_top_crimson.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_top_crimson_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6398
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_top_emerald.png",
+          "title": "Fade Top Emerald",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade top emerald"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_top_emerald.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_top_emerald_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6398
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_top_gold.png",
+          "title": "Fade Top Gold",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade top gold"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_top_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_top_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6398
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_top_navy.png",
+          "title": "Fade Top Navy",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade top navy"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_top_navy.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_top_navy_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6399
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_top_sunset.png",
+          "title": "Fade Top Sunset",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade top sunset"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_top_sunset.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_top_sunset_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6398
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/fade_top_white.png",
+          "title": "Fade Top White",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "fade top white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/fade_top_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/fade_top_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 6392
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/vignette_black_soft.png",
+          "title": "Vignette Black Soft",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "vignette black soft"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/vignette_black_soft.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/vignette_black_soft_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 72576
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/vignette_black_strong.png",
+          "title": "Vignette Black Strong",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "vignette black strong"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/vignette_black_strong.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/vignette_black_strong_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 78536
+        },
+        {
+          "id": "pro_stickers/LIGHT_GRADIENTS/vignette_white_soft.png",
+          "title": "Vignette White Soft",
+          "category": "GRADIENTS",
+          "tags": [
+            "gradients",
+            "pro",
+            "sticker",
+            "vignette white soft"
+          ],
+          "zipPath": "pro_stickers/LIGHT_GRADIENTS/vignette_white_soft.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_GRADIENTS/vignette_white_soft_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 71481
+        },
+        {
+          "id": "pro_stickers/LIGHT_HALFTONE/halftone_bottom_black.png",
+          "title": "Halftone Bottom Black",
+          "category": "HALFTONE",
+          "tags": [
+            "halftone",
+            "pro",
+            "sticker",
+            "halftone bottom black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_HALFTONE/halftone_bottom_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_HALFTONE/halftone_bottom_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 31377
+        },
+        {
+          "id": "pro_stickers/LIGHT_HALFTONE/halftone_bottom_gold.png",
+          "title": "Halftone Bottom Gold",
+          "category": "HALFTONE",
+          "tags": [
+            "halftone",
+            "pro",
+            "sticker",
+            "halftone bottom gold"
+          ],
+          "zipPath": "pro_stickers/LIGHT_HALFTONE/halftone_bottom_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_HALFTONE/halftone_bottom_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 31399
+        },
+        {
+          "id": "pro_stickers/LIGHT_HALFTONE/halftone_bottom_white.png",
+          "title": "Halftone Bottom White",
+          "category": "HALFTONE",
+          "tags": [
+            "halftone",
+            "pro",
+            "sticker",
+            "halftone bottom white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_HALFTONE/halftone_bottom_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_HALFTONE/halftone_bottom_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 31304
+        },
+        {
+          "id": "pro_stickers/LIGHT_HALFTONE/halftone_radial_black.png",
+          "title": "Halftone Radial Black",
+          "category": "HALFTONE",
+          "tags": [
+            "halftone",
+            "pro",
+            "sticker",
+            "halftone radial black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_HALFTONE/halftone_radial_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_HALFTONE/halftone_radial_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 57043
+        },
+        {
+          "id": "pro_stickers/LIGHT_HALFTONE/halftone_radial_gold.png",
+          "title": "Halftone Radial Gold",
+          "category": "HALFTONE",
+          "tags": [
+            "halftone",
+            "pro",
+            "sticker",
+            "halftone radial gold"
+          ],
+          "zipPath": "pro_stickers/LIGHT_HALFTONE/halftone_radial_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_HALFTONE/halftone_radial_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 57217
+        },
+        {
+          "id": "pro_stickers/LIGHT_HALFTONE/halftone_radial_white.png",
+          "title": "Halftone Radial White",
+          "category": "HALFTONE",
+          "tags": [
+            "halftone",
+            "pro",
+            "sticker",
+            "halftone radial white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_HALFTONE/halftone_radial_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_HALFTONE/halftone_radial_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 57318
+        },
+        {
+          "id": "pro_stickers/LIGHT_LENS_FLARE/flare_blue.png",
+          "title": "Flare Blue",
+          "category": "LENS FLARE",
+          "tags": [
+            "lens flare",
+            "pro",
+            "sticker",
+            "flare blue"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LENS_FLARE/flare_blue.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LENS_FLARE/flare_blue_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 371926
+        },
+        {
+          "id": "pro_stickers/LIGHT_LENS_FLARE/flare_gold.png",
+          "title": "Flare Gold",
+          "category": "LENS FLARE",
+          "tags": [
+            "lens flare",
+            "pro",
+            "sticker",
+            "flare gold"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LENS_FLARE/flare_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LENS_FLARE/flare_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 360935
+        },
+        {
+          "id": "pro_stickers/LIGHT_LENS_FLARE/flare_starburst_gold.png",
+          "title": "Flare Starburst Gold",
+          "category": "LENS FLARE",
+          "tags": [
+            "lens flare",
+            "pro",
+            "sticker",
+            "flare starburst gold"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LENS_FLARE/flare_starburst_gold.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LENS_FLARE/flare_starburst_gold_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 99265
+        },
+        {
+          "id": "pro_stickers/LIGHT_LENS_FLARE/flare_starburst_white.png",
+          "title": "Flare Starburst White",
+          "category": "LENS FLARE",
+          "tags": [
+            "lens flare",
+            "pro",
+            "sticker",
+            "flare starburst white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LENS_FLARE/flare_starburst_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LENS_FLARE/flare_starburst_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 98966
+        },
+        {
+          "id": "pro_stickers/LIGHT_LENS_FLARE/flare_white.png",
+          "title": "Flare White",
+          "category": "LENS FLARE",
+          "tags": [
+            "lens flare",
+            "pro",
+            "sticker",
+            "flare white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LENS_FLARE/flare_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LENS_FLARE/flare_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 238416
+        },
+        {
+          "id": "pro_stickers/LIGHT_LIGHT_LEAKS/leak_cool_cyan.png",
+          "title": "Leak Cool Cyan",
+          "category": "LIGHT LEAKS",
+          "tags": [
+            "light leaks",
+            "pro",
+            "sticker",
+            "leak cool cyan"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LIGHT_LEAKS/leak_cool_cyan.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LIGHT_LEAKS/leak_cool_cyan_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 61956
+        },
+        {
+          "id": "pro_stickers/LIGHT_LIGHT_LEAKS/leak_gold_topright.png",
+          "title": "Leak Gold Topright",
+          "category": "LIGHT LEAKS",
+          "tags": [
+            "light leaks",
+            "pro",
+            "sticker",
+            "leak gold topright"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LIGHT_LEAKS/leak_gold_topright.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LIGHT_LEAKS/leak_gold_topright_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 57586
+        },
+        {
+          "id": "pro_stickers/LIGHT_LIGHT_LEAKS/leak_rose_bottom.png",
+          "title": "Leak Rose Bottom",
+          "category": "LIGHT LEAKS",
+          "tags": [
+            "light leaks",
+            "pro",
+            "sticker",
+            "leak rose bottom"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LIGHT_LEAKS/leak_rose_bottom.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LIGHT_LEAKS/leak_rose_bottom_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 58979
+        },
+        {
+          "id": "pro_stickers/LIGHT_LIGHT_LEAKS/leak_warm_left.png",
+          "title": "Leak Warm Left",
+          "category": "LIGHT LEAKS",
+          "tags": [
+            "light leaks",
+            "pro",
+            "sticker",
+            "leak warm left"
+          ],
+          "zipPath": "pro_stickers/LIGHT_LIGHT_LEAKS/leak_warm_left.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_LIGHT_LEAKS/leak_warm_left_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 56217
+        },
+        {
+          "id": "pro_stickers/LIGHT_PARTICLES/dust_gold_soft.png",
+          "title": "Dust Gold Soft",
+          "category": "PARTICLES",
+          "tags": [
+            "particles",
+            "pro",
+            "sticker",
+            "dust gold soft"
+          ],
+          "zipPath": "pro_stickers/LIGHT_PARTICLES/dust_gold_soft.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_PARTICLES/dust_gold_soft_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 92672
+        },
+        {
+          "id": "pro_stickers/LIGHT_PARTICLES/dust_white_soft.png",
+          "title": "Dust White Soft",
+          "category": "PARTICLES",
+          "tags": [
+            "particles",
+            "pro",
+            "sticker",
+            "dust white soft"
+          ],
+          "zipPath": "pro_stickers/LIGHT_PARTICLES/dust_white_soft.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_PARTICLES/dust_white_soft_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 85137
+        },
+        {
+          "id": "pro_stickers/LIGHT_PATTERNS/diagonal_stripes_black.png",
+          "title": "Diagonal Stripes Black",
+          "category": "PATTERNS",
+          "tags": [
+            "patterns",
+            "pro",
+            "sticker",
+            "diagonal stripes black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_PATTERNS/diagonal_stripes_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_PATTERNS/diagonal_stripes_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 68560
+        },
+        {
+          "id": "pro_stickers/LIGHT_PATTERNS/diagonal_stripes_white.png",
+          "title": "Diagonal Stripes White",
+          "category": "PATTERNS",
+          "tags": [
+            "patterns",
+            "pro",
+            "sticker",
+            "diagonal stripes white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_PATTERNS/diagonal_stripes_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_PATTERNS/diagonal_stripes_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 68449
+        },
+        {
+          "id": "pro_stickers/LIGHT_PATTERNS/dot_grid_black.png",
+          "title": "Dot Grid Black",
+          "category": "PATTERNS",
+          "tags": [
+            "patterns",
+            "pro",
+            "sticker",
+            "dot grid black"
+          ],
+          "zipPath": "pro_stickers/LIGHT_PATTERNS/dot_grid_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_PATTERNS/dot_grid_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 26743
+        },
+        {
+          "id": "pro_stickers/LIGHT_PATTERNS/dot_grid_white.png",
+          "title": "Dot Grid White",
+          "category": "PATTERNS",
+          "tags": [
+            "patterns",
+            "pro",
+            "sticker",
+            "dot grid white"
+          ],
+          "zipPath": "pro_stickers/LIGHT_PATTERNS/dot_grid_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_PATTERNS/dot_grid_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 27251
+        },
+        {
+          "id": "pro_stickers/LIGHT_SPARKLES/sparkles_gold_cluster.png",
+          "title": "Sparkles Gold Cluster",
+          "category": "SPARKLES",
+          "tags": [
+            "sparkles",
+            "pro",
+            "sticker",
+            "sparkles gold cluster"
+          ],
+          "zipPath": "pro_stickers/LIGHT_SPARKLES/sparkles_gold_cluster.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_SPARKLES/sparkles_gold_cluster_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 133845
+        },
+        {
+          "id": "pro_stickers/LIGHT_SPARKLES/sparkles_white_cluster.png",
+          "title": "Sparkles White Cluster",
+          "category": "SPARKLES",
+          "tags": [
+            "sparkles",
+            "pro",
+            "sticker",
+            "sparkles white cluster"
+          ],
+          "zipPath": "pro_stickers/LIGHT_SPARKLES/sparkles_white_cluster.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/LIGHT_SPARKLES/sparkles_white_cluster_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 107489
+        },
+        {
+          "id": "pro_stickers/PRO_Clouds/cloud_cumulus_01.png",
+          "title": "Cloud Cumulus 01",
+          "category": "Clouds",
+          "tags": [
+            "clouds",
+            "pro",
+            "sticker",
+            "cloud cumulus 01"
+          ],
+          "zipPath": "pro_stickers/PRO_Clouds/cloud_cumulus_01.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Clouds/cloud_cumulus_01_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 139857
+        },
+        {
+          "id": "pro_stickers/PRO_Clouds/cloud_cumulus_02.png",
+          "title": "Cloud Cumulus 02",
+          "category": "Clouds",
+          "tags": [
+            "clouds",
+            "pro",
+            "sticker",
+            "cloud cumulus 02"
+          ],
+          "zipPath": "pro_stickers/PRO_Clouds/cloud_cumulus_02.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Clouds/cloud_cumulus_02_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 146005
+        },
+        {
+          "id": "pro_stickers/PRO_Clouds/cloud_dramatic_01.png",
+          "title": "Cloud Dramatic 01",
+          "category": "Clouds",
+          "tags": [
+            "clouds",
+            "pro",
+            "sticker",
+            "cloud dramatic 01"
+          ],
+          "zipPath": "pro_stickers/PRO_Clouds/cloud_dramatic_01.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Clouds/cloud_dramatic_01_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 129977
+        },
+        {
+          "id": "pro_stickers/PRO_Clouds/cloud_puffy_single.png",
+          "title": "Cloud Puffy Single",
+          "category": "Clouds",
+          "tags": [
+            "clouds",
+            "pro",
+            "sticker",
+            "cloud puffy single"
+          ],
+          "zipPath": "pro_stickers/PRO_Clouds/cloud_puffy_single.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Clouds/cloud_puffy_single_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 118224
+        },
+        {
+          "id": "pro_stickers/PRO_Clouds/cloud_soft_wisp_01.png",
+          "title": "Cloud Soft Wisp 01",
+          "category": "Clouds",
+          "tags": [
+            "clouds",
+            "pro",
+            "sticker",
+            "cloud soft wisp 01"
+          ],
+          "zipPath": "pro_stickers/PRO_Clouds/cloud_soft_wisp_01.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Clouds/cloud_soft_wisp_01_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 121247
+        },
+        {
+          "id": "pro_stickers/PRO_Clouds/cloud_soft_wisp_02.png",
+          "title": "Cloud Soft Wisp 02",
+          "category": "Clouds",
+          "tags": [
+            "clouds",
+            "pro",
+            "sticker",
+            "cloud soft wisp 02"
+          ],
+          "zipPath": "pro_stickers/PRO_Clouds/cloud_soft_wisp_02.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Clouds/cloud_soft_wisp_02_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 132691
+        },
+        {
+          "id": "pro_stickers/PRO_Clouds/cloud_wide_mist_01.png",
+          "title": "Cloud Wide Mist 01",
+          "category": "Clouds",
+          "tags": [
+            "clouds",
+            "pro",
+            "sticker",
+            "cloud wide mist 01"
+          ],
+          "zipPath": "pro_stickers/PRO_Clouds/cloud_wide_mist_01.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Clouds/cloud_wide_mist_01_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 139744
+        },
+        {
+          "id": "pro_stickers/PRO_Clouds/cloud_wide_mist_02.png",
+          "title": "Cloud Wide Mist 02",
+          "category": "Clouds",
+          "tags": [
+            "clouds",
+            "pro",
+            "sticker",
+            "cloud wide mist 02"
+          ],
+          "zipPath": "pro_stickers/PRO_Clouds/cloud_wide_mist_02.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Clouds/cloud_wide_mist_02_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 128978
+        },
+        {
+          "id": "pro_stickers/PRO_Film_Light_Leaks/film_leak_amber_strip.png",
+          "title": "Film Leak Amber Strip",
+          "category": "Film Light Leaks",
+          "tags": [
+            "film light leaks",
+            "pro",
+            "sticker",
+            "film leak amber strip"
+          ],
+          "zipPath": "pro_stickers/PRO_Film_Light_Leaks/film_leak_amber_strip.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Film_Light_Leaks/film_leak_amber_strip_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 99759
+        },
+        {
+          "id": "pro_stickers/PRO_Film_Light_Leaks/film_leak_cobalt_glow.png",
+          "title": "Film Leak Cobalt Glow",
+          "category": "Film Light Leaks",
+          "tags": [
+            "film light leaks",
+            "pro",
+            "sticker",
+            "film leak cobalt glow"
+          ],
+          "zipPath": "pro_stickers/PRO_Film_Light_Leaks/film_leak_cobalt_glow.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Film_Light_Leaks/film_leak_cobalt_glow_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 151582
+        },
+        {
+          "id": "pro_stickers/PRO_Film_Light_Leaks/film_leak_magenta_edge.png",
+          "title": "Film Leak Magenta Edge",
+          "category": "Film Light Leaks",
+          "tags": [
+            "film light leaks",
+            "pro",
+            "sticker",
+            "film leak magenta edge"
+          ],
+          "zipPath": "pro_stickers/PRO_Film_Light_Leaks/film_leak_magenta_edge.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Film_Light_Leaks/film_leak_magenta_edge_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 78766
+        },
+        {
+          "id": "pro_stickers/PRO_Film_Light_Leaks/film_leak_orange_left.png",
+          "title": "Film Leak Orange Left",
+          "category": "Film Light Leaks",
+          "tags": [
+            "film light leaks",
+            "pro",
+            "sticker",
+            "film leak orange left"
+          ],
+          "zipPath": "pro_stickers/PRO_Film_Light_Leaks/film_leak_orange_left.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Film_Light_Leaks/film_leak_orange_left_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 118581
+        },
+        {
+          "id": "pro_stickers/PRO_Film_Light_Leaks/film_leak_prism_burn.png",
+          "title": "Film Leak Prism Burn",
+          "category": "Film Light Leaks",
+          "tags": [
+            "film light leaks",
+            "pro",
+            "sticker",
+            "film leak prism burn"
+          ],
+          "zipPath": "pro_stickers/PRO_Film_Light_Leaks/film_leak_prism_burn.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Film_Light_Leaks/film_leak_prism_burn_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 75075
+        },
+        {
+          "id": "pro_stickers/PRO_Film_Light_Leaks/film_leak_red_corner.png",
+          "title": "Film Leak Red Corner",
+          "category": "Film Light Leaks",
+          "tags": [
+            "film light leaks",
+            "pro",
+            "sticker",
+            "film leak red corner"
+          ],
+          "zipPath": "pro_stickers/PRO_Film_Light_Leaks/film_leak_red_corner.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Film_Light_Leaks/film_leak_red_corner_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 108400
+        },
+        {
+          "id": "pro_stickers/PRO_Film_Light_Leaks/film_leak_sunset_dual.png",
+          "title": "Film Leak Sunset Dual",
+          "category": "Film Light Leaks",
+          "tags": [
+            "film light leaks",
+            "pro",
+            "sticker",
+            "film leak sunset dual"
+          ],
+          "zipPath": "pro_stickers/PRO_Film_Light_Leaks/film_leak_sunset_dual.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Film_Light_Leaks/film_leak_sunset_dual_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 129828
+        },
+        {
+          "id": "pro_stickers/PRO_Film_Light_Leaks/film_leak_warm_bloom.png",
+          "title": "Film Leak Warm Bloom",
+          "category": "Film Light Leaks",
+          "tags": [
+            "film light leaks",
+            "pro",
+            "sticker",
+            "film leak warm bloom"
+          ],
+          "zipPath": "pro_stickers/PRO_Film_Light_Leaks/film_leak_warm_bloom.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Film_Light_Leaks/film_leak_warm_bloom_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 154832
+        },
+        {
+          "id": "pro_stickers/PRO_Grunge_Textures/grunge_dust_black.png",
+          "title": "Grunge Dust Black",
+          "category": "Grunge Textures",
+          "tags": [
+            "grunge textures",
+            "pro",
+            "sticker",
+            "grunge dust black"
+          ],
+          "zipPath": "pro_stickers/PRO_Grunge_Textures/grunge_dust_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Grunge_Textures/grunge_dust_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 45795
+        },
+        {
+          "id": "pro_stickers/PRO_Grunge_Textures/grunge_dust_white.png",
+          "title": "Grunge Dust White",
+          "category": "Grunge Textures",
+          "tags": [
+            "grunge textures",
+            "pro",
+            "sticker",
+            "grunge dust white"
+          ],
+          "zipPath": "pro_stickers/PRO_Grunge_Textures/grunge_dust_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Grunge_Textures/grunge_dust_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 102762
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/cyan_lens_star.png",
+          "title": "Cyan Lens Star",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "cyan lens star"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/cyan_lens_star.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/cyan_lens_star_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 94585
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/sunburst_amber_16ray.png",
+          "title": "Sunburst Amber 16Ray",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "sunburst amber 16ray"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/sunburst_amber_16ray.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/sunburst_amber_16ray_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 135035
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/sunburst_gold_12ray.png",
+          "title": "Sunburst Gold 12Ray",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "sunburst gold 12ray"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/sunburst_gold_12ray.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/sunburst_gold_12ray_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 127898
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/sunburst_gold_8ray.png",
+          "title": "Sunburst Gold 8Ray",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "sunburst gold 8ray"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/sunburst_gold_8ray.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/sunburst_gold_8ray_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 120110
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/sunburst_warm_orb.png",
+          "title": "Sunburst Warm Orb",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "sunburst warm orb"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/sunburst_warm_orb.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/sunburst_warm_orb_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 117631
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/white_light_4ray.png",
+          "title": "White Light 4Ray",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "white light 4ray"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/white_light_4ray.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/white_light_4ray_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 87120
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/white_light_6ray.png",
+          "title": "White Light 6Ray",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "white light 6ray"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/white_light_6ray.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/white_light_6ray_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 98460
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/white_light_8ray.png",
+          "title": "White Light 8Ray",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "white light 8ray"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/white_light_8ray.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/white_light_8ray_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 98405
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/white_light_anamorphic.png",
+          "title": "White Light Anamorphic",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "white light anamorphic"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/white_light_anamorphic.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/white_light_anamorphic_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 80895
+        },
+        {
+          "id": "pro_stickers/PRO_Sunburst_Flares/white_light_soft_orb.png",
+          "title": "White Light Soft Orb",
+          "category": "Sunburst Flares",
+          "tags": [
+            "sunburst flares",
+            "pro",
+            "sticker",
+            "white light soft orb"
+          ],
+          "zipPath": "pro_stickers/PRO_Sunburst_Flares/white_light_soft_orb.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Sunburst_Flares/white_light_soft_orb_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 72420
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_burst_black.png",
+          "title": "Accent Burst Black",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent burst black"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_burst_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_burst_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 18568
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_burst_white.png",
+          "title": "Accent Burst White",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent burst white"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_burst_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_burst_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 16069
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_exclaim_black.png",
+          "title": "Accent Exclaim Black",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent exclaim black"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_exclaim_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_exclaim_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 20562
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_exclaim_white.png",
+          "title": "Accent Exclaim White",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent exclaim white"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_exclaim_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_exclaim_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 16894
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_halftone_star_blue.png",
+          "title": "Accent Halftone Star Blue",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent halftone star blue"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_halftone_star_blue.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_halftone_star_blue_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 4818
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_halftone_star_white.png",
+          "title": "Accent Halftone Star White",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent halftone star white"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_halftone_star_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_halftone_star_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 4820
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_quotes_black.png",
+          "title": "Accent Quotes Black",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent quotes black"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_quotes_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_quotes_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 10927
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_quotes_white.png",
+          "title": "Accent Quotes White",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent quotes white"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_quotes_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_quotes_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 9594
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_y2k_sparkle_black.png",
+          "title": "Accent Y2K Sparkle Black",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent y2k sparkle black"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_y2k_sparkle_black.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_y2k_sparkle_black_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 9845
+        },
+        {
+          "id": "pro_stickers/PRO_Y2K_Accents/accent_y2k_sparkle_white.png",
+          "title": "Accent Y2K Sparkle White",
+          "category": "Y2K Accents",
+          "tags": [
+            "y2k accents",
+            "pro",
+            "sticker",
+            "accent y2k sparkle white"
+          ],
+          "zipPath": "pro_stickers/PRO_Y2K_Accents/accent_y2k_sparkle_white.png",
+          "thumbUrl": "./packs/thumbs/pro_stickers/PRO_Y2K_Accents/accent_y2k_sparkle_white_thumb.webp",
+          "mime": "image/png",
+          "sizeBytes": 9655
+        }
+      ]
+    },
+    {
+      "id": "backgrounds_studio",
+      "type": "background",
+      "name": "Studio & Paper Backgrounds",
+      "category": "Backgrounds",
+      "itemCount": 48,
+      "sizeBytes": 3800644,
+      "packUrl": "./packs/backgrounds_studio.llpack",
+      "items": [
+        {
+          "id": "backgrounds/Abstract_Soft/islamic_watermark_cream.webp",
+          "title": "Islamic Watermark Cream",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "islamic watermark cream"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/islamic_watermark_cream.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/islamic_watermark_cream_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 44788
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/islamic_watermark_emerald.webp",
+          "title": "Islamic Watermark Emerald",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "islamic watermark emerald"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/islamic_watermark_emerald.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/islamic_watermark_emerald_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 73976
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/islamic_watermark_navy.webp",
+          "title": "Islamic Watermark Navy",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "islamic watermark navy"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/islamic_watermark_navy.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/islamic_watermark_navy_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 61858
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_aurora_emerald.webp",
+          "title": "Soft Aurora Emerald",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft aurora emerald"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_aurora_emerald.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_aurora_emerald_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 22486
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_aurora_indigo.webp",
+          "title": "Soft Aurora Indigo",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft aurora indigo"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_aurora_indigo.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_aurora_indigo_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 19164
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_bokeh_pastel_light.webp",
+          "title": "Soft Bokeh Pastel Light",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft bokeh pastel light"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_bokeh_pastel_light.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_bokeh_pastel_light_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 13910
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_bokeh_warm_dark.webp",
+          "title": "Soft Bokeh Warm Dark",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft bokeh warm dark"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_bokeh_warm_dark.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_bokeh_warm_dark_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 19056
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_mesh_blush.webp",
+          "title": "Soft Mesh Blush",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft mesh blush"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_mesh_blush.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_mesh_blush_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 11502
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_mesh_champagne.webp",
+          "title": "Soft Mesh Champagne",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft mesh champagne"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_mesh_champagne.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_mesh_champagne_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 11004
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_silk_cream.webp",
+          "title": "Soft Silk Cream",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft silk cream"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_silk_cream.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_silk_cream_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 13072
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_silk_navy.webp",
+          "title": "Soft Silk Navy",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft silk navy"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_silk_navy.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_silk_navy_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 14030
+        },
+        {
+          "id": "backgrounds/Abstract_Soft/soft_silk_rose.webp",
+          "title": "Soft Silk Rose",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft silk rose"
+          ],
+          "zipPath": "backgrounds/Abstract_Soft/soft_silk_rose.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_silk_rose_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 13860
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_charcoal_matte.webp",
+          "title": "Studio Charcoal Matte",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio charcoal matte"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_charcoal_matte.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_charcoal_matte_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 20558
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_deep_slate.webp",
+          "title": "Studio Deep Slate",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio deep slate"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_deep_slate.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_deep_slate_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 17632
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_dusty_eucalyptus.webp",
+          "title": "Studio Dusty Eucalyptus",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio dusty eucalyptus"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_dusty_eucalyptus.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_dusty_eucalyptus_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 19306
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_matte_offwhite.webp",
+          "title": "Studio Matte Offwhite",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio matte offwhite"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_matte_offwhite.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_matte_offwhite_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 22612
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_midnight_black.webp",
+          "title": "Studio Midnight Black",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio midnight black"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_midnight_black.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_midnight_black_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 17036
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_pastel_blush.webp",
+          "title": "Studio Pastel Blush",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio pastel blush"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_pastel_blush.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_pastel_blush_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 25148
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_powder_blue.webp",
+          "title": "Studio Powder Blue",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio powder blue"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_powder_blue.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_powder_blue_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 25368
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_soft_alabaster.webp",
+          "title": "Studio Soft Alabaster",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio soft alabaster"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_soft_alabaster.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_soft_alabaster_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 18690
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_soft_sage.webp",
+          "title": "Studio Soft Sage",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio soft sage"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_soft_sage.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_soft_sage_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 20908
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_terracotta_soft.webp",
+          "title": "Studio Terracotta Soft",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio terracotta soft"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_terracotta_soft.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_terracotta_soft_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 21200
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_warm_cream.webp",
+          "title": "Studio Warm Cream",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio warm cream"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_warm_cream.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_warm_cream_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 22262
+        },
+        {
+          "id": "backgrounds/Minimal_Studio/studio_warm_taupe.webp",
+          "title": "Studio Warm Taupe",
+          "category": "Minimal Studio",
+          "tags": [
+            "minimal studio",
+            "background",
+            "backdrop",
+            "studio warm taupe"
+          ],
+          "zipPath": "backgrounds/Minimal_Studio/studio_warm_taupe.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Minimal_Studio/studio_warm_taupe_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 25110
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_blush_cardstock.webp",
+          "title": "Paper Blush Cardstock",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper blush cardstock"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_blush_cardstock.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_blush_cardstock_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 171234
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_charcoal_grain.webp",
+          "title": "Paper Charcoal Grain",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper charcoal grain"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_charcoal_grain.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_charcoal_grain_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 163610
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_coldpress_ivory.webp",
+          "title": "Paper Coldpress Ivory",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper coldpress ivory"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_coldpress_ivory.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_coldpress_ivory_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 260752
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_cotton_white.webp",
+          "title": "Paper Cotton White",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper cotton white"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_cotton_white.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_cotton_white_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 143314
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_kraft_light.webp",
+          "title": "Paper Kraft Light",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper kraft light"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_kraft_light.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_kraft_light_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 410034
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_linen_ivory.webp",
+          "title": "Paper Linen Ivory",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper linen ivory"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_linen_ivory.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_linen_ivory_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 119630
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_linen_slate.webp",
+          "title": "Paper Linen Slate",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper linen slate"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_linen_slate.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_linen_slate_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 145014
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_natural_cream.webp",
+          "title": "Paper Natural Cream",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper natural cream"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_natural_cream.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_natural_cream_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 223696
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_oatmeal_speck.webp",
+          "title": "Paper Oatmeal Speck",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper oatmeal speck"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_oatmeal_speck.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_oatmeal_speck_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 380068
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_sage_matte.webp",
+          "title": "Paper Sage Matte",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper sage matte"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_sage_matte.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_sage_matte_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 195538
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_stone_plaster.webp",
+          "title": "Paper Stone Plaster",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper stone plaster"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_stone_plaster.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_stone_plaster_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 441880
+        },
+        {
+          "id": "backgrounds/Paper_Textures/paper_warm_parchment.webp",
+          "title": "Paper Warm Parchment",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper warm parchment"
+          ],
+          "zipPath": "backgrounds/Paper_Textures/paper_warm_parchment.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_warm_parchment_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 366942
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_champagne_silk.webp",
+          "title": "Grad Champagne Silk",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad champagne silk"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_champagne_silk.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_champagne_silk_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 13534
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_emerald_teal.webp",
+          "title": "Grad Emerald Teal",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad emerald teal"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_emerald_teal.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_emerald_teal_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 15548
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_forest_sage.webp",
+          "title": "Grad Forest Sage",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad forest sage"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_forest_sage.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_forest_sage_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 16818
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_luxury_gold_navy.webp",
+          "title": "Grad Luxury Gold Navy",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad luxury gold navy"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_luxury_gold_navy.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_luxury_gold_navy_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 23660
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_midnight_indigo.webp",
+          "title": "Grad Midnight Indigo",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad midnight indigo"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_midnight_indigo.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_midnight_indigo_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 13822
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_obsidian_slate.webp",
+          "title": "Grad Obsidian Slate",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad obsidian slate"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_obsidian_slate.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_obsidian_slate_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 12996
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_ocean_deep.webp",
+          "title": "Grad Ocean Deep",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad ocean deep"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_ocean_deep.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_ocean_deep_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 18246
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_royal_plum_amber.webp",
+          "title": "Grad Royal Plum Amber",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad royal plum amber"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_royal_plum_amber.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_royal_plum_amber_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 19362
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_soft_rose.webp",
+          "title": "Grad Soft Rose",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad soft rose"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_soft_rose.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_soft_rose_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 16318
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_sunset_coral.webp",
+          "title": "Grad Sunset Coral",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad sunset coral"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_sunset_coral.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_sunset_coral_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 19400
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_terracotta_peach.webp",
+          "title": "Grad Terracotta Peach",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad terracotta peach"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_terracotta_peach.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_terracotta_peach_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 15398
+        },
+        {
+          "id": "backgrounds/Smooth_Gradients/grad_warm_sand.webp",
+          "title": "Grad Warm Sand",
+          "category": "Smooth Gradients",
+          "tags": [
+            "smooth gradients",
+            "background",
+            "backdrop",
+            "grad warm sand"
+          ],
+          "zipPath": "backgrounds/Smooth_Gradients/grad_warm_sand.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Smooth_Gradients/grad_warm_sand_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 15550
+        }
+      ]
+    },
+    {
+      "id": "textures_pack",
+      "type": "texture",
+      "name": "Paper & Foil Textures",
+      "category": "Textures",
+      "itemCount": 25,
+      "sizeBytes": 3701655,
+      "packUrl": "./packs/textures_pack.llpack",
+      "items": [
+        {
+          "id": "tex/backgrounds/Abstract_Soft/islamic_watermark_cream.webp",
+          "title": "Islamic Watermark Cream",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "islamic watermark cream"
+          ],
+          "zipPath": "textures/islamic_watermark_cream.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/islamic_watermark_cream_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 44788
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/islamic_watermark_emerald.webp",
+          "title": "Islamic Watermark Emerald",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "islamic watermark emerald"
+          ],
+          "zipPath": "textures/islamic_watermark_emerald.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/islamic_watermark_emerald_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 73976
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/islamic_watermark_navy.webp",
+          "title": "Islamic Watermark Navy",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "islamic watermark navy"
+          ],
+          "zipPath": "textures/islamic_watermark_navy.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/islamic_watermark_navy_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 61858
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_aurora_emerald.webp",
+          "title": "Soft Aurora Emerald",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft aurora emerald"
+          ],
+          "zipPath": "textures/soft_aurora_emerald.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_aurora_emerald_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 22486
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_aurora_indigo.webp",
+          "title": "Soft Aurora Indigo",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft aurora indigo"
+          ],
+          "zipPath": "textures/soft_aurora_indigo.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_aurora_indigo_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 19164
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_bokeh_pastel_light.webp",
+          "title": "Soft Bokeh Pastel Light",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft bokeh pastel light"
+          ],
+          "zipPath": "textures/soft_bokeh_pastel_light.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_bokeh_pastel_light_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 13910
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_bokeh_warm_dark.webp",
+          "title": "Soft Bokeh Warm Dark",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft bokeh warm dark"
+          ],
+          "zipPath": "textures/soft_bokeh_warm_dark.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_bokeh_warm_dark_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 19056
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_mesh_blush.webp",
+          "title": "Soft Mesh Blush",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft mesh blush"
+          ],
+          "zipPath": "textures/soft_mesh_blush.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_mesh_blush_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 11502
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_mesh_champagne.webp",
+          "title": "Soft Mesh Champagne",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft mesh champagne"
+          ],
+          "zipPath": "textures/soft_mesh_champagne.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_mesh_champagne_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 11004
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_silk_cream.webp",
+          "title": "Soft Silk Cream",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft silk cream"
+          ],
+          "zipPath": "textures/soft_silk_cream.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_silk_cream_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 13072
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_silk_navy.webp",
+          "title": "Soft Silk Navy",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft silk navy"
+          ],
+          "zipPath": "textures/soft_silk_navy.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_silk_navy_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 14030
+        },
+        {
+          "id": "tex/backgrounds/Abstract_Soft/soft_silk_rose.webp",
+          "title": "Soft Silk Rose",
+          "category": "Abstract Soft",
+          "tags": [
+            "abstract soft",
+            "background",
+            "backdrop",
+            "soft silk rose"
+          ],
+          "zipPath": "textures/soft_silk_rose.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Abstract_Soft/soft_silk_rose_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 13860
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_blush_cardstock.webp",
+          "title": "Paper Blush Cardstock",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper blush cardstock"
+          ],
+          "zipPath": "textures/paper_blush_cardstock.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_blush_cardstock_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 171234
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_charcoal_grain.webp",
+          "title": "Paper Charcoal Grain",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper charcoal grain"
+          ],
+          "zipPath": "textures/paper_charcoal_grain.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_charcoal_grain_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 163610
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_coldpress_ivory.webp",
+          "title": "Paper Coldpress Ivory",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper coldpress ivory"
+          ],
+          "zipPath": "textures/paper_coldpress_ivory.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_coldpress_ivory_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 260752
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_cotton_white.webp",
+          "title": "Paper Cotton White",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper cotton white"
+          ],
+          "zipPath": "textures/paper_cotton_white.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_cotton_white_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 143314
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_kraft_light.webp",
+          "title": "Paper Kraft Light",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper kraft light"
+          ],
+          "zipPath": "textures/paper_kraft_light.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_kraft_light_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 410034
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_linen_ivory.webp",
+          "title": "Paper Linen Ivory",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper linen ivory"
+          ],
+          "zipPath": "textures/paper_linen_ivory.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_linen_ivory_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 119630
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_linen_slate.webp",
+          "title": "Paper Linen Slate",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper linen slate"
+          ],
+          "zipPath": "textures/paper_linen_slate.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_linen_slate_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 145014
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_natural_cream.webp",
+          "title": "Paper Natural Cream",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper natural cream"
+          ],
+          "zipPath": "textures/paper_natural_cream.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_natural_cream_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 223696
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_oatmeal_speck.webp",
+          "title": "Paper Oatmeal Speck",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper oatmeal speck"
+          ],
+          "zipPath": "textures/paper_oatmeal_speck.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_oatmeal_speck_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 380068
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_sage_matte.webp",
+          "title": "Paper Sage Matte",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper sage matte"
+          ],
+          "zipPath": "textures/paper_sage_matte.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_sage_matte_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 195538
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_stone_plaster.webp",
+          "title": "Paper Stone Plaster",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper stone plaster"
+          ],
+          "zipPath": "textures/paper_stone_plaster.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_stone_plaster_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 441880
+        },
+        {
+          "id": "tex/backgrounds/Paper_Textures/paper_warm_parchment.webp",
+          "title": "Paper Warm Parchment",
+          "category": "Paper Textures",
+          "tags": [
+            "paper textures",
+            "background",
+            "texture",
+            "paper warm parchment"
+          ],
+          "zipPath": "textures/paper_warm_parchment.webp",
+          "thumbUrl": "./packs/thumbs/backgrounds/Paper_Textures/paper_warm_parchment_thumb.webp",
+          "mime": "image/webp",
+          "sizeBytes": 366942
+        },
+        {
+          "id": "textures/gold_foil_jkkD.jpg",
+          "title": "Metallic Gold Foil",
+          "category": "Metallic & Foil",
+          "tags": [
+            "texture",
+            "gold",
+            "foil",
+            "metallic"
+          ],
+          "zipPath": "textures/gold_foil_jkkD.jpg",
+          "thumbUrl": "./packs/thumbs/textures/gold_foil_jkkD.jpg",
+          "mime": "image/jpeg",
+          "sizeBytes": 382976
+        }
+      ]
+    },
+    {
+      "id": "fonts_bundled",
+      "type": "font",
+      "name": "Bundled Studio Display Fonts",
+      "category": "Bundled Fonts",
+      "itemCount": 7,
+      "sizeBytes": 276506,
+      "packUrl": "./packs/fonts_bundled.llpack",
+      "items": [
+        {
+          "id": "font_Uni_Sans_Heavy_CAPS_b1da",
+          "title": "Uni Sans Heavy CAPS",
+          "family": "LumaBundled_Uni_Sans_Heavy_CAPS",
+          "displayFamily": "Uni Sans",
+          "style": "Heavy CAPS",
+          "category": "Display & Poster",
+          "tags": [
+            "font",
+            "uni sans",
+            "heavy caps"
+          ],
+          "zipPath": "fonts/Uni_Sans_Heavy_CAPS.otf",
+          "mime": "font/otf",
+          "sizeBytes": 113772
+        },
+        {
+          "id": "font_Aero_Regular_b909",
+          "title": "Aero",
+          "family": "LumaBundled_Aero_Regular",
+          "displayFamily": "Aero",
+          "style": "Regular",
+          "category": "Display & Poster",
+          "tags": [
+            "font",
+            "aero",
+            "regular"
+          ],
+          "zipPath": "fonts/Aero_Regular.ttf",
+          "mime": "font/ttf",
+          "sizeBytes": 44464
+        },
+        {
+          "id": "font_Subspace_Italic_77c5",
+          "title": "Subspace Italic",
+          "family": "LumaBundled_Subspace_Italic",
+          "displayFamily": "Subspace",
+          "style": "Italic",
+          "category": "Display & Poster",
+          "tags": [
+            "font",
+            "subspace",
+            "italic"
+          ],
+          "zipPath": "fonts/Subspace_Italic.ttf",
+          "mime": "font/ttf",
+          "sizeBytes": 25040
+        },
+        {
+          "id": "font_Hemi_Head_Bold_Italic_54e7",
+          "title": "Hemi Head Bold Italic",
+          "family": "LumaBundled_Hemi_Head_Bold_Italic",
+          "displayFamily": "Hemi Head",
+          "style": "Bold Italic",
+          "category": "Display & Poster",
+          "tags": [
+            "font",
+            "hemi head",
+            "bold italic"
+          ],
+          "zipPath": "fonts/Hemi_Head_Bold_Italic.ttf",
+          "mime": "font/ttf",
+          "sizeBytes": 81048
+        },
+        {
+          "id": "font_The_Bold_Font_Bold_50b2",
+          "title": "The Bold Font Bold",
+          "family": "LumaBundled_The_Bold_Font_Bold",
+          "displayFamily": "The Bold Font",
+          "style": "Bold",
+          "category": "Display & Poster",
+          "tags": [
+            "font",
+            "the bold font",
+            "bold"
+          ],
+          "zipPath": "fonts/The_Bold_Font_Bold.ttf",
+          "mime": "font/ttf",
+          "sizeBytes": 42968
+        },
+        {
+          "id": "font_Cartoonist_Kooky_9c20",
+          "title": "Cartoonist Kooky",
+          "family": "LumaBundled_Cartoonist_Kooky",
+          "displayFamily": "Cartoonist",
+          "style": "Kooky",
+          "category": "Display & Poster",
+          "tags": [
+            "font",
+            "cartoonist",
+            "kooky"
+          ],
+          "zipPath": "fonts/Cartoonist_Kooky.ttf",
+          "mime": "font/ttf",
+          "sizeBytes": 42988
+        },
+        {
+          "id": "font_Flashing_Regular_059b",
+          "title": "Flashing",
+          "family": "LumaBundled_Flashing_Regular",
+          "displayFamily": "Flashing",
+          "style": "Regular",
+          "category": "Display & Poster",
+          "tags": [
+            "font",
+            "flashing",
+            "regular"
+          ],
+          "zipPath": "fonts/Flashing_Regular.otf",
+          "mime": "font/otf",
+          "sizeBytes": 163028
+        }
+      ]
+    },
+    {
+      "id": "presets_studio",
+      "type": "preset",
+      "name": "Poster Presets & Templates",
+      "category": "Presets & Templates",
+      "itemCount": 41,
+      "sizeBytes": 26910,
+      "packUrl": "./packs/presets_studio.llpack",
+      "items": [
+        {
+          "id": "tpl_obsidian_glass",
+          "title": "Obsidian Glass (1:1)",
+          "category": "Featured Templates",
+          "tags": [
+            "template",
+            "preset",
+            "obsidian glass (1:1)"
+          ],
+          "zipPath": "presets/tpl_obsidian_glass.json",
+          "thumbUrl": "./icons/icon-192.png",
+          "mime": "application/json",
+          "sizeBytes": 2535
+        },
+        {
+          "id": "tpl_yt_impact",
+          "title": "YouTube Impact (16:9)",
+          "category": "Featured Templates",
+          "tags": [
+            "template",
+            "preset",
+            "youtube impact (16:9)"
+          ],
+          "zipPath": "presets/tpl_yt_impact.json",
+          "thumbUrl": "./icons/icon-192.png",
+          "mime": "application/json",
+          "sizeBytes": 2280
+        },
+        {
+          "id": "tpl_ig_quote",
+          "title": "Editorial Quote (4:5)",
+          "category": "Featured Templates",
+          "tags": [
+            "template",
+            "preset",
+            "editorial quote (4:5)"
+          ],
+          "zipPath": "presets/tpl_ig_quote.json",
+          "thumbUrl": "./icons/icon-192.png",
+          "mime": "application/json",
+          "sizeBytes": 2513
+        },
+        {
+          "id": "tpl_sunset_poster",
+          "title": "Horizon Poster (3:4)",
+          "category": "Featured Templates",
+          "tags": [
+            "template",
+            "preset",
+            "horizon poster (3:4)"
+          ],
+          "zipPath": "presets/tpl_sunset_poster.json",
+          "thumbUrl": "./icons/icon-192.png",
+          "mime": "application/json",
+          "sizeBytes": 1696
+        },
+        {
+          "id": "plab_1.default",
+          "title": "Clean Studio Default",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "1.default"
+          ],
+          "zipPath": "presets/plab_1.default.json",
+          "thumbUrl": "./packs/thumbs/presets/1.default_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 258
+        },
+        {
+          "id": "plab_1A",
+          "title": "Preset 1A",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "1a"
+          ],
+          "zipPath": "presets/plab_1A.json",
+          "thumbUrl": "./packs/thumbs/presets/1A_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 4651
+        },
+        {
+          "id": "plab_A2",
+          "title": "Preset A2",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "a2"
+          ],
+          "zipPath": "presets/plab_A2.json",
+          "thumbUrl": "./packs/thumbs/presets/A2_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_A3",
+          "title": "Preset A3",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "a3"
+          ],
+          "zipPath": "presets/plab_A3.json",
+          "thumbUrl": "./packs/thumbs/presets/A3_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_A4",
+          "title": "Preset A4",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "a4"
+          ],
+          "zipPath": "presets/plab_A4.json",
+          "thumbUrl": "./packs/thumbs/presets/A4_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_A5",
+          "title": "Preset A5",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "a5"
+          ],
+          "zipPath": "presets/plab_A5.json",
+          "thumbUrl": "./packs/thumbs/presets/A5_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_A6",
+          "title": "Preset A6",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "a6"
+          ],
+          "zipPath": "presets/plab_A6.json",
+          "thumbUrl": "./packs/thumbs/presets/A6_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_A7",
+          "title": "Preset A7",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "a7"
+          ],
+          "zipPath": "presets/plab_A7.json",
+          "thumbUrl": "./packs/thumbs/presets/A7_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_A8",
+          "title": "Preset A8",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "a8"
+          ],
+          "zipPath": "presets/plab_A8.json",
+          "thumbUrl": "./packs/thumbs/presets/A8_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_A9",
+          "title": "Preset A9",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "a9"
+          ],
+          "zipPath": "presets/plab_A9.json",
+          "thumbUrl": "./packs/thumbs/presets/A9_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_B1",
+          "title": "Preset B1",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b1"
+          ],
+          "zipPath": "presets/plab_B1.json",
+          "thumbUrl": "./packs/thumbs/presets/B1_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_B2",
+          "title": "Preset B2",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b2"
+          ],
+          "zipPath": "presets/plab_B2.json",
+          "thumbUrl": "./packs/thumbs/presets/B2_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_B3",
+          "title": "Preset B3",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b3"
+          ],
+          "zipPath": "presets/plab_B3.json",
+          "thumbUrl": "./packs/thumbs/presets/B3_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 791
+        },
+        {
+          "id": "plab_B4",
+          "title": "Preset B4",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b4"
+          ],
+          "zipPath": "presets/plab_B4.json",
+          "thumbUrl": "./packs/thumbs/presets/B4_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_B5",
+          "title": "Preset B5",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b5"
+          ],
+          "zipPath": "presets/plab_B5.json",
+          "thumbUrl": "./packs/thumbs/presets/B5_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_B6",
+          "title": "Preset B6",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b6"
+          ],
+          "zipPath": "presets/plab_B6.json",
+          "thumbUrl": "./packs/thumbs/presets/B6_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_B7",
+          "title": "Preset B7",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b7"
+          ],
+          "zipPath": "presets/plab_B7.json",
+          "thumbUrl": "./packs/thumbs/presets/B7_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_B8",
+          "title": "Preset B8",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b8"
+          ],
+          "zipPath": "presets/plab_B8.json",
+          "thumbUrl": "./packs/thumbs/presets/B8_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_B9",
+          "title": "Preset B9",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "b9"
+          ],
+          "zipPath": "presets/plab_B9.json",
+          "thumbUrl": "./packs/thumbs/presets/B9_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_C1",
+          "title": "Preset C1",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c1"
+          ],
+          "zipPath": "presets/plab_C1.json",
+          "thumbUrl": "./packs/thumbs/presets/C1_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_C2",
+          "title": "Preset C2",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c2"
+          ],
+          "zipPath": "presets/plab_C2.json",
+          "thumbUrl": "./packs/thumbs/presets/C2_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_C3",
+          "title": "Preset C3",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c3"
+          ],
+          "zipPath": "presets/plab_C3.json",
+          "thumbUrl": "./packs/thumbs/presets/C3_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_C4",
+          "title": "Preset C4",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c4"
+          ],
+          "zipPath": "presets/plab_C4.json",
+          "thumbUrl": "./packs/thumbs/presets/C4_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_C5",
+          "title": "Preset C5",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c5"
+          ],
+          "zipPath": "presets/plab_C5.json",
+          "thumbUrl": "./packs/thumbs/presets/C5_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 788
+        },
+        {
+          "id": "plab_C6",
+          "title": "Preset C6",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c6"
+          ],
+          "zipPath": "presets/plab_C6.json",
+          "thumbUrl": "./packs/thumbs/presets/C6_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_C7",
+          "title": "Preset C7",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c7"
+          ],
+          "zipPath": "presets/plab_C7.json",
+          "thumbUrl": "./packs/thumbs/presets/C7_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_C8",
+          "title": "Preset C8",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c8"
+          ],
+          "zipPath": "presets/plab_C8.json",
+          "thumbUrl": "./packs/thumbs/presets/C8_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 791
+        },
+        {
+          "id": "plab_C9",
+          "title": "Preset C9",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "c9"
+          ],
+          "zipPath": "presets/plab_C9.json",
+          "thumbUrl": "./packs/thumbs/presets/C9_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_D1",
+          "title": "Preset D1",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "d1"
+          ],
+          "zipPath": "presets/plab_D1.json",
+          "thumbUrl": "./packs/thumbs/presets/D1_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 790
+        },
+        {
+          "id": "plab_x6",
+          "title": "Preset x6",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "x6"
+          ],
+          "zipPath": "presets/plab_x6.json",
+          "thumbUrl": "./packs/thumbs/presets/x6_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 1246
+        },
+        {
+          "id": "plab_x7",
+          "title": "Preset x7",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "x7"
+          ],
+          "zipPath": "presets/plab_x7.json",
+          "thumbUrl": "./packs/thumbs/presets/x7_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 1246
+        },
+        {
+          "id": "plab_x8",
+          "title": "Preset x8",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "x8"
+          ],
+          "zipPath": "presets/plab_x8.json",
+          "thumbUrl": "./packs/thumbs/presets/x8_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 1246
+        },
+        {
+          "id": "plab_x9",
+          "title": "Preset x9",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "x9"
+          ],
+          "zipPath": "presets/plab_x9.json",
+          "thumbUrl": "./packs/thumbs/presets/x9_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 1246
+        },
+        {
+          "id": "plab_x92",
+          "title": "Preset x92",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "x92"
+          ],
+          "zipPath": "presets/plab_x92.json",
+          "thumbUrl": "./packs/thumbs/presets/x92_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 1249
+        },
+        {
+          "id": "plab_x93",
+          "title": "Preset x93",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "x93"
+          ],
+          "zipPath": "presets/plab_x93.json",
+          "thumbUrl": "./packs/thumbs/presets/x93_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 1249
+        },
+        {
+          "id": "plab_x94",
+          "title": "Preset x94",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "x94"
+          ],
+          "zipPath": "presets/plab_x94.json",
+          "thumbUrl": "./packs/thumbs/presets/x94_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 1234
+        },
+        {
+          "id": "plab_x95",
+          "title": "Preset x95",
+          "category": "Android Presets",
+          "tags": [
+            "preset",
+            "x95"
+          ],
+          "zipPath": "presets/plab_x95.json",
+          "thumbUrl": "./packs/thumbs/presets/x95_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 242
+        }
+      ]
+    },
+    {
+      "id": "textstyles_studio",
+      "type": "template",
+      "name": "Studio Text Styles (78)",
+      "category": "Text Styles",
+      "itemCount": 78,
+      "sizeBytes": 28663,
+      "packUrl": "./packs/textstyles_studio.llpack",
+      "items": [
+        {
+          "id": "ts_deewana_03",
+          "title": "Deewana 03",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 03"
+          ],
+          "zipPath": "textstyles/ts_deewana_03.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_03_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_04",
+          "title": "Deewana 04",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 04"
+          ],
+          "zipPath": "textstyles/ts_deewana_04.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_04_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_05",
+          "title": "Deewana 05",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 05"
+          ],
+          "zipPath": "textstyles/ts_deewana_05.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_05_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_06",
+          "title": "Deewana 06",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 06"
+          ],
+          "zipPath": "textstyles/ts_deewana_06.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_06_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_08",
+          "title": "Deewana 08",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 08"
+          ],
+          "zipPath": "textstyles/ts_deewana_08.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_08_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_11",
+          "title": "Deewana 11",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 11"
+          ],
+          "zipPath": "textstyles/ts_deewana_11.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_11_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_12",
+          "title": "Deewana 12",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 12"
+          ],
+          "zipPath": "textstyles/ts_deewana_12.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_12_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_13",
+          "title": "Deewana 13",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 13"
+          ],
+          "zipPath": "textstyles/ts_deewana_13.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_13_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_14",
+          "title": "Deewana 14",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 14"
+          ],
+          "zipPath": "textstyles/ts_deewana_14.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_14_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_16",
+          "title": "Deewana 16",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 16"
+          ],
+          "zipPath": "textstyles/ts_deewana_16.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_16_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_17",
+          "title": "Deewana 17",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 17"
+          ],
+          "zipPath": "textstyles/ts_deewana_17.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_17_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_18",
+          "title": "Deewana 18",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 18"
+          ],
+          "zipPath": "textstyles/ts_deewana_18.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_18_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_19",
+          "title": "Deewana 19",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 19"
+          ],
+          "zipPath": "textstyles/ts_deewana_19.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_19_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_20",
+          "title": "Deewana 20",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 20"
+          ],
+          "zipPath": "textstyles/ts_deewana_20.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_20_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_21",
+          "title": "Deewana 21",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 21"
+          ],
+          "zipPath": "textstyles/ts_deewana_21.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_21_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_22",
+          "title": "Deewana 22",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 22"
+          ],
+          "zipPath": "textstyles/ts_deewana_22.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_22_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_23",
+          "title": "Deewana 23",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 23"
+          ],
+          "zipPath": "textstyles/ts_deewana_23.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_23_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_24",
+          "title": "Deewana 24",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 24"
+          ],
+          "zipPath": "textstyles/ts_deewana_24.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_24_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_25",
+          "title": "Deewana 25",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 25"
+          ],
+          "zipPath": "textstyles/ts_deewana_25.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_25_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_26",
+          "title": "Deewana 26",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 26"
+          ],
+          "zipPath": "textstyles/ts_deewana_26.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_26_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_27",
+          "title": "Deewana 27",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 27"
+          ],
+          "zipPath": "textstyles/ts_deewana_27.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_27_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_28",
+          "title": "Deewana 28",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 28"
+          ],
+          "zipPath": "textstyles/ts_deewana_28.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_28_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_29",
+          "title": "Deewana 29",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 29"
+          ],
+          "zipPath": "textstyles/ts_deewana_29.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_29_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_30",
+          "title": "Deewana 30",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 30"
+          ],
+          "zipPath": "textstyles/ts_deewana_30.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_30_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_31",
+          "title": "Deewana 31",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 31"
+          ],
+          "zipPath": "textstyles/ts_deewana_31.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_31_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_32",
+          "title": "Deewana 32",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 32"
+          ],
+          "zipPath": "textstyles/ts_deewana_32.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_32_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_33",
+          "title": "Deewana 33",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 33"
+          ],
+          "zipPath": "textstyles/ts_deewana_33.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_33_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_34",
+          "title": "Deewana 34",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 34"
+          ],
+          "zipPath": "textstyles/ts_deewana_34.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_34_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_35",
+          "title": "Deewana 35",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 35"
+          ],
+          "zipPath": "textstyles/ts_deewana_35.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_35_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_36",
+          "title": "Deewana 36",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 36"
+          ],
+          "zipPath": "textstyles/ts_deewana_36.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_36_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_37",
+          "title": "Deewana 37",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 37"
+          ],
+          "zipPath": "textstyles/ts_deewana_37.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_37_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_38",
+          "title": "Deewana 38",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 38"
+          ],
+          "zipPath": "textstyles/ts_deewana_38.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_38_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_39",
+          "title": "Deewana 39",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 39"
+          ],
+          "zipPath": "textstyles/ts_deewana_39.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_39_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_40",
+          "title": "Deewana 40",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 40"
+          ],
+          "zipPath": "textstyles/ts_deewana_40.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_40_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_41",
+          "title": "Deewana 41",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 41"
+          ],
+          "zipPath": "textstyles/ts_deewana_41.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_41_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_42",
+          "title": "Deewana 42",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 42"
+          ],
+          "zipPath": "textstyles/ts_deewana_42.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_42_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_43",
+          "title": "Deewana 43",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 43"
+          ],
+          "zipPath": "textstyles/ts_deewana_43.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_43_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_44",
+          "title": "Deewana 44",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 44"
+          ],
+          "zipPath": "textstyles/ts_deewana_44.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_44_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_45",
+          "title": "Deewana 45",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 45"
+          ],
+          "zipPath": "textstyles/ts_deewana_45.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_45_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_46",
+          "title": "Deewana 46",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 46"
+          ],
+          "zipPath": "textstyles/ts_deewana_46.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_46_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_47",
+          "title": "Deewana 47",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 47"
+          ],
+          "zipPath": "textstyles/ts_deewana_47.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_47_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_48",
+          "title": "Deewana 48",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 48"
+          ],
+          "zipPath": "textstyles/ts_deewana_48.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_48_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_49",
+          "title": "Deewana 49",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 49"
+          ],
+          "zipPath": "textstyles/ts_deewana_49.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_49_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_50",
+          "title": "Deewana 50",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 50"
+          ],
+          "zipPath": "textstyles/ts_deewana_50.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_50_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_51",
+          "title": "Deewana 51",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 51"
+          ],
+          "zipPath": "textstyles/ts_deewana_51.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_51_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_52",
+          "title": "Deewana 52",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 52"
+          ],
+          "zipPath": "textstyles/ts_deewana_52.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_52_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_53",
+          "title": "Deewana 53",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 53"
+          ],
+          "zipPath": "textstyles/ts_deewana_53.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_53_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 404
+        },
+        {
+          "id": "ts_deewana_55",
+          "title": "Deewana 55",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 55"
+          ],
+          "zipPath": "textstyles/ts_deewana_55.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_55_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 390
+        },
+        {
+          "id": "ts_deewana_56",
+          "title": "Deewana 56",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 56"
+          ],
+          "zipPath": "textstyles/ts_deewana_56.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_56_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 396
+        },
+        {
+          "id": "ts_deewana_57",
+          "title": "Deewana 57",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 57"
+          ],
+          "zipPath": "textstyles/ts_deewana_57.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_57_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_58",
+          "title": "Deewana 58",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 58"
+          ],
+          "zipPath": "textstyles/ts_deewana_58.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_58_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_59",
+          "title": "Deewana 59",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 59"
+          ],
+          "zipPath": "textstyles/ts_deewana_59.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_59_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 408
+        },
+        {
+          "id": "ts_deewana_60",
+          "title": "Deewana 60",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 60"
+          ],
+          "zipPath": "textstyles/ts_deewana_60.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_60_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_61",
+          "title": "Deewana 61",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 61"
+          ],
+          "zipPath": "textstyles/ts_deewana_61.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_61_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_62",
+          "title": "Deewana 62",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 62"
+          ],
+          "zipPath": "textstyles/ts_deewana_62.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_62_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 398
+        },
+        {
+          "id": "ts_deewana_63",
+          "title": "Deewana 63",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 63"
+          ],
+          "zipPath": "textstyles/ts_deewana_63.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_63_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_64",
+          "title": "Deewana 64",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 64"
+          ],
+          "zipPath": "textstyles/ts_deewana_64.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_64_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_65",
+          "title": "Deewana 65",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 65"
+          ],
+          "zipPath": "textstyles/ts_deewana_65.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_65_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_66",
+          "title": "Deewana 66",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 66"
+          ],
+          "zipPath": "textstyles/ts_deewana_66.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_66_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_67",
+          "title": "Deewana 67",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 67"
+          ],
+          "zipPath": "textstyles/ts_deewana_67.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_67_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_69",
+          "title": "Deewana 69",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 69"
+          ],
+          "zipPath": "textstyles/ts_deewana_69.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_69_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 398
+        },
+        {
+          "id": "ts_deewana_70",
+          "title": "Deewana 70",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 70"
+          ],
+          "zipPath": "textstyles/ts_deewana_70.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_70_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_71",
+          "title": "Deewana 71",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 71"
+          ],
+          "zipPath": "textstyles/ts_deewana_71.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_71_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_72",
+          "title": "Deewana 72",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 72"
+          ],
+          "zipPath": "textstyles/ts_deewana_72.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_72_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_73",
+          "title": "Deewana 73",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 73"
+          ],
+          "zipPath": "textstyles/ts_deewana_73.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_73_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_74",
+          "title": "Deewana 74",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 74"
+          ],
+          "zipPath": "textstyles/ts_deewana_74.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_74_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_75",
+          "title": "Deewana 75",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 75"
+          ],
+          "zipPath": "textstyles/ts_deewana_75.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_75_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 402
+        },
+        {
+          "id": "ts_deewana_76",
+          "title": "Deewana 76",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 76"
+          ],
+          "zipPath": "textstyles/ts_deewana_76.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_76_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 273
+        },
+        {
+          "id": "ts_deewana_79",
+          "title": "Deewana 79",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 79"
+          ],
+          "zipPath": "textstyles/ts_deewana_79.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_79_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 349
+        },
+        {
+          "id": "ts_deewana_80",
+          "title": "Deewana 80",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 80"
+          ],
+          "zipPath": "textstyles/ts_deewana_80.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_80_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 350
+        },
+        {
+          "id": "ts_deewana_81",
+          "title": "Deewana 81",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 81"
+          ],
+          "zipPath": "textstyles/ts_deewana_81.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_81_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 274
+        },
+        {
+          "id": "ts_deewana_82",
+          "title": "Deewana 82",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 82"
+          ],
+          "zipPath": "textstyles/ts_deewana_82.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_82_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_83",
+          "title": "Deewana 83",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 83"
+          ],
+          "zipPath": "textstyles/ts_deewana_83.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_83_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 348
+        },
+        {
+          "id": "ts_deewana_84",
+          "title": "Deewana 84",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 84"
+          ],
+          "zipPath": "textstyles/ts_deewana_84.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_84_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 272
+        },
+        {
+          "id": "ts_deewana_85",
+          "title": "Deewana 85",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 85"
+          ],
+          "zipPath": "textstyles/ts_deewana_85.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_85_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 272
+        },
+        {
+          "id": "ts_deewana_86",
+          "title": "Deewana 86",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 86"
+          ],
+          "zipPath": "textstyles/ts_deewana_86.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_86_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 351
+        },
+        {
+          "id": "ts_deewana_91",
+          "title": "Deewana 91",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 91"
+          ],
+          "zipPath": "textstyles/ts_deewana_91.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_91_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 349
+        },
+        {
+          "id": "ts_deewana_92",
+          "title": "Deewana 92",
+          "category": "Text Styles",
+          "tags": [
+            "textstyle",
+            "deewana 92"
+          ],
+          "zipPath": "textstyles/ts_deewana_92.json",
+          "thumbUrl": "./packs/thumbs/textstyles/Deewana_92_thumb.png",
+          "mime": "application/json",
+          "sizeBytes": 349
+        }
+      ]
+    }
+  ]
+}

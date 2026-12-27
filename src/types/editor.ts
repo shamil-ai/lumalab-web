@@ -56,6 +56,8 @@ export interface TextLayer extends BaseLayer {
   shadowOffsetY: number;
   letterSpacing: number;
   lineHeight: number;
+  textureDataUrl?: string | null;
+  textureScale?: number;
 }
 
 export interface ImageLayer extends BaseLayer {
@@ -70,6 +72,12 @@ export interface ImageLayer extends BaseLayer {
   brightness: number; // -100..100
   contrast: number;   // -100..100
   saturation: number; // -100..100
+  tintColor?: string | null;
+  tintAlpha?: number;
+  shadowColor?: string;
+  shadowBlur?: number;
+  borderColor?: string;
+  borderWidth?: number;
 }
 
 export interface ShapeLayer extends BaseLayer {
@@ -80,6 +88,8 @@ export interface ShapeLayer extends BaseLayer {
   strokeColor: string;
   strokeWidth: number;
   cornerRadius: number;
+  textureDataUrl?: string | null;
+  textureScale?: number;
 }
 
 export type CanvasLayer = TextLayer | ImageLayer | ShapeLayer;
@@ -126,7 +136,7 @@ export interface CustomFontRecord {
   addedAt: number;
 }
 
-export type EditorTab = 'text' | 'image' | 'shape' | 'bg' | 'layers' | 'projects';
+export type EditorTab = 'presets' | 'text' | 'image' | 'shape' | 'bg' | 'layers' | 'projects';
 
 export const BUILTIN_FONTS: { label: string; family: string }[] = [
   { label: 'System Sans', family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' },

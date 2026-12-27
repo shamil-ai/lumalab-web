@@ -1,21 +1,28 @@
 PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
-LumaLab Studio Web PWA (lumalab-web)
+LumaLab Studio Web PWA (lumalab-web) & Bundled Creative Assets
 Copyright (c) 2026 LumaLab / shamil-ai. All Rights Reserved.
 
-1. PERMITTED END-USER USE
-Anyone is welcome to open, install as a Progressive Web App (PWA), and use the
-official hosted LumaLab Studio web application at https://shamil-ai.github.io/lumalab-web/
-for personal or commercial graphic design, typography, and artwork exports. You
-retain full rights to original designs and exported artwork you create.
+1. PERMITTED END-USER USE (OFFICIAL HOSTED / INSTALLED APP ONLY)
+Anyone is free to open, install as a Progressive Web App (PWA), and use the
+official hosted LumaLab Studio at https://shamil-ai.github.io/lumalab-web/
+(as well as the official compiled LumaLab Android APK) for personal or
+commercial graphic design, typography, photo editing, and project creation.
+You retain full rights to the original designs and exported artwork (PNG,
+JPEG, WEBP, .llp) that you create using the official app.
 
-2. PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION
-You may NOT rebuild, fork-for-distribution, clone, rebrand, mirror, or
-redistribute LumaLab Studio source code or hosted clones without written
-permission from the copyright holder.
+2. STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION
+You may NOT, in whole or in part, without explicit prior written permission from
+the copyright holder:
+  a) Rebuild, compile, fork-for-distribution, modify, rebrand, clone, or
+     redistribute the LumaLab source code or unofficial/mirrored web/APK builds;
+  b) Extract, rip, scrape, unpack, copy, host, sell, or redistribute any bundled
+     stickers, 3D graphics, textures, backgrounds, text styles, presets, icons,
+     or LumaLab branding from this repository or public/packs/
+     (see ASSETS_LICENSE.md for strict sticker & asset terms).
 
 3. THIRD-PARTY OPEN-SOURCE PACKAGES & FONTS
-Open-source libraries (React, JSZip, Lucide Icons, Noto open fonts) remain under
-their respective licenses.
+Third-party open-source packages (React, JSZip, Lucide Icons, Noto open fonts)
+remain governed by their own respective open-source licenses.
 
 4. DISCLAIMER OF WARRANTY
 PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

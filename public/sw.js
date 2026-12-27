@@ -1,9 +1,10 @@
-/* LumaLab PWA Service Worker v1.1.0 */
-const CACHE_NAME = 'lumalab-pwa-v1.1.0';
+/* LumaLab PWA Service Worker v1.1.0-assets */
+const CACHE_NAME = 'lumalab-pwa-v1.1.0-assets';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './packs/manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon-180.png'
@@ -33,7 +34,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // HTML / navigation: Network-First with cache fallback so updates apply when online and boot offline when offline.
+  // .llpack bundles are managed & stored in IndexedDB by AssetPackManager (avoid double storage quota use)
+  if (url.pathname.endsWith('.llpack')) return;
+
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(req)
@@ -49,7 +52,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static JS/CSS/icons/fonts: Cache-First with runtime network cache population.
+  // Network-First for manifest.json so pack index updates propagate quickly while staying offline-safe
+  if (url.pathname.endsWith('/packs/manifest.json')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Cache-First for static assets, thumbnails, icons, and open web fonts
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

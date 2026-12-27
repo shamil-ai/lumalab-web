@@ -1,8 +1,4 @@
-import { useRef } from 'react';
-import {
-  downsampleImageFileToDataUrl,
-  isLowMemoryOrIosDevice
-} from '../engine/renderEngine';
+import { useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -12,6 +8,7 @@ import {
   FolderOpen,
   ImagePlus,
   Layers,
+  LayoutTemplate,
   Lock,
   Palette,
   Plus,
@@ -21,6 +18,8 @@ import {
   Unlock,
   Upload
 } from 'lucide-react';
+import { downsampleImageFileToDataUrl, isLowMemoryOrIosDevice } from '../engine/renderEngine';
+import { AssetManagerSnapshot, AssetPackManager, ManifestAssetItem } from '../storage/AssetPackManager';
 import {
   ASPECT_PRESETS,
   BUILTIN_FONTS,
@@ -34,6 +33,12 @@ import {
   ShapeLayer,
   TextLayer
 } from '../types/editor';
+import {
+  BackgroundAssetPicker,
+  PresetsPicker,
+  StickerPicker,
+  TexturePicker
+} from './BundledAssetPickers';
 
 const SWATCHES = ['#ffffff', '#000000', '#262626', '#d4d4d4', '#f59e0b', '#ef4444', '#3b82f6', '#10b981'];
 
@@ -41,11 +46,18 @@ interface ToolPanelsProps {
   activeTab: EditorTab;
   onChangeTab: (tab: EditorTab) => void;
   doc: ProjectDocument;
+  assetSnapshot: AssetManagerSnapshot;
   customFonts: CustomFontRecord[];
   savedProjects: SavedProjectSummary[];
   onAddText: () => void;
   onImportImage: (file: File) => void;
   onAddShape: (kind: ShapeKind) => void;
+  onSelectSticker: (packId: string, item: ManifestAssetItem) => Promise<void>;
+  onSelectBgAsset: (packId: string, item: ManifestAssetItem) => Promise<void>;
+  onSelectTextureAsset: (layerId: string, packId: string, item: ManifestAssetItem) => Promise<void>;
+  onApplyPreset: (packId: string, item: ManifestAssetItem) => Promise<void>;
+  onApplyTextStyle: (packId: string, item: ManifestAssetItem) => Promise<void>;
+  onOpenPacksModal: () => void;
   onUploadFont: (file: File) => void;
   onUpdateLayer: (layerId: string, patch: Partial<CanvasLayer>, commitHistory?: boolean) => void;
   onUpdateBackground: (bg: ProjectDocument['background']) => void;
@@ -63,11 +75,18 @@ export function ToolPanels({
   activeTab,
   onChangeTab,
   doc,
+  assetSnapshot,
   customFonts,
   savedProjects,
   onAddText,
   onImportImage,
   onAddShape,
+  onSelectSticker,
+  onSelectBgAsset,
+  onSelectTextureAsset,
+  onApplyPreset,
+  onApplyTextStyle,
+  onOpenPacksModal,
   onUploadFont,
   onUpdateLayer,
   onUpdateBackground,
@@ -84,6 +103,7 @@ export function ToolPanels({
   const bgImageInputRef = useRef<HTMLInputElement | null>(null);
   const fontInputRef = useRef<HTMLInputElement | null>(null);
   const llpInputRef = useRef<HTMLInputElement | null>(null);
+  const [elementsMode, setElementsMode] = useState<'stickers' | 'shapes'>('stickers');
 
   const selected = doc.layers.find((l) => l.id === doc.selectedLayerId) || null;
   const textLayer = selected?.type === 'text' ? (selected as TextLayer) : null;
@@ -91,12 +111,28 @@ export function ToolPanels({
   const shapeLayer = selected?.type === 'shape' ? (selected as ShapeLayer) : null;
   const bgGradient = doc.background.type === 'gradient' ? doc.background.gradient : null;
 
+  const fontsReady = assetSnapshot.packStatuses['fonts_bundled'] === 'downloaded';
+
   return (
     <aside className="side-dock">
       <div className="panel-scroll">
+        {activeTab === 'presets' && (
+          <PresetsPicker
+            snapshot={assetSnapshot}
+            onApplyPreset={onApplyPreset}
+            onApplyTextStyle={onApplyTextStyle}
+            onOpenPacksModal={onOpenPacksModal}
+          />
+        )}
+
         {activeTab === 'text' && (
           <>
-            <button type="button" className="chip-btn active" onClick={onAddText} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            <button
+              type="button"
+              className="chip-btn active"
+              onClick={onAddText}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+            >
               <Plus size={15} />
               <span>Add New Text</span>
             </button>
@@ -117,31 +153,58 @@ export function ToolPanels({
 
                 <div className="field-group">
                   <div className="field-label">
-                    <span>Font Family</span>
-                    <button
-                      type="button"
-                      className="chip-btn"
-                      style={{ padding: '2px 7px', fontSize: 10 }}
-                      onClick={() => fontInputRef.current?.click()}
-                    >
-                      + Upload .ttf/.otf
-                    </button>
+                    <span>Font ({BUILTIN_FONTS.length + assetSnapshot.bundledFontsReady.length + customFonts.length})</span>
+                    <div className="control-row">
+                      {!fontsReady && (
+                        <button
+                          type="button"
+                          className="chip-btn"
+                          style={{ padding: '2px 7px', fontSize: 10 }}
+                          onClick={() => AssetPackManager.ensurePackDownloaded('fonts_bundled')}
+                        >
+                          Sync Bundled Fonts
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="chip-btn"
+                        style={{ padding: '2px 7px', fontSize: 10 }}
+                        onClick={() => fontInputRef.current?.click()}
+                      >
+                        + .ttf/.otf
+                      </button>
+                    </div>
                   </div>
                   <select
                     className="select-input"
                     value={textLayer.fontFamily}
                     onChange={(e) => onUpdateLayer(textLayer.id, { fontFamily: e.target.value }, true)}
                   >
-                    {BUILTIN_FONTS.map((f) => (
-                      <option key={f.label} value={f.family}>
-                        {f.label}
-                      </option>
-                    ))}
-                    {customFonts.map((cf) => (
-                      <option key={cf.id} value={cf.family}>
-                        {cf.name} (Custom)
-                      </option>
-                    ))}
+                    <optgroup label="Built-in & Multilingual">
+                      {BUILTIN_FONTS.map((f) => (
+                        <option key={f.label} value={f.family}>
+                          {f.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                    {assetSnapshot.bundledFontsReady.length > 0 && (
+                      <optgroup label="LumaLab Bundled Studio Fonts">
+                        {assetSnapshot.bundledFontsReady.map((bf) => (
+                          <option key={bf.id} value={bf.family || bf.title}>
+                            {bf.title}
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                    {customFonts.length > 0 && (
+                      <optgroup label="Uploaded Custom Fonts">
+                        {customFonts.map((cf) => (
+                          <option key={cf.id} value={cf.family}>
+                            {cf.name} (Custom)
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
                   </select>
                 </div>
 
@@ -207,6 +270,7 @@ export function ToolPanels({
                         onUpdateLayer(
                           textLayer.id,
                           {
+                            textureDataUrl: null,
                             gradient: textLayer.gradient
                               ? null
                               : { startColor: '#ffffff', endColor: '#8c8c8c', type: 'LINEAR', angleDegrees: 135 }
@@ -257,7 +321,7 @@ export function ToolPanels({
                       <input
                         type="color"
                         value={textLayer.color}
-                        onChange={(e) => onUpdateLayer(textLayer.id, { color: e.target.value })}
+                        onChange={(e) => onUpdateLayer(textLayer.id, { color: e.target.value, textureDataUrl: null })}
                       />
                       {SWATCHES.map((c) => (
                         <button
@@ -265,12 +329,35 @@ export function ToolPanels({
                           type="button"
                           className={`swatch ${textLayer.color === c ? 'active' : ''}`}
                           style={{ background: c }}
-                          onClick={() => onUpdateLayer(textLayer.id, { color: c }, true)}
+                          onClick={() => onUpdateLayer(textLayer.id, { color: c, textureDataUrl: null }, true)}
                         />
                       ))}
                     </div>
                   )}
                 </div>
+
+                <TexturePicker
+                  snapshot={assetSnapshot}
+                  activeTextureUrl={textLayer.textureDataUrl}
+                  onSelectTexture={(pid, item) => onSelectTextureAsset(textLayer.id, pid, item)}
+                  onClearTexture={() => onUpdateLayer(textLayer.id, { textureDataUrl: null }, true)}
+                />
+                {textLayer.textureDataUrl && (
+                  <div className="field-group">
+                    <div className="field-label">
+                      <span>Texture Scale: {(textLayer.textureScale ?? 1).toFixed(2)}x</span>
+                    </div>
+                    <input
+                      type="range"
+                      className="range-input"
+                      min={0.25}
+                      max={3}
+                      step={0.05}
+                      value={textLayer.textureScale ?? 1}
+                      onChange={(e) => onUpdateLayer(textLayer.id, { textureScale: Number(e.target.value) })}
+                    />
+                  </div>
+                )}
 
                 <div className="field-group">
                   <div className="field-label">
@@ -384,6 +471,83 @@ export function ToolPanels({
                   />
                 </div>
                 <div className="field-group">
+                  <div className="field-label">
+                    <span>Sticker / Image Tint ({Math.round((imageLayer.tintAlpha ?? 0) * 100)}%)</span>
+                  </div>
+                  <div className="control-row">
+                    <input
+                      type="color"
+                      value={imageLayer.tintColor || '#ffffff'}
+                      onChange={(e) =>
+                        onUpdateLayer(imageLayer.id, {
+                          tintColor: e.target.value,
+                          tintAlpha: imageLayer.tintAlpha && imageLayer.tintAlpha > 0 ? imageLayer.tintAlpha : 0.65
+                        })
+                      }
+                    />
+                    <input
+                      type="range"
+                      className="range-input"
+                      style={{ flex: 1 }}
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={imageLayer.tintAlpha ?? 0}
+                      onChange={(e) =>
+                        onUpdateLayer(imageLayer.id, {
+                          tintColor: imageLayer.tintColor || '#ffffff',
+                          tintAlpha: Number(e.target.value)
+                        })
+                      }
+                    />
+                    {(imageLayer.tintAlpha ?? 0) > 0 && (
+                      <button
+                        type="button"
+                        className="chip-btn"
+                        style={{ fontSize: 10 }}
+                        onClick={() => onUpdateLayer(imageLayer.id, { tintColor: null, tintAlpha: 0 }, true)}
+                      >
+                        Off
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="field-group">
+                  <div className="field-label">
+                    <span>Shadow ({Math.round(imageLayer.shadowBlur ?? 0)}px) &amp; Border ({Math.round(imageLayer.borderWidth ?? 0)}px)</span>
+                  </div>
+                  <div className="control-row">
+                    <input
+                      type="range"
+                      className="range-input"
+                      style={{ flex: 1 }}
+                      min={0}
+                      max={35}
+                      value={imageLayer.shadowBlur ?? 0}
+                      onChange={(e) =>
+                        onUpdateLayer(imageLayer.id, {
+                          shadowColor: 'rgba(0,0,0,0.65)',
+                          shadowBlur: Number(e.target.value)
+                        })
+                      }
+                    />
+                    <input
+                      type="range"
+                      className="range-input"
+                      style={{ flex: 1 }}
+                      min={0}
+                      max={20}
+                      value={imageLayer.borderWidth ?? 0}
+                      onChange={(e) =>
+                        onUpdateLayer(imageLayer.id, {
+                          borderColor: imageLayer.borderColor || '#ffffff',
+                          borderWidth: Number(e.target.value)
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="field-group">
                   <div className="field-label"><span>Crop Inset X ({Math.round(imageLayer.cropX * 100)}%)</span></div>
                   <input
                     type="range"
@@ -411,42 +575,41 @@ export function ToolPanels({
                   />
                 </div>
                 <div className="field-group">
-                  <div className="field-label"><span>Brightness ({imageLayer.brightness})</span></div>
-                  <input
-                    type="range"
-                    className="range-input"
-                    min={-70}
-                    max={70}
-                    value={imageLayer.brightness}
-                    onChange={(e) => onUpdateLayer(imageLayer.id, { brightness: Number(e.target.value) })}
-                  />
-                </div>
-                <div className="field-group">
-                  <div className="field-label"><span>Contrast ({imageLayer.contrast})</span></div>
-                  <input
-                    type="range"
-                    className="range-input"
-                    min={-70}
-                    max={70}
-                    value={imageLayer.contrast}
-                    onChange={(e) => onUpdateLayer(imageLayer.id, { contrast: Number(e.target.value) })}
-                  />
-                </div>
-                <div className="field-group">
-                  <div className="field-label"><span>Saturation ({imageLayer.saturation})</span></div>
-                  <input
-                    type="range"
-                    className="range-input"
-                    min={-100}
-                    max={100}
-                    value={imageLayer.saturation}
-                    onChange={(e) => onUpdateLayer(imageLayer.id, { saturation: Number(e.target.value) })}
-                  />
+                  <div className="field-label"><span>Brightness ({imageLayer.brightness}) · Contrast ({imageLayer.contrast}) · Saturation ({imageLayer.saturation})</span></div>
+                  <div className="control-row">
+                    <input
+                      type="range"
+                      className="range-input"
+                      style={{ flex: 1 }}
+                      min={-70}
+                      max={70}
+                      value={imageLayer.brightness}
+                      onChange={(e) => onUpdateLayer(imageLayer.id, { brightness: Number(e.target.value) })}
+                    />
+                    <input
+                      type="range"
+                      className="range-input"
+                      style={{ flex: 1 }}
+                      min={-70}
+                      max={70}
+                      value={imageLayer.contrast}
+                      onChange={(e) => onUpdateLayer(imageLayer.id, { contrast: Number(e.target.value) })}
+                    />
+                    <input
+                      type="range"
+                      className="range-input"
+                      style={{ flex: 1 }}
+                      min={-100}
+                      max={100}
+                      value={imageLayer.saturation}
+                      onChange={(e) => onUpdateLayer(imageLayer.id, { saturation: Number(e.target.value) })}
+                    />
+                  </div>
                 </div>
               </>
             ) : (
               <p style={{ margin: 0, fontSize: 12, color: 'var(--text-secondary)' }}>
-                Import any image cleanly downsampled for smooth offline editing.
+                Import a photo or select any sticker on canvas to tint, crop, shadow, or filter.
               </p>
             )}
           </>
@@ -455,88 +618,124 @@ export function ToolPanels({
         {activeTab === 'shape' && (
           <>
             <div className="control-row">
-              {(['rect', 'rounded', 'circle', 'line', 'badge'] as ShapeKind[]).map((kind) => (
-                <button key={kind} type="button" className="chip-btn" onClick={() => onAddShape(kind)}>
-                  + {kind[0].toUpperCase() + kind.slice(1)}
-                </button>
-              ))}
+              <button
+                type="button"
+                className={`chip-btn ${elementsMode === 'stickers' ? 'active' : ''}`}
+                onClick={() => setElementsMode('stickers')}
+              >
+                Stickers ({assetSnapshot.manifest?.counts.stickers ?? 169})
+              </button>
+              <button
+                type="button"
+                className={`chip-btn ${elementsMode === 'shapes' ? 'active' : ''}`}
+                onClick={() => setElementsMode('shapes')}
+              >
+                Vector Shapes
+              </button>
             </div>
-            {shapeLayer && (
+
+            {elementsMode === 'stickers' ? (
+              <StickerPicker
+                snapshot={assetSnapshot}
+                onSelectSticker={onSelectSticker}
+                onOpenPacksModal={onOpenPacksModal}
+              />
+            ) : (
               <>
-                <div className="field-group">
-                  <div className="field-label">
-                    <span>Fill Color</span>
-                    <button
-                      type="button"
-                      className={`chip-btn ${shapeLayer.fillGradient ? 'active' : ''}`}
-                      style={{ padding: '2px 7px', fontSize: 10 }}
-                      onClick={() =>
-                        onUpdateLayer(
-                          shapeLayer.id,
-                          {
-                            fillGradient: shapeLayer.fillGradient
-                              ? null
-                              : { startColor: '#e5e5e5', endColor: '#404040', type: 'LINEAR', angleDegrees: 135 }
-                          },
-                          true
-                        )
-                      }
-                    >
-                      {shapeLayer.fillGradient ? 'Gradient On' : 'Use Gradient'}
+                <div className="control-row">
+                  {(['rect', 'rounded', 'circle', 'line', 'badge'] as ShapeKind[]).map((kind) => (
+                    <button key={kind} type="button" className="chip-btn" onClick={() => onAddShape(kind)}>
+                      + {kind[0].toUpperCase() + kind.slice(1)}
                     </button>
-                  </div>
-                  <div className="color-swatch-row">
-                    <input
-                      type="color"
-                      value={shapeLayer.fillColor}
-                      onChange={(e) => onUpdateLayer(shapeLayer.id, { fillColor: e.target.value, fillGradient: null })}
+                  ))}
+                </div>
+                {shapeLayer && (
+                  <>
+                    <div className="field-group">
+                      <div className="field-label">
+                        <span>Fill Color</span>
+                        <button
+                          type="button"
+                          className={`chip-btn ${shapeLayer.fillGradient ? 'active' : ''}`}
+                          style={{ padding: '2px 7px', fontSize: 10 }}
+                          onClick={() =>
+                            onUpdateLayer(
+                              shapeLayer.id,
+                              {
+                                textureDataUrl: null,
+                                fillGradient: shapeLayer.fillGradient
+                                  ? null
+                                  : { startColor: '#e5e5e5', endColor: '#404040', type: 'LINEAR', angleDegrees: 135 }
+                              },
+                              true
+                            )
+                          }
+                        >
+                          {shapeLayer.fillGradient ? 'Gradient On' : 'Use Gradient'}
+                        </button>
+                      </div>
+                      <div className="color-swatch-row">
+                        <input
+                          type="color"
+                          value={shapeLayer.fillColor}
+                          onChange={(e) => onUpdateLayer(shapeLayer.id, { fillColor: e.target.value, fillGradient: null, textureDataUrl: null })}
+                        />
+                        {SWATCHES.map((c) => (
+                          <button
+                            key={c}
+                            type="button"
+                            className={`swatch ${shapeLayer.fillColor === c ? 'active' : ''}`}
+                            style={{ background: c }}
+                            onClick={() => onUpdateLayer(shapeLayer.id, { fillColor: c, fillGradient: null, textureDataUrl: null }, true)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <TexturePicker
+                      snapshot={assetSnapshot}
+                      activeTextureUrl={shapeLayer.textureDataUrl}
+                      onSelectTexture={(pid, item) => onSelectTextureAsset(shapeLayer.id, pid, item)}
+                      onClearTexture={() => onUpdateLayer(shapeLayer.id, { textureDataUrl: null }, true)}
                     />
-                    {SWATCHES.map((c) => (
-                      <button
-                        key={c}
-                        type="button"
-                        className={`swatch ${shapeLayer.fillColor === c ? 'active' : ''}`}
-                        style={{ background: c }}
-                        onClick={() => onUpdateLayer(shapeLayer.id, { fillColor: c, fillGradient: null }, true)}
+
+                    <div className="field-group">
+                      <div className="field-label"><span>Corner Radius ({Math.round(shapeLayer.cornerRadius)}px) &amp; Stroke ({shapeLayer.strokeWidth}px)</span></div>
+                      <div className="control-row">
+                        <input
+                          type="range"
+                          className="range-input"
+                          style={{ flex: 1 }}
+                          min={0}
+                          max={160}
+                          value={shapeLayer.cornerRadius}
+                          onChange={(e) => onUpdateLayer(shapeLayer.id, { cornerRadius: Number(e.target.value) })}
+                        />
+                        <input
+                          type="range"
+                          className="range-input"
+                          style={{ flex: 1 }}
+                          min={0}
+                          max={24}
+                          value={shapeLayer.strokeWidth}
+                          onChange={(e) => onUpdateLayer(shapeLayer.id, { strokeWidth: Number(e.target.value) })}
+                        />
+                      </div>
+                    </div>
+                    <div className="field-group">
+                      <div className="field-label"><span>Opacity: {Math.round(shapeLayer.opacity * 100)}%</span></div>
+                      <input
+                        type="range"
+                        className="range-input"
+                        min={0.05}
+                        max={1}
+                        step={0.05}
+                        value={shapeLayer.opacity}
+                        onChange={(e) => onUpdateLayer(shapeLayer.id, { opacity: Number(e.target.value) })}
                       />
-                    ))}
-                  </div>
-                </div>
-                <div className="field-group">
-                  <div className="field-label"><span>Corner Radius ({Math.round(shapeLayer.cornerRadius)}px) &amp; Stroke ({shapeLayer.strokeWidth}px)</span></div>
-                  <div className="control-row">
-                    <input
-                      type="range"
-                      className="range-input"
-                      style={{ flex: 1 }}
-                      min={0}
-                      max={160}
-                      value={shapeLayer.cornerRadius}
-                      onChange={(e) => onUpdateLayer(shapeLayer.id, { cornerRadius: Number(e.target.value) })}
-                    />
-                    <input
-                      type="range"
-                      className="range-input"
-                      style={{ flex: 1 }}
-                      min={0}
-                      max={24}
-                      value={shapeLayer.strokeWidth}
-                      onChange={(e) => onUpdateLayer(shapeLayer.id, { strokeWidth: Number(e.target.value) })}
-                    />
-                  </div>
-                </div>
-                <div className="field-group">
-                  <div className="field-label"><span>Opacity: {Math.round(shapeLayer.opacity * 100)}%</span></div>
-                  <input
-                    type="range"
-                    className="range-input"
-                    min={0.05}
-                    max={1}
-                    step={0.05}
-                    value={shapeLayer.opacity}
-                    onChange={(e) => onUpdateLayer(shapeLayer.id, { opacity: Number(e.target.value) })}
-                  />
-                </div>
+                    </div>
+                  </>
+                )}
               </>
             )}
           </>
@@ -590,7 +789,7 @@ export function ToolPanels({
                   Transparent
                 </button>
                 <button type="button" className="chip-btn" onClick={() => bgImageInputRef.current?.click()}>
-                  Image
+                  Gallery Image
                 </button>
               </div>
             </div>
@@ -652,6 +851,8 @@ export function ToolPanels({
                 />
               </div>
             )}
+
+            <BackgroundAssetPicker snapshot={assetSnapshot} onSelectBg={onSelectBgAsset} />
           </>
         )}
 
@@ -703,6 +904,13 @@ export function ToolPanels({
             >
               <Upload size={14} />
               <span>Open .llp Project File</span>
+            </button>
+            <button
+              type="button"
+              className="chip-btn"
+              onClick={onOpenPacksModal}
+            >
+              Offline Asset Packs ({assetSnapshot.downloadedCount} / {assetSnapshot.totalPacks})
             </button>
             <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 600 }}>
               Saved Offline Projects ({savedProjects.length})
@@ -789,12 +997,13 @@ export function ToolPanels({
 
       <nav className="bottom-nav">
         {[
+          { id: 'presets', label: 'Presets', Icon: LayoutTemplate },
           { id: 'text', label: 'Text', Icon: Type },
           { id: 'image', label: 'Image', Icon: ImagePlus },
-          { id: 'shape', label: 'Shapes', Icon: Shapes },
+          { id: 'shape', label: 'Stickers', Icon: Shapes },
           { id: 'bg', label: 'BG', Icon: Palette },
           { id: 'layers', label: 'Layers', Icon: Layers },
-          { id: 'projects', label: 'Projects', Icon: FolderOpen }
+          { id: 'projects', label: 'Saved', Icon: FolderOpen }
         ].map(({ id, label, Icon }) => (
           <button
             key={id}
@@ -802,7 +1011,7 @@ export function ToolPanels({
             className={`nav-tab ${activeTab === id ? 'active' : ''}`}
             onClick={() => onChangeTab(id as EditorTab)}
           >
-            <Icon size={16} />
+            <Icon size={15} />
             <span>{label}</span>
           </button>
         ))}
