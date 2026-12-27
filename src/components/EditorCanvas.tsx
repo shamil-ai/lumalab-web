@@ -1,0 +1,558 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Copy, Pencil, Trash2 } from 'lucide-react';
+import {
+  clampRenderDimensions,
+  computeLayerLocalBounds,
+  isLowMemoryOrIosDevice,
+  preloadProjectImages,
+  renderProjectToCanvas
+} from '../engine/renderEngine';
+import { CanvasLayer, ProjectDocument } from '../types/editor';
+
+interface EditorCanvasProps {
+  doc: ProjectDocument;
+  zoomEnabled: boolean;
+  zoom: number;
+  panX: number;
+  panY: number;
+  onZoomPanChange: (nextZoom: number, nextPanX: number, nextPanY: number) => void;
+  onResetZoom: () => void;
+  onSelectLayer: (layerId: string | null) => void;
+  onUpdateLayerLive: (layerId: string, patch: Partial<CanvasLayer>) => void;
+  onCommitHistorySnapshot: () => void;
+  onOpenTextEdit: (layerId: string) => void;
+  onDuplicateLayer: (layerId: string) => void;
+  onDeleteLayer: (layerId: string) => void;
+}
+
+type DragMode =
+  | { type: 'none' }
+  | { type: 'pan'; startX: number; startY: number; basePanX: number; basePanY: number }
+  | { type: 'move'; layerId: string; startX: number; startY: number; baseX: number; baseY: number; moved: boolean }
+  | {
+      type: 'scale';
+      layerId: string;
+      cx: number;
+      cy: number;
+      startDist: number;
+      baseScaleX: number;
+      baseScaleY: number;
+    }
+  | {
+      type: 'wrap';
+      layerId: string;
+      rotationRad: number;
+      scaleX: number;
+      startClientX: number;
+      startClientY: number;
+      baseWidth: number;
+      baseX: number;
+    }
+  | {
+      type: 'rotate';
+      layerId: string;
+      cx: number;
+      cy: number;
+      startAngle: number;
+      baseRotation: number;
+    };
+
+export function EditorCanvas({
+  doc,
+  zoomEnabled,
+  zoom,
+  panX,
+  panY,
+  onZoomPanChange,
+  onResetZoom,
+  onSelectLayer,
+  onUpdateLayerLive,
+  onCommitHistorySnapshot,
+  onOpenTextEdit,
+  onDuplicateLayer,
+  onDeleteLayer
+}: EditorCanvasProps) {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const imageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
+  const dragRef = useRef<DragMode>({ type: 'none' });
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchStartRef = useRef<{ dist: number; zoom: number; panX: number; panY: number } | null>(null);
+  const longPressTimerRef = useRef<number | null>(null);
+
+  const [stageSize, setStageSize] = useState({ width: 360, height: 420 });
+  const [renderTick, setRenderTick] = useState(0);
+  const [contextMenu, setContextMenu] = useState<{ layerId: string; x: number; y: number } | null>(null);
+
+  const maxPreviewEdge = useMemo(() => (isLowMemoryOrIosDevice() ? 1280 : 1600), []);
+  const previewDims = useMemo(
+    () => clampRenderDimensions(doc.canvasWidth, doc.canvasHeight, maxPreviewEdge),
+    [doc.canvasWidth, doc.canvasHeight, maxPreviewEdge]
+  );
+
+  // Measure container dynamically across portrait / landscape / tablet resize
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const update = () => {
+      setStageSize({
+        width: Math.max(200, el.clientWidth),
+        height: Math.max(200, el.clientHeight)
+      });
+    };
+    update();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(update);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    preloadProjectImages(doc, imageCacheRef.current).then(() => {
+      if (active) setRenderTick((t) => t + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, [doc]);
+
+  // Render artboard into HTML5 2D Canvas
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (canvas.width !== previewDims.width || canvas.height !== previewDims.height) {
+      canvas.width = previewDims.width;
+      canvas.height = previewDims.height;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.save();
+    ctx.scale(previewDims.scale, previewDims.scale);
+    renderProjectToCanvas(ctx, doc, imageCacheRef.current, true);
+    ctx.restore();
+  }, [doc, previewDims, renderTick]);
+
+  // Exact single viewport transform used for BOTH overlay & hit testing
+  const viewport = useMemo(() => {
+    const pad = 28;
+    const availW = Math.max(100, stageSize.width - pad);
+    const availH = Math.max(100, stageSize.height - pad);
+    const fitScale = Math.min(availW / doc.canvasWidth, availH / doc.canvasHeight);
+    const totalScale = fitScale * zoom;
+    const drawnW = doc.canvasWidth * totalScale;
+    const drawnH = doc.canvasHeight * totalScale;
+    const originX = (stageSize.width - drawnW) / 2 + panX;
+    const originY = (stageSize.height - drawnH) / 2 + panY;
+    return { fitScale, totalScale, originX, originY, drawnW, drawnH };
+  }, [stageSize, doc.canvasWidth, doc.canvasHeight, zoom, panX, panY]);
+
+  const measureBox = useCallback(
+    (layer: CanvasLayer): { width: number; height: number } => {
+      const ctx = canvasRef.current?.getContext('2d');
+      if (!ctx) return { width: layer.width, height: layer.height };
+      return computeLayerLocalBounds(layer, ctx);
+    },
+    []
+  );
+
+  const selectedLayer = useMemo(
+    () => doc.layers.find((l) => l.id === doc.selectedLayerId && l.isVisible) || null,
+    [doc.layers, doc.selectedLayerId]
+  );
+
+  const selectedScreenBox = useMemo(() => {
+    if (!selectedLayer) return null;
+    const local = measureBox(selectedLayer);
+    const cx = viewport.originX + selectedLayer.x * viewport.totalScale;
+    const cy = viewport.originY + selectedLayer.y * viewport.totalScale;
+    const w = Math.max(26, local.width * Math.abs(selectedLayer.scaleX) * viewport.totalScale);
+    const h = Math.max(26, local.height * Math.abs(selectedLayer.scaleY) * viewport.totalScale);
+    return { cx, cy, w, h, rotation: selectedLayer.rotation, layer: selectedLayer };
+  }, [selectedLayer, viewport, measureBox]);
+
+  const clearLongPress = () => {
+    if (longPressTimerRef.current !== null) {
+      window.clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+  };
+
+  const clientToStage = (clientX: number, clientY: number) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return { sx: clientX, sy: clientY };
+    return { sx: clientX - rect.left, sy: clientY - rect.top };
+  };
+
+  const stageToCanvas = (sx: number, sy: number) => ({
+    cx: (sx - viewport.originX) / viewport.totalScale,
+    cy: (sy - viewport.originY) / viewport.totalScale
+  });
+
+  const hitTestLayerAtCanvas = (cx: number, cy: number): CanvasLayer | null => {
+    for (let i = doc.layers.length - 1; i >= 0; i--) {
+      const layer = doc.layers[i];
+      if (!layer.isVisible) continue;
+      const local = measureBox(layer);
+      const dx = cx - layer.x;
+      const dy = cy - layer.y;
+      const rad = (-layer.rotation * Math.PI) / 180;
+      const lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+      const ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+      const hw = (local.width * Math.abs(layer.scaleX)) / 2 + 12 / viewport.totalScale;
+      const hh = (local.height * Math.abs(layer.scaleY)) / 2 + 12 / viewport.totalScale;
+      if (Math.abs(lx) <= hw && Math.abs(ly) <= hh) {
+        return layer;
+      }
+    }
+    return null;
+  };
+
+  const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (contextMenu) setContextMenu(null);
+    const { sx, sy } = clientToStage(e.clientX, e.clientY);
+    pointersRef.current.set(e.pointerId, { x: sx, y: sy });
+
+    if (zoomEnabled) {
+      if (pointersRef.current.size === 2) {
+        const pts = Array.from(pointersRef.current.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pinchStartRef.current = { dist: Math.max(10, dist), zoom, panX, panY };
+        dragRef.current = { type: 'none' };
+      } else if (pointersRef.current.size === 1) {
+        dragRef.current = { type: 'pan', startX: sx, startY: sy, basePanX: panX, basePanY: panY };
+      }
+      e.currentTarget.setPointerCapture(e.pointerId);
+      return;
+    }
+
+    const { cx, cy } = stageToCanvas(sx, sy);
+    const hit = hitTestLayerAtCanvas(cx, cy);
+    onSelectLayer(hit ? hit.id : null);
+
+    if (hit) {
+      onCommitHistorySnapshot();
+      dragRef.current = {
+        type: 'move',
+        layerId: hit.id,
+        startX: cx,
+        startY: cy,
+        baseX: hit.x,
+        baseY: hit.y,
+        moved: false
+      };
+      clearLongPress();
+      const menuX = Math.max(8, Math.min(stageSize.width - 210, sx - 90));
+      const menuY = Math.max(8, sy - 58);
+      longPressTimerRef.current = window.setTimeout(() => {
+        if (dragRef.current.type === 'move' && !dragRef.current.moved) {
+          setContextMenu({ layerId: hit.id, x: menuX, y: menuY });
+          dragRef.current = { type: 'none' };
+        }
+      }, 480);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+  };
+
+  const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const { sx, sy } = clientToStage(e.clientX, e.clientY);
+    if (pointersRef.current.has(e.pointerId)) {
+      pointersRef.current.set(e.pointerId, { x: sx, y: sy });
+    }
+
+    if (zoomEnabled && pointersRef.current.size === 2 && pinchStartRef.current) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const ratio = dist / pinchStartRef.current.dist;
+      const nextZoom = Math.max(1, Math.min(5, pinchStartRef.current.zoom * ratio));
+      onZoomPanChange(nextZoom, pinchStartRef.current.panX, pinchStartRef.current.panY);
+      return;
+    }
+
+    const mode = dragRef.current;
+    if (mode.type === 'pan') {
+      onZoomPanChange(zoom, mode.basePanX + (sx - mode.startX), mode.basePanY + (sy - mode.startY));
+      return;
+    }
+
+    if (mode.type === 'move') {
+      const { cx, cy } = stageToCanvas(sx, sy);
+      const dx = cx - mode.startX;
+      const dy = cy - mode.startY;
+      if (Math.abs(dx) * viewport.totalScale > 5 || Math.abs(dy) * viewport.totalScale > 5) {
+        mode.moved = true;
+        clearLongPress();
+      }
+      const target = doc.layers.find((l) => l.id === mode.layerId);
+      if (target && !target.isLocked && mode.moved) {
+        onUpdateLayerLive(mode.layerId, { x: mode.baseX + dx, y: mode.baseY + dy });
+      }
+      return;
+    }
+
+    if (mode.type === 'scale') {
+      const dist = Math.max(8, Math.hypot(sx - mode.cx, sy - mode.cy));
+      const factor = dist / Math.max(8, mode.startDist);
+      onUpdateLayerLive(mode.layerId, {
+        scaleX: Math.max(0.15, Math.min(8, mode.baseScaleX * factor)),
+        scaleY: Math.max(0.15, Math.min(8, mode.baseScaleY * factor))
+      });
+      return;
+    }
+
+    if (mode.type === 'wrap') {
+      const dx = sx - mode.startClientX;
+      const dy = sy - mode.startClientY;
+      const projectedPx = dx * Math.cos(mode.rotationRad) + dy * Math.sin(mode.rotationRad);
+      const deltaCanvas = projectedPx / (viewport.totalScale * Math.max(0.1, mode.scaleX));
+      const nextWidth = Math.max(44, mode.baseWidth + deltaCanvas);
+      const shiftCanvas = ((nextWidth - mode.baseWidth) * mode.scaleX) / 2;
+      onUpdateLayerLive(mode.layerId, {
+        width: nextWidth,
+        x: mode.baseX + shiftCanvas * Math.cos(mode.rotationRad)
+      });
+      return;
+    }
+
+    if (mode.type === 'rotate') {
+      const ang = (Math.atan2(sy - mode.cy, sx - mode.cx) * 180) / Math.PI;
+      onUpdateLayerLive(mode.layerId, { rotation: mode.baseRotation + (ang - mode.startAngle) });
+    }
+  };
+
+  const handleStagePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    clearLongPress();
+    pointersRef.current.delete(e.pointerId);
+    if (pointersRef.current.size < 2) pinchStartRef.current = null;
+    dragRef.current = { type: 'none' };
+  };
+
+  const startHandleDrag = (
+    e: React.PointerEvent,
+    kind: 'scale' | 'wrap' | 'rotate'
+  ) => {
+    e.stopPropagation();
+    clearLongPress();
+    setContextMenu(null);
+    if (!selectedScreenBox || selectedScreenBox.layer.isLocked) return;
+
+    const { sx, sy } = clientToStage(e.clientX, e.clientY);
+    const l = selectedScreenBox.layer;
+    onCommitHistorySnapshot();
+
+    if (kind === 'scale') {
+      dragRef.current = {
+        type: 'scale',
+        layerId: l.id,
+        cx: selectedScreenBox.cx,
+        cy: selectedScreenBox.cy,
+        startDist: Math.max(10, Math.hypot(sx - selectedScreenBox.cx, sy - selectedScreenBox.cy)),
+        baseScaleX: l.scaleX,
+        baseScaleY: l.scaleY
+      };
+    } else if (kind === 'wrap') {
+      dragRef.current = {
+        type: 'wrap',
+        layerId: l.id,
+        rotationRad: (l.rotation * Math.PI) / 180,
+        scaleX: l.scaleX,
+        startClientX: sx,
+        startClientY: sy,
+        baseWidth: l.width,
+        baseX: l.x
+      };
+    } else {
+      dragRef.current = {
+        type: 'rotate',
+        layerId: l.id,
+        cx: selectedScreenBox.cx,
+        cy: selectedScreenBox.cy,
+        startAngle: (Math.atan2(sy - selectedScreenBox.cy, sx - selectedScreenBox.cx) * 180) / Math.PI,
+        baseRotation: l.rotation
+      };
+    }
+    stageRef.current?.setPointerCapture(e.pointerId);
+  };
+
+  return (
+    <div
+      ref={stageRef}
+      className="canvas-stage"
+      onPointerDown={handleStagePointerDown}
+      onPointerMove={handleStagePointerMove}
+      onPointerUp={handleStagePointerUp}
+      onPointerCancel={handleStagePointerUp}
+      onWheel={(e) => {
+        if (!zoomEnabled) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        const nextZoom = Math.max(1, Math.min(5, zoom * factor));
+        onZoomPanChange(nextZoom, nextZoom === 1 ? 0 : panX, nextZoom === 1 ? 0 : panY);
+      }}
+    >
+      {/* Artboard canvas */}
+      <canvas
+        ref={canvasRef}
+        style={{
+          position: 'absolute',
+          left: viewport.originX,
+          top: viewport.originY,
+          width: viewport.drawnW,
+          height: viewport.drawnH,
+          boxShadow: '0 8px 34px rgba(0,0,0,0.6)',
+          border: '1px solid rgba(255,255,255,0.14)',
+          pointerEvents: 'none'
+        }}
+      />
+
+      {/* Zoom percentage / 100% reset pill */}
+      {(zoom > 1.01 || zoomEnabled) && (
+        <button
+          type="button"
+          className="zoom-pill-hud"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={onResetZoom}
+          title="Tap to reset zoom to 100%"
+        >
+          <span>{Math.round(zoom * 100)}%</span>
+          {zoom > 1.01 && <span style={{ opacity: 0.7 }}>· Reset</span>}
+        </button>
+      )}
+
+      {/* PixelLab-Style Selection Box (NO overlapping left pill) */}
+      {!zoomEnabled && selectedScreenBox && (
+        <div
+          style={{
+            position: 'absolute',
+            left: selectedScreenBox.cx - selectedScreenBox.w / 2,
+            top: selectedScreenBox.cy - selectedScreenBox.h / 2,
+            width: selectedScreenBox.w,
+            height: selectedScreenBox.h,
+            transform: `rotate(${selectedScreenBox.rotation}deg)`,
+            transformOrigin: 'center center',
+            border: '1.5px dashed rgba(255,255,255,0.92)',
+            boxShadow: '0 0 0 1px rgba(0,0,0,0.65)',
+            pointerEvents: 'none',
+            zIndex: 10
+          }}
+        >
+          {/* Bottom-left circular uniform scale handle */}
+          <div
+            onPointerDown={(e) => startHandleDrag(e, 'scale')}
+            title="Drag to scale"
+            style={{
+              position: 'absolute',
+              left: -10,
+              bottom: -10,
+              width: 20,
+              height: 20,
+              borderRadius: '50%',
+              background: '#ffffff',
+              border: '2px solid #181818',
+              boxShadow: '0 2px 6px rgba(0,0,0,0.6)',
+              pointerEvents: 'auto',
+              touchAction: 'none',
+              cursor: 'nesw-resize'
+            }}
+          />
+
+          {/* Right-middle pill width / wrap handle (NO left handle!) */}
+          <div
+            onPointerDown={(e) => startHandleDrag(e, 'wrap')}
+            title="Drag width / wrap lines"
+            style={{
+              position: 'absolute',
+              right: -7,
+              top: '50%',
+              marginTop: -12,
+              width: 12,
+              height: 24,
+              borderRadius: 6,
+              background: '#ffffff',
+              border: '2px solid #181818',
+              boxShadow: '0 2px 6px rgba(0,0,0,0.6)',
+              pointerEvents: 'auto',
+              touchAction: 'none',
+              cursor: 'ew-resize'
+            }}
+          />
+
+          {/* Bottom-center curved rotate handle */}
+          <div
+            onPointerDown={(e) => startHandleDrag(e, 'rotate')}
+            title="Drag to rotate"
+            style={{
+              position: 'absolute',
+              left: '50%',
+              bottom: -30,
+              marginLeft: -12,
+              width: 24,
+              height: 24,
+              borderRadius: '50%',
+              background: '#262626',
+              border: '1.5px solid #ffffff',
+              color: '#ffffff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 13,
+              fontWeight: 700,
+              boxShadow: '0 2px 8px rgba(0,0,0,0.65)',
+              pointerEvents: 'auto',
+              touchAction: 'none',
+              cursor: 'grab'
+            }}
+          >
+            ↻
+          </div>
+        </div>
+      )}
+
+      {/* Minimal 3-Action Gemini-Style Long-Press Context Menu */}
+      {contextMenu && (
+        <div
+          className="context-menu"
+          style={{ left: contextMenu.x, top: contextMenu.y }}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            className="context-menu-btn"
+            onClick={() => {
+              onOpenTextEdit(contextMenu.layerId);
+              setContextMenu(null);
+            }}
+          >
+            <Pencil size={13} />
+            <span>Edit</span>
+          </button>
+          <button
+            type="button"
+            className="context-menu-btn"
+            onClick={() => {
+              onDuplicateLayer(contextMenu.layerId);
+              setContextMenu(null);
+            }}
+          >
+            <Copy size={13} />
+            <span>Copy</span>
+          </button>
+          <button
+            type="button"
+            className="context-menu-btn danger"
+            onClick={() => {
+              onDeleteLayer(contextMenu.layerId);
+              setContextMenu(null);
+            }}
+          >
+            <Trash2 size={13} />
+            <span>Delete</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,473 @@
+import {
+  CanvasBackground,
+  CanvasLayer,
+  GradientConfig,
+  ImageLayer,
+  ProjectDocument,
+  ShapeLayer,
+  TextLayer
+} from '../types/editor';
+
+export function isLowMemoryOrIosDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isIos = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const devMem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  return isIos || (typeof devMem === 'number' && devMem <= 3);
+}
+
+export function clampRenderDimensions(w: number, h: number, maxEdge: number): { width: number; height: number; scale: number } {
+  const safeW = Math.max(1, Math.round(w));
+  const safeH = Math.max(1, Math.round(h));
+  const longest = Math.max(safeW, safeH);
+  if (longest <= maxEdge) return { width: safeW, height: safeH, scale: 1 };
+  const scale = maxEdge / longest;
+  return {
+    width: Math.max(1, Math.round(safeW * scale)),
+    height: Math.max(1, Math.round(safeH * scale)),
+    scale
+  };
+}
+
+export function hexToArgbInt(hex: string, alpha = 1): number {
+  const clean = hex.replace('#', '').trim();
+  let r = 255;
+  let g = 255;
+  let b = 255;
+  let a = Math.round(Math.max(0, Math.min(1, alpha)) * 255);
+  if (clean.length === 6) {
+    r = parseInt(clean.slice(0, 2), 16) || 0;
+    g = parseInt(clean.slice(2, 4), 16) || 0;
+    b = parseInt(clean.slice(4, 6), 16) || 0;
+  } else if (clean.length === 8) {
+    a = parseInt(clean.slice(0, 2), 16) || 255;
+    r = parseInt(clean.slice(2, 4), 16) || 0;
+    g = parseInt(clean.slice(4, 6), 16) || 0;
+    b = parseInt(clean.slice(6, 8), 16) || 0;
+  }
+  return ((a & 0xff) << 24) | ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff);
+}
+
+export function argbIntToHex(argb: number): string {
+  const r = (argb >> 16) & 0xff;
+  const g = (argb >> 8) & 0xff;
+  const b = argb & 0xff;
+  const toHex = (n: number) => n.toString(16).padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+export function detectIsRtl(text: string, mode: 'auto' | 'ltr' | 'rtl'): boolean {
+  if (mode === 'rtl') return true;
+  if (mode === 'ltr') return false;
+  return /[\u0591-\u07FF\uFB1D-\uFDFD\uFE70-\uFEFC]/.test(text);
+}
+
+function measureTrackedWidth(ctx: CanvasRenderingContext2D, text: string, letterSpacing: number): number {
+  if (!text) return 0;
+  const base = ctx.measureText(text).width;
+  if (!letterSpacing) return base;
+  const chars = Array.from(text);
+  return base + Math.max(0, chars.length - 1) * letterSpacing;
+}
+
+export function wrapTextLines(
+  ctx: CanvasRenderingContext2D,
+  layer: TextLayer,
+  maxWidthPx: number
+): string[] {
+  const safeMax = Math.max(layer.fontSize * 0.65, maxWidthPx);
+  const weight = layer.isBold ? '700' : '400';
+  const style = layer.isItalic ? 'italic' : 'normal';
+  ctx.font = `${style} ${weight} ${layer.fontSize}px ${layer.fontFamily}`;
+
+  const paragraphs = (layer.text || ' ').split('\n');
+  const lines: string[] = [];
+
+  for (const para of paragraphs) {
+    if (para.length === 0) {
+      lines.push('');
+      continue;
+    }
+    const words = para.split(' ');
+    let current = '';
+
+    const pushCharWrapped = (word: string) => {
+      const units = Array.from(word);
+      let chunk = '';
+      for (const ch of units) {
+        const next = chunk + ch;
+        if (chunk && measureTrackedWidth(ctx, next, layer.letterSpacing) > safeMax) {
+          lines.push(chunk);
+          chunk = ch;
+        } else {
+          chunk = next;
+        }
+      }
+      if (chunk) current = chunk;
+    };
+
+    for (let i = 0; i < words.length; i++) {
+      const word = words[i];
+      const candidate = current ? `${current} ${word}` : word;
+      if (measureTrackedWidth(ctx, candidate, layer.letterSpacing) <= safeMax) {
+        current = candidate;
+      } else {
+        if (current) {
+          lines.push(current);
+          current = '';
+        }
+        if (measureTrackedWidth(ctx, word, layer.letterSpacing) > safeMax) {
+          pushCharWrapped(word);
+        } else {
+          current = word;
+        }
+      }
+    }
+    if (current || para === '') lines.push(current);
+  }
+  return lines.length > 0 ? lines : [' '];
+}
+
+export function computeLayerLocalBounds(
+  layer: CanvasLayer,
+  ctx: CanvasRenderingContext2D
+): { width: number; height: number; lines?: string[]; lineHeightPx?: number } {
+  if (layer.type !== 'text') {
+    return { width: Math.max(20, layer.width), height: Math.max(20, layer.height) };
+  }
+  const boxW = Math.max(40, layer.width);
+  const lines = wrapTextLines(ctx, layer, boxW - 12);
+  const lineH = Math.max(12, layer.fontSize * (layer.lineHeight || 1.25));
+  const totalH = Math.max(lineH + 10, lines.length * lineH + 12);
+  return { width: boxW, height: totalH, lines, lineHeightPx: lineH };
+}
+
+function createCanvasGradient(
+  ctx: CanvasRenderingContext2D,
+  grad: GradientConfig,
+  x: number,
+  y: number,
+  w: number,
+  h: number
+): CanvasGradient {
+  if (grad.type === 'RADIAL') {
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    const r = Math.max(w, h) * 0.6;
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, r));
+    g.addColorStop(0, grad.startColor);
+    g.addColorStop(1, grad.endColor);
+    return g;
+  }
+  const rad = ((grad.angleDegrees || 0) * Math.PI) / 180;
+  const dx = Math.cos(rad) * (w / 2);
+  const dy = Math.sin(rad) * (h / 2);
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const g = ctx.createLinearGradient(cx - dx, cy - dy, cx + dx, cy + dy);
+  g.addColorStop(0, grad.startColor);
+  g.addColorStop(1, grad.endColor);
+  return g;
+}
+
+function drawRoundedRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+
+function drawTrackedTextLine(
+  ctx: CanvasRenderingContext2D,
+  line: string,
+  x: number,
+  y: number,
+  letterSpacing: number,
+  isStroke: boolean
+) {
+  if (!letterSpacing || Math.abs(letterSpacing) < 0.05) {
+    if (isStroke) ctx.strokeText(line, x, y);
+    else ctx.fillText(line, x, y);
+    return;
+  }
+  const totalW = measureTrackedWidth(ctx, line, letterSpacing);
+  let cursorX = x;
+  if (ctx.textAlign === 'center') cursorX = x - totalW / 2;
+  else if (ctx.textAlign === 'right') cursorX = x - totalW;
+
+  const savedAlign = ctx.textAlign;
+  ctx.textAlign = 'left';
+  for (const ch of Array.from(line)) {
+    if (isStroke) ctx.strokeText(ch, cursorX, y);
+    else ctx.fillText(ch, cursorX, y);
+    cursorX += ctx.measureText(ch).width + letterSpacing;
+  }
+  ctx.textAlign = savedAlign;
+}
+
+function renderBackground(
+  ctx: CanvasRenderingContext2D,
+  bg: CanvasBackground,
+  w: number,
+  h: number,
+  imageCache: Map<string, HTMLImageElement>,
+  showCheckerboardForTransparent: boolean
+) {
+  ctx.clearRect(0, 0, w, h);
+  if (bg.type === 'transparent') {
+    if (showCheckerboardForTransparent) {
+      const tile = 24;
+      for (let yy = 0; yy < h; yy += tile) {
+        for (let xx = 0; xx < w; xx += tile) {
+          ctx.fillStyle = ((xx / tile + yy / tile) % 2 === 0) ? '#2b2b2b' : '#202020';
+          ctx.fillRect(xx, yy, tile, tile);
+        }
+      }
+    }
+    return;
+  }
+  if (bg.type === 'solid') {
+    ctx.fillStyle = bg.color;
+    ctx.fillRect(0, 0, w, h);
+    return;
+  }
+  if (bg.type === 'gradient') {
+    ctx.fillStyle = createCanvasGradient(ctx, bg.gradient, 0, 0, w, h);
+    ctx.fillRect(0, 0, w, h);
+    return;
+  }
+  if (bg.type === 'image') {
+    ctx.fillStyle = '#181818';
+    ctx.fillRect(0, 0, w, h);
+    const img = imageCache.get(bg.imageDataUrl);
+    if (img && img.complete && img.naturalWidth > 0) {
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+  }
+}
+
+function drawShapeLayer(ctx: CanvasRenderingContext2D, layer: ShapeLayer) {
+  const hw = layer.width / 2;
+  const hh = layer.height / 2;
+  const fill = layer.fillGradient
+    ? createCanvasGradient(ctx, layer.fillGradient, -hw, -hh, layer.width, layer.height)
+    : layer.fillColor;
+
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = layer.strokeColor;
+  ctx.lineWidth = layer.strokeWidth;
+
+  if (layer.shapeKind === 'circle') {
+    ctx.beginPath();
+    ctx.ellipse(0, 0, Math.max(2, hw), Math.max(2, hh), 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (layer.strokeWidth > 0) ctx.stroke();
+    return;
+  }
+  if (layer.shapeKind === 'line') {
+    ctx.beginPath();
+    ctx.moveTo(-hw, 0);
+    ctx.lineTo(hw, 0);
+    ctx.strokeStyle = layer.fillColor;
+    ctx.lineWidth = Math.max(4, layer.strokeWidth || 8);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    return;
+  }
+  if (layer.shapeKind === 'badge') {
+    const spikes = 16;
+    const outerR = Math.min(hw, hh);
+    const innerR = outerR * 0.82;
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i++) {
+      const rad = (i * Math.PI) / spikes;
+      const r = i % 2 === 0 ? outerR : innerR;
+      const px = Math.cos(rad) * r;
+      const py = Math.sin(rad) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    if (layer.strokeWidth > 0) ctx.stroke();
+    return;
+  }
+  const rad = layer.shapeKind === 'rect' ? 0 : layer.cornerRadius;
+  drawRoundedRectPath(ctx, -hw, -hh, layer.width, layer.height, rad);
+  ctx.fill();
+  if (layer.strokeWidth > 0) ctx.stroke();
+}
+
+function drawImageLayer(
+  ctx: CanvasRenderingContext2D,
+  layer: ImageLayer,
+  imageCache: Map<string, HTMLImageElement>
+) {
+  const img = imageCache.get(layer.imageDataUrl);
+  const hw = layer.width / 2;
+  const hh = layer.height / 2;
+  ctx.save();
+  drawRoundedRectPath(ctx, -hw, -hh, layer.width, layer.height, layer.cornerRadius);
+  ctx.clip();
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    const b = 100 + layer.brightness;
+    const c = 100 + layer.contrast;
+    const s = 100 + layer.saturation;
+    if ('filter' in ctx) {
+      ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+    }
+    const sx = Math.max(0, Math.min(0.95, layer.cropX)) * img.naturalWidth;
+    const sy = Math.max(0, Math.min(0.95, layer.cropY)) * img.naturalHeight;
+    const sw = Math.max(1, Math.min(1 - layer.cropX, layer.cropW) * img.naturalWidth);
+    const sh = Math.max(1, Math.min(1 - layer.cropY, layer.cropH) * img.naturalHeight);
+    ctx.drawImage(img, sx, sy, sw, sh, -hw, -hh, layer.width, layer.height);
+    ctx.filter = 'none';
+  } else {
+    ctx.fillStyle = '#333333';
+    ctx.fillRect(-hw, -hh, layer.width, layer.height);
+  }
+  ctx.restore();
+}
+
+function drawTextLayer(ctx: CanvasRenderingContext2D, layer: TextLayer) {
+  const bounds = computeLayerLocalBounds(layer, ctx);
+  const lines = bounds.lines || [layer.text];
+  const lineH = bounds.lineHeightPx || layer.fontSize * 1.25;
+  const hw = bounds.width / 2;
+  const hh = bounds.height / 2;
+
+  const weight = layer.isBold ? '700' : '400';
+  const style = layer.isItalic ? 'italic' : 'normal';
+  ctx.font = `${style} ${weight} ${layer.fontSize}px ${layer.fontFamily}`;
+  ctx.textBaseline = 'middle';
+
+  const isRtl = detectIsRtl(layer.text, layer.direction);
+  if ('direction' in ctx) {
+    (ctx as CanvasRenderingContext2D & { direction: string }).direction = isRtl ? 'rtl' : 'ltr';
+  }
+
+  let anchorX = 0;
+  if (layer.align === 'left') {
+    ctx.textAlign = isRtl ? 'right' : 'left';
+    anchorX = isRtl ? hw - 6 : -hw + 6;
+  } else if (layer.align === 'right') {
+    ctx.textAlign = isRtl ? 'left' : 'right';
+    anchorX = isRtl ? -hw + 6 : hw - 6;
+  } else {
+    ctx.textAlign = 'center';
+    anchorX = 0;
+  }
+
+  if (layer.shadowBlur > 0 || layer.shadowOffsetX !== 0 || layer.shadowOffsetY !== 0) {
+    ctx.shadowColor = layer.shadowColor;
+    ctx.shadowBlur = layer.shadowBlur;
+    ctx.shadowOffsetX = layer.shadowOffsetX;
+    ctx.shadowOffsetY = layer.shadowOffsetY;
+  }
+
+  const startY = -((lines.length - 1) * lineH) / 2;
+  const fillStyle = layer.gradient
+    ? createCanvasGradient(ctx, layer.gradient, -hw, -hh, bounds.width, bounds.height)
+    : layer.color;
+
+  for (let i = 0; i < lines.length; i++) {
+    const yy = startY + i * lineH;
+    if (layer.strokeWidth > 0) {
+      ctx.strokeStyle = layer.strokeColor;
+      ctx.lineWidth = layer.strokeWidth;
+      ctx.lineJoin = 'round';
+      drawTrackedTextLine(ctx, lines[i], anchorX, yy, layer.letterSpacing, true);
+    }
+    ctx.fillStyle = fillStyle;
+    drawTrackedTextLine(ctx, lines[i], anchorX, yy, layer.letterSpacing, false);
+  }
+}
+
+export function renderProjectToCanvas(
+  ctx: CanvasRenderingContext2D,
+  doc: ProjectDocument,
+  imageCache: Map<string, HTMLImageElement>,
+  showCheckerboardForTransparent = false
+) {
+  renderBackground(ctx, doc.background, doc.canvasWidth, doc.canvasHeight, imageCache, showCheckerboardForTransparent);
+  for (const layer of doc.layers) {
+    if (!layer.isVisible) continue;
+    ctx.save();
+    ctx.translate(layer.x, layer.y);
+    ctx.rotate((layer.rotation * Math.PI) / 180);
+    ctx.scale(layer.scaleX, layer.scaleY);
+    ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
+
+    if (layer.type === 'shape') drawShapeLayer(ctx, layer);
+    else if (layer.type === 'image') drawImageLayer(ctx, layer, imageCache);
+    else drawTextLayer(ctx, layer);
+
+    ctx.restore();
+  }
+}
+
+export async function preloadProjectImages(
+  doc: ProjectDocument,
+  imageCache: Map<string, HTMLImageElement>
+): Promise<void> {
+  const urls = new Set<string>();
+  if (doc.background.type === 'image' && doc.background.imageDataUrl) {
+    urls.add(doc.background.imageDataUrl);
+  }
+  for (const l of doc.layers) {
+    if (l.type === 'image' && l.imageDataUrl) urls.add(l.imageDataUrl);
+  }
+  const tasks: Promise<void>[] = [];
+  urls.forEach((url) => {
+    const existing = imageCache.get(url);
+    if (existing && existing.complete) return;
+    tasks.push(
+      new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          imageCache.set(url, img);
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = url;
+      })
+    );
+  });
+  if (tasks.length > 0) await Promise.all(tasks);
+}
+
+export async function downsampleImageFileToDataUrl(file: File, maxEdge: number): Promise<string> {
+  const rawUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('Failed to read image file'));
+    reader.readAsDataURL(file);
+  });
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error('Invalid image file'));
+    el.src = rawUrl;
+  });
+  const dims = clampRenderDimensions(img.naturalWidth || 1, img.naturalHeight || 1, maxEdge);
+  if (dims.scale >= 1 && rawUrl.length < 1_500_000) return rawUrl;
+  const c = document.createElement('canvas');
+  c.width = dims.width;
+  c.height = dims.height;
+  const ctx = c.getContext('2d');
+  if (!ctx) return rawUrl;
+  ctx.drawImage(img, 0, 0, dims.width, dims.height);
+  return c.toDataURL('image/png');
+}
